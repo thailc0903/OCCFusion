@@ -85,6 +85,13 @@ QA approval hoặc tự đánh dấu Engineer đã kiểm tra.
 - [Camera/projection/privacy](docs/CAMERA_VIEWER.md).
 - [Auth/review](docs/AUTH_REVIEW.md), [CSRF fix](docs/CSRF_BOOTSTRAP_FIX.md).
 
+## Tiến độ temporal sau bản cơ bản
+
+Đã có persistence baseline và audit GT/cache cho temporal training. Đường
+tạo cache mini_train, pilot ba frame, resume và audit sau cache được hướng
+dẫn tại [TEMPORAL_CACHE_GENERATION.md](docs/TEMPORAL_CACHE_GENERATION.md).
+Phần triển khai mới chưa có kiểm chứng GPU; chưa huấn luyện temporal model.
+
 ## Nguồn upstream OCCFusion
 
 Phần dưới giữ nội dung giới thiệu, kiến trúc, nguồn, acknowledgements và

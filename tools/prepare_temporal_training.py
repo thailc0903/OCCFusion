@@ -27,6 +27,8 @@ def parse_args(argv=None):
     parser.add_argument('--data-root',type=Path,default=ROOT/'data/nuscenes')
     parser.add_argument('--gt-root',type=Path,default=ROOT/'data/nuscenes/occ_samples/nuscenes_occ/samples')
     parser.add_argument('--runs-root',type=Path,default=ROOT/'work_dirs')
+    parser.add_argument('--extra-cache-root',type=Path,action='append',default=[],
+                        help='Also audit published cache bundles here; repeatable, no copies into the viewer')
     parser.add_argument('--out-dir',type=Path,default=ROOT/'work/forecasting/training_readiness_v1')
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--inspect-only',action='store_true')
@@ -130,7 +132,7 @@ def run(args,out,started):
     write_json(out/'raw_sensor_audit.json',dict(kind='temporal_training_raw_sensor_audit',frames=list(raw.values())))
     print('Validate all saved OCCFusion bundles; separate strict and legacy provenance...',flush=True)
     with path_snapshot.use(source.catalog,adapter,dataset_module):
-        caches=cache_inventory(source,args.runs_root,old_inputs)
+        caches=cache_inventory(source,args.runs_root,old_inputs,extra_roots=args.extra_cache_root)
     write_json(out/'prediction_cache_inventory.json',caches)
     frames=frame_summary(source.catalog,raw,gt,caches)
     write_json(out/'frame_inventory.json',dict(frames=frames))
@@ -169,7 +171,7 @@ def run(args,out,started):
     if not splits['mini_train']['ready_windows']:blockers.append('no_train_window_with_three_valid_prediction_caches')
     loaded=[m for m in sys.modules if m.split('.')[0] in FORBIDDEN]
     if loaded:raise RuntimeError('CPU-only import contract violated: '+repr(loaded))
-    files=[ROOT/'tools/prepare_temporal_training.py',ROOT/'tools/forecasting/gt_archive.py',ROOT/'tools/forecasting/training_readiness.py',ROOT/'tools/forecasting/path_snapshot.py']
+    files=[ROOT/'tools/prepare_temporal_training.py',ROOT/'tools/forecasting/gt_archive.py',ROOT/'tools/forecasting/training_readiness.py',ROOT/'tools/forecasting/path_snapshot.py',ROOT/'tools/forecasting/cache_paths.py']
     report=dict(kind='temporal_training_readiness_v1',status='blocked' if blockers else 'ready',audit_complete=True,
         completed_at_utc=datetime.now(timezone.utc).isoformat(),protocol_fingerprint=spec_fingerprint,blockers=blockers,splits=splits,scenes=scene_summary,
         validation=dict(evaluation_only=True,included_in_training=False,previous_ready_windows=len(old_valid),unchanged_window_ids=new_valid==old_valid),

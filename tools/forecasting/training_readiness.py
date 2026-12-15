@@ -17,6 +17,7 @@ from tools.forecasting.dataset import SequenceDataset, select_window
 from tools.forecasting.gt_archive import decode_content, contained
 from tools.forecasting.geometry import se3
 from tools.forecasting.protocol import file_record, fingerprint, protocol
+from tools.forecasting.cache_paths import cache_directories
 
 
 def safe_literal(node):
@@ -210,14 +211,11 @@ def publication_pin(folder, hashes):
     return dict(kind='real_job_publication',file=file_record(folder/'job_result.json'),sample_token=marker['sample_token'])
 
 
-def cache_inventory(source, runs_root, previous_inputs):
+def cache_inventory(source, runs_root, previous_inputs, extra_roots=()):
     """Keep strict v1 caches separate from legacy valid-output/incomplete-input bundles."""
     prior={f['sample_token']:f.get('source_dir') for f in previous_inputs['frames'] if f['status']=='valid_prediction'}
     candidates=[];selected={}
-    for npz in sorted(Path(runs_root).rglob('occupancy.npz')):
-        folder=npz.parent.resolve()
-        relative=folder.relative_to(Path(runs_root).resolve())
-        if any(p.startswith('.') or p.endswith('.pending') for p in relative.parts):continue
+    for folder in cache_directories([runs_root, *extra_roots]):
         result=dict(folder=str(folder),status='invalid_cache')
         try:
             md,rr,_,hashes=occupancy.load_prediction(folder)
