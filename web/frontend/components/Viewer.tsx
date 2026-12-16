@@ -147,6 +147,7 @@ export default function Viewer({ user, onLogout }: { user: User; onLogout: () =>
         <div className="nav-current"><Glyph name="layers"/> Occupancy explorer <span>01</span></div>
         <a className="benchmark-link" href="/benchmarks">Benchmark mini_val ↗</a>
         <a className="benchmark-link" href="/detections">CenterPoint detection ↗</a>
+        <a className="benchmark-link" href="/pipeline-v2">Pipeline v2 Lab (4D · Safety · VLM) ↗</a>
         {user.role === 'engineer' && <a className="benchmark-link" href="/jobs">Chạy inference một frame ↗</a>}
         <section className="run-selector">
           <div className="section-caption"><label htmlFor="run-select">RUN ĐÃ LƯU</label><button className="icon-button" onClick={refresh} aria-label="Làm mới danh sách run" title="Đọc lại danh sách run"><Glyph name="refresh" size={15}/></button></div>

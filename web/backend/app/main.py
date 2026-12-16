@@ -410,6 +410,18 @@ def create_app(settings=None):
         if offset<0:raise HTTPException(422,'Log offset must be nonnegative')
         return jobs.log(request.state.auth,job_id,kind,offset)
 
+    @app.get('/api/pipeline-v2/summary')
+    def pipeline_v2_summary(_request: Request):
+        from .pipeline_v2 import load_pipeline_v2_summary
+        return load_pipeline_v2_summary(settings)
+
+    @app.get('/api/pipeline-v2/image/{category}/{filename}')
+    def pipeline_v2_image(category: str, filename: str, _request: Request):
+        from .pipeline_v2 import resolve_pipeline_v2_image
+        path = resolve_pipeline_v2_image(settings, category, filename)
+        media = 'image/png' if path.suffix.lower() == '.png' else 'image/jpeg'
+        return FileResponse(path, media_type=media)
+
     return app
 
 
