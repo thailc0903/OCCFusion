@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as THREE from 'three';
-import { apiLogin, pageLogin } from './auth-helpers';
+import { evidencePath, apiLogin, pageLogin } from './auth-helpers';
 
 const root = path.resolve(__dirname, '../../..');
 const metadataPath = path.join(root, 'work_dirs/infer_mini_cuda_v2/metadata.json');
@@ -132,6 +132,6 @@ test('live renderer uploads all voxel translations and LiDAR positions without a
     ...result,
     note: 'Real production WebGL uploads compared with replay API. Native LiDAR XYZ; camera Z up. No inference or artifact modification.',
   };
-  fs.writeFileSync(path.join(root, 'work_dirs/web_viewer_coordinate_browser_evidence.json'), JSON.stringify(evidence, null, 2) + '\n');
+  fs.writeFileSync(evidencePath('web_viewer_coordinate_browser_evidence.json'), JSON.stringify(evidence, null, 2) + '\n');
   console.log('COORDINATE_WEBGL_EVIDENCE', JSON.stringify(evidence));
 });

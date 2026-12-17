@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync, writeFileSync, statSync, utimesSync } from 'node:fs';
 import path from 'node:path';
-import { apiPost, pageLogin } from './auth-helpers';
+import { evidencePath, apiPost, pageLogin } from './auth-helpers';
 
 const root = path.resolve(__dirname, '../../..');
 const runs = process.env.VIEWER_E2E_BENCHMARK_ROOT || '';
@@ -9,7 +9,7 @@ const bench = path.join(runs,'benchmark_mini_val');
 const collection = '/api/collections/benchmark_mini_val';
 const percentage = new Intl.NumberFormat('vi-VN',{style:'percent',maximumFractionDigits:4});
 const artifact = (name: string) => JSON.parse(readFileSync(path.join(bench,name),'utf8'));
-const evidence = (name: string) => path.join(root,'work_dirs',name);
+const evidence = evidencePath;
 
 test.beforeEach(async ({page}) => {
   page.on('pageerror',error=>console.error('BENCHMARK_PAGE_ERROR',error.message));
@@ -23,11 +23,13 @@ test('benchmark and collection require authentication', async ({page,request}) =
 });
 
 test('engineer views real pooled evidence, failed frames and both scene predictions without inference', async ({page}) => {
+  // Initial integrity verification reads all 79 saved frames on the mounted drive.
+  test.setTimeout(180_000);
   const errors: string[]=[];const requests: string[]=[];
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>requests.push(r.url()));
   await pageLogin(page);await page.goto('/benchmarks');
   const pooled=artifact('metrics_pooled.json');const initial=artifact('initial_report.json');
-  await expect(page.getByTestId('benchmark-coverage')).toHaveText(`${pooled.successful_frame_count}/${pooled.expected_frame_count} frame hợp lệ`);
+  await expect(page.getByTestId('benchmark-coverage')).toHaveText(`${pooled.successful_frame_count}/${pooled.expected_frame_count} frame hợp lệ`,{timeout:90_000});
   await expect(page.getByTestId('benchmark-status')).toHaveText('PARTIAL');
   await expect(page.getByTestId('pooled-iou')).toHaveText(percentage.format(pooled.metrics.occupancy_iou));
   await expect(page.getByTestId('pooled-miou')).toHaveText(percentage.format(pooled.metrics.semantic_miou));
@@ -62,7 +64,7 @@ test('engineer views real pooled evidence, failed frames and both scene predicti
   expect(errors).toEqual([]);
 });
 
-test('engineer submits collection, reviewer approves and UI exports its own manifest', async ({page,browser}) => {
+test('engineer submits collection, reviewer approves and UI exports its own manifest', async ({page,browser,baseURL}) => {
   test.setTimeout(240_000); // Multiple full 79-frame integrity checks and a real collection ZIP.
   await pageLogin(page);await page.goto('/benchmarks');await expect(page.getByTestId('collection-state')).toHaveText('unregistered');
   await page.getByLabel('Nhận xét collection',{exact:true}).fill('Review the saved 79/81 partial mini_val collection; radar startup omissions are explicit.');
@@ -73,7 +75,7 @@ test('engineer submits collection, reviewer approves and UI exports its own mani
   await expect(page.getByRole('button',{name:'Phê duyệt collection',exact:true})).toHaveCount(0);
   await page.getByLabel('Nhận xét collection',{exact:true}).fill('Submit this exact collection fingerprint, including pooled evaluation and original latency evidence.');
   await page.getByRole('button',{name:'Gửi review collection',exact:true}).click();await expect(page.getByTestId('collection-state')).toHaveText('submitted');
-  const reviewerContext=await browser.newContext();const reviewer=await reviewerContext.newPage();
+  const reviewerContext=await browser.newContext({baseURL});const reviewer=await reviewerContext.newPage();
   try {
     await pageLogin(reviewer,'reviewer');await reviewer.goto('/benchmarks');await expect(reviewer.getByTestId('collection-state')).toHaveText('submitted');
     await reviewer.getByLabel('Nhận xét collection',{exact:true}).fill('Approve the verified saved subset of 79/81 frames; this is not complete nuScenes validation or learned 4D flow.');

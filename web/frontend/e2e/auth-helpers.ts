@@ -1,4 +1,9 @@
 import { expect, type APIRequestContext, type Page } from '@playwright/test';
+import path from 'node:path';
+
+export function evidencePath(name: string) {
+  return path.join(process.env.VIEWER_E2E_EVIDENCE || path.resolve(__dirname, '../../../work_dirs'), name);
+}
 
 export function credentials(role: 'engineer' | 'reviewer' = 'engineer') {
   const prefix = `VIEWER_E2E_${role.toUpperCase()}`;

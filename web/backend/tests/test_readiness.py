@@ -38,11 +38,17 @@ def test_read_only_queue_check_retains_rows_and_detects_profile_mismatch(tmp_pat
 
 @pytest.mark.parametrize('override',[{'VIEWER_START_WORKER':'bad'}, {'VIEWER_NEXT_DIST_DIR':'.next-camera-qa'}, {'VIEWER_API_ORIGIN':'http://127.0.0.1:8007'}])
 def test_production_launcher_refuses_qa_or_invalid_worker_before_processes(tmp_path,override):
+    # Only command lookup should run. A real Node installation is unnecessary
+    # for these rejected configurations, and no server should be started.
+    node = tmp_path / 'node'
+    node.write_text('#!/bin/sh\ntouch "$0.started"\nexit 1\n')
+    node.chmod(0o700)
     env=dict(os.environ,VIEWER_STATE_ROOT=str(tmp_path/'state'),VIEWER_START_WORKER='0',VIEWER_NEXT_DIST_DIR='.next',
-        VIEWER_API_ORIGIN='http://127.0.0.1:8000',**{})
+        VIEWER_API_ORIGIN='http://127.0.0.1:8000',PATH=str(tmp_path)+os.pathsep+os.environ['PATH'])
     env.update(override)
     result=subprocess.run(['bash','tools/run_web_viewer.sh'],cwd=REPO,env=env,capture_output=True,text=True,timeout=15)
     assert result.returncode!=0 and ('must be 0' in result.stderr or 'Production launcher requires' in result.stderr)
+    assert not (tmp_path/'node.started').exists()
     assert not (tmp_path/'state').exists()
 
 

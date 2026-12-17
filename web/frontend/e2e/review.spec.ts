@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { apiLogin, apiPost, pageLogin } from './auth-helpers';
+import { evidencePath, apiLogin, apiPost, pageLogin } from './auth-helpers';
 
 const root = path.resolve(__dirname, '../../..');
 const base = '/api/runs/infer_mini_cuda_v2';
@@ -18,7 +18,7 @@ test('anonymous access is blocked and Engineer → Reviewer UI approves the exac
   await page.goto('/');
   await expect(page.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeVisible();
   await expect(page.getByTestId('occupancy-canvas')).toHaveCount(0);
-  await page.screenshot({ path: path.join(root, 'work_dirs/web_review_login.png'), fullPage: true });
+  await page.screenshot({ path: evidencePath('web_review_login.png'), fullPage: true });
   await pageLogin(page);
   await expect(page.getByTestId('occupancy-canvas')).toHaveAttribute('data-rendered-instances', '44856');
   await expect(page.getByRole('button', { name: 'Phê duyệt', exact: true })).toHaveCount(0);
@@ -57,7 +57,7 @@ test('anonymous access is blocked and Engineer → Reviewer UI approves the exac
   const output = process.env.VIEWER_E2E_OUTPUT;
   if (!output) throw new Error('QA output directory must be explicitly configured');
   await download.saveAs(path.join(output, 'approved-export.zip'));
-  await reviewer.screenshot({ path: path.join(root, 'work_dirs/web_review_approved.png'), fullPage: true });
+  await reviewer.screenshot({ path: evidencePath('web_review_approved.png'), fullPage: true });
   await reviewer.getByRole('button', { name: 'Đăng xuất' }).click();
   await expect(reviewer.getByRole('button', { name: 'Đăng nhập', exact: true })).toBeVisible();
   expect((await reviewer.request.get('/api/runs')).status()).toBe(401);

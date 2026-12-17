@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { apiLogin, pageLogin } from './auth-helpers';
+import { evidencePath, apiLogin, pageLogin } from './auth-helpers';
 
 const root = path.resolve(__dirname, '../../..');
 const original = path.join(root, 'work_dirs/infer_mini_cuda_v2');
@@ -36,7 +36,7 @@ test('real replay, class/height filters, LiDAR and camera reset never invoke inf
   await expect(canvas).toHaveAttribute('data-rendered-instances', String(detail.occupancy.point_count));
   await expect(canvas).toHaveAttribute('data-rendered-points', String(detail.lidar.point_count));
   await page.waitForLoadState('networkidle');
-  await page.screenshot({ path: path.join(root, 'work_dirs/web_viewer_desktop.png'), fullPage: true });
+  await page.screenshot({ path: evidencePath('web_viewer_desktop.png'), fullPage: true });
   const callsBeforeFilters = apiCalls.length;
   await page.getByRole('button', { name: 'Bỏ chọn', exact: true }).click();
   await expect(canvas).toHaveAttribute('data-rendered-instances', '0');
@@ -64,7 +64,7 @@ test('real replay, class/height filters, LiDAR and camera reset never invoke inf
   expect((await (await request.get('/api/health')).json()).inference_enabled).toBe(false);
   expect(digest()).toEqual(before);
   expect(errors).toEqual([]);
-  fs.writeFileSync(path.join(root, 'work_dirs/web_viewer_browser_evidence.json'), JSON.stringify({
+  fs.writeFileSync(evidencePath('web_viewer_browser_evidence.json'), JSON.stringify({
     status: 'passed', run_id: detail.run_id, sample_token: detail.sample_token,
     occupied_instances: detail.occupancy.point_count, lidar_points: detail.lidar.point_count,
     filters_triggered_api_requests: apiCalls.slice(callsBeforeFilters), inference_enabled: false,
@@ -96,5 +96,5 @@ test('mobile layout remains usable with the real saved frame', async ({ page }) 
   await expect(page.getByTestId('occupancy-canvas')).toHaveAttribute('data-rendered-instances', '44856');
   await expect(page.getByTestId('iou-value')).toHaveText('Chưa có GT');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await page.screenshot({ path: path.join(root, 'work_dirs/web_viewer_mobile.png'), fullPage: true });
+  await page.screenshot({ path: evidencePath('web_viewer_mobile.png'), fullPage: true });
 });

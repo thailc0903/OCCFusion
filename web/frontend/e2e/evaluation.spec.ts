@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
-import { apiLogin, apiPost, pageLogin } from './auth-helpers';
+import { evidencePath, apiLogin, apiPost, pageLogin } from './auth-helpers';
 
 const root = path.resolve(__dirname, '../../..');
 const name = 'infer_mini_val_scene0103_f1';
@@ -40,7 +40,7 @@ test('saved evaluation ratios, per-class evidence and run switching never retain
   await expect(page.locator('.evaluation-convention')).toContainText('Trung bình đủ 16 lớp semantic; union = 0');
   await expect(page.locator('.uncalibrated-label')).toHaveText('Chưa hiệu chuẩn');
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: path.join(root, 'work_dirs/web_evaluation_viewer.png'), fullPage: true });
+  await page.screenshot({ path: evidencePath('web_evaluation_viewer.png'), fullPage: true });
   expect(errors).toEqual([]);
 });
 
@@ -89,7 +89,7 @@ test('v1 approval stays scoped to four artifacts; Engineer attaches evaluation i
   await download.saveAs(path.join(process.env.VIEWER_E2E_OUTPUT!, 'evaluation-approved-export.zip'));
   await expect(decision).toHaveAttribute('aria-busy', 'false');
   await reviewer.evaluate(() => window.scrollTo(0, 0));
-  await reviewer.screenshot({ path: path.join(root, 'work_dirs/web_evaluation_approved.png'), fullPage: true });
+  await reviewer.screenshot({ path: evidencePath('web_evaluation_approved.png'), fullPage: true });
   info = await (await reviewer.request.get(`${base}/review`)).json();
   expect(info.fingerprint).not.toBe(legacy.fingerprint);
   expect(info.manifest.artifacts['evaluation.json']).toBeTruthy();

@@ -113,6 +113,10 @@ def test_success_validates_then_publishes_viewer_without_approval(queued):
     assert w.run(max_jobs=1)==1
     result=detail(eng,job)
     assert result['status']=='succeeded',result
+    with app.state.database.transaction() as connection:
+        connection.execute('UPDATE inference_workers SET heartbeat_at=heartbeat_at-60')
+    assert detail(eng,job)==result
+    assert result['worker_stale'] is False
     assert result['execution_mode']=='fixture' and result['inference_launch_count']==1
     assert result['evaluation_status']=='matched' and result['result']['approved'] is False
     assert result['events'][-1]['phase']=='succeeded'
