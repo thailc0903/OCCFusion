@@ -146,7 +146,7 @@ class Jobs:
             frame_index=job['frame_index'],sample_token=job['sample_token'],split=job['split'],status=job['status'],phase=job['phase'],
             created_at=job['created_at'],started_at=job['started_at'],finished_at=job['finished_at'],
             cancel_requested=bool(job['cancel_requested']),execution_mode=job['execution_mode'],
-            worker_stale=bool(worker and time.time()-worker['heartbeat_at']>30),
+            worker_stale=bool(job['status'] not in TERMINAL and worker and time.time()-worker['heartbeat_at']>30),
             inference_launch_count=job['inference_launch_count'],evaluation_status=job['evaluation_status'],
             result=json.loads(job['result_json']) if job['result_json'] else None,error=json.loads(job['error_json']) if job['error_json'] else None,
             events=events,result_url=('/detections?run=' if task_of(profile)==DETECTION else '/?run=')+job['run_id'] if job['status']=='succeeded' else None,

@@ -1,0 +1,36 @@
+.page{max-width:1500px;margin:auto;padding:20px 3vw 50px;line-height:1.55;font-size:14px;overflow-wrap:anywhere}
+.page header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.page nav a:first-child{color:var(--accent);font-weight:800;letter-spacing:.12em}
+.page h1{font-size:clamp(23px,3vw,38px);letter-spacing:-.04em;line-height:1.15;margin:24px 0 6px}
+.page h2{font-size:16px;margin:0 0 12px}
+.page a:hover{color:var(--teal)}
+.page p,.page small{color:#a7bacb}
+.page p{margin:10px 0 5px;font-size:13px}
+.page strong,.status{color:#ffd681}
+.status{border:1px solid #5e503c;border-radius:16px;padding:4px 12px}
+.page section,.page article,.stats>div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.page section{margin-top:14px}
+.row,.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row{justify-content:space-between}
+.controls label{white-space:nowrap}
+.page input{accent-color:var(--teal)}
+.controls select{width:auto}
+.page button,.page select,.page textarea{background:#192a39;color:var(--text);border:1px solid #34485a;padding:8px 12px;border-radius:7px;max-width:100%;font:inherit}
+.page textarea{width:100%;margin:14px 0 8px}
+.page button[aria-pressed=true],.page button:hover:enabled{background:var(--teal);color:#08141b}
+.stats,.maps,.tables,.clip{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;color:#a7bacb;font-size:13px}
+.stats b{display:block;color:var(--text);font-size:clamp(15px,1.6vw,24px);font-variant-numeric:tabular-nums}
+.maps{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+.page img{display:block;width:100%;image-rendering:pixelated;border-radius:6px}
+.canvas{position:relative}
+.canvas svg{position:absolute;inset:0;width:100%}
+.tables section{overflow:auto}
+.page table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13px}
+.page th,.page td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+.page th{color:var(--teal)}
+.page th:first-child,.page td:first-child{text-align:left}
+.clip{grid-template-columns:minmax(0,360px) 1fr;align-items:center}
+.clip input{width:100%}
+@media(max-width:940px){.tables{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.maps article{padding:10px}}
+@media(max-width:720px){.maps,.clip{grid-template-columns:1fr}.page{font-size:13px}.stats,.controls{gap:6px}.stats>div{padding:12px}.page button{padding:7px 9px}}

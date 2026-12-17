@@ -4,6 +4,7 @@ Strictly read-only, pure stdlib, zero ML imports, strict path containment.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -27,6 +28,31 @@ def _resolve_repo_root(settings) -> Path:
     if repo is not None:
         return Path(repo).resolve()
     return Path(__file__).resolve().parents[3]
+
+
+def _verified_anchor_indices(work: Path, temporal: dict) -> dict:
+    """Older mining outputs recorded the window ordinal, not the scene frame."""
+    path = work / 'forecasting/training_readiness_after_cache_v1/validation_manifest.json'
+    try:
+        record = temporal['provenance']['validation_manifest']
+        data = path.read_bytes()
+        if len(data) != record['bytes'] or hashlib.sha256(data).hexdigest() != record['sha256']:
+            return {}
+        manifest = json.loads(data)
+        if manifest['protocol_fingerprint'] != temporal['protocol_fingerprint']:
+            return {}
+        indices = {}
+        for window in manifest['windows']:
+            if window['status'] != 'ready':
+                continue
+            frame = window['history'][-1]
+            key = (window['scene'], window['anchor_token'])
+            if key != (frame['scene'], frame['sample_token']) or key in indices:
+                return {}
+            indices[key] = frame['frame_index']
+        return indices
+    except (OSError, KeyError, IndexError, ValueError, TypeError):
+        return {}
 
 
 def load_pipeline_v2_summary(settings) -> dict:
@@ -72,6 +98,20 @@ def load_pipeline_v2_summary(settings) -> dict:
             'summary_counts': p2_raw.get('summary_counts'),
             'plots': plots,
         }
+
+    # Montages were selected by sample token. Preserve filenames and saved card IDs.
+    if isinstance(p1_v2, dict) and isinstance(p4, dict):
+        indices = _verified_anchor_indices(work, p1_v2)
+        for rows in (p4.get('top_hard_cases'), p4_cards):
+            if not isinstance(rows, list):
+                continue
+            for row in rows:
+                if not isinstance(row, dict):
+                    continue
+                index = indices.get((row.get('scene_name'), row.get('anchor_sample_token')))
+                if index is not None and index != row.get('anchor_frame_index'):
+                    row['saved_anchor_frame_index'] = row.get('anchor_frame_index')
+                    row['anchor_frame_index'] = index
 
     # Attach safe image URLs to Phase 4 hard cases
     if isinstance(p4, dict):

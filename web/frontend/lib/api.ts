@@ -17,6 +17,22 @@ async function checked(response: Response) {
   throw new Error(message);
 }
 
+export async function* getPackets<T>(url: string, signal: AbortSignal): AsyncGenerator<T> {
+  const response=await checked(await fetch(url,{cache:'no-store',credentials:'same-origin',signal}));
+  if (!response.body) throw new Error('Thiếu luồng dữ liệu');
+  const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+  let pending='';
+  try {
+    while (!signal.aborted) {
+      const chunk=await reader.read();
+      if (chunk.done) break;
+      const lines=(pending+chunk.value).split('\n');
+      pending=lines.pop()!;
+      for (const line of lines) if (line) yield JSON.parse(line) as T;
+    }
+  } finally { await reader.cancel(); }
+}
+
 export async function getJSON<T>(url: string, signal?: AbortSignal): Promise<T> {
   const response = await checked(await fetch(url, { cache: 'no-store', credentials: 'same-origin', signal }));
   return response.json();

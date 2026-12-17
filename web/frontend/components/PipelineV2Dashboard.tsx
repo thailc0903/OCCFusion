@@ -18,7 +18,7 @@ interface PipelineV2Summary {
 }
 
 const fmt = (v: number | null | undefined, digits = 2, suffix = '') =>
-  v == null || Number.isNaN(v) ? '—' : `${v.toFixed(digits)}${suffix}`;
+  typeof v !== 'number' || !Number.isFinite(v) ? '—' : `${v.toFixed(digits)}${suffix}`;
 
 export default function PipelineV2Dashboard({ user, onLogout }: { user: User; onLogout: () => Promise<void> }) {
   const [data, setData] = useState<PipelineV2Summary | null>(null);
@@ -40,6 +40,9 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
   const p4 = data?.phase4_hard_cases;
   const p5a = data?.phase5a_offline_video;
   const p5b = data?.phase5b_online_fast_init;
+  const warmPeaks = (p5b?.frames ?? []).filter((frame: any) => frame.role === 'warm_cached_csr')
+    .map((frame: any) => frame.peak_vram_mb).filter(Number.isFinite);
+  const stageTimes = ['physics_guard', 'conformal_uq', 'risk_field'].map(k => p2?.latency_ms_median?.[k]);
 
   const p1Rows = p1?.tiers
     ? Object.entries(p1.tiers).map(([tier, vals]: [string, any]) => ({
@@ -52,7 +55,7 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
         movAde: vals?.flow_metrics?.moving_ADE_m ?? vals?.moving_ADE_m,
         movFde: vals?.flow_metrics?.moving_FDE_m ?? vals?.moving_FDE_m,
       }))
-    : (p1?.summary ?? []).map((r: any) => ({
+    : (p1?.summary_table ?? p1?.summary ?? []).map((r: any) => ({
         tier: r.tier,
         iou: r.mean_occupancy_iou_pct,
         miou: r.mean_semantic_miou_pct,
@@ -82,6 +85,7 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
         <aside className="sidebar">
           <div className="workspace-label">ĐIỀU HƯỚNG</div>
           <a className="benchmark-link" href="/">← Occupancy explorer</a>
+          <a className="benchmark-link" href="/urban-lab">Urban ADAS Lab ↗</a>
           <a className="benchmark-link" href="/benchmarks">Benchmark mini_val ↗</a>
           <a className="benchmark-link" href="/detections">CenterPoint detection ↗</a>
           <div className="workspace-label" style={{ marginTop: 18 }}>PIPELINE V2 (5 GIAI ĐOẠN)</div>
@@ -113,7 +117,7 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
             <section className="card">
               <div className="card-title">
                 <h2>Giai đoạn 1 (v2) — 4D Temporal Occupancy & Multi-Source Flow</h2>
-                <span className="micro-tag">26 MINI_VAL WINDOWS</span>
+                {p1?.splits && <span className="micro-tag">{p1.splits.val_windows} MINI_VAL WINDOWS</span>}
               </div>
               {!p1 ? (
                 <p>Chưa có báo cáo <code>work/forecasting/temporal_4d_v2/temporal_4d_report.json</code>.</p>
@@ -122,13 +126,13 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
                   <div className="timing-grid" style={{ marginBottom: 16 }}>
                     <div className="time-stat">
                       <span>4D Head Median Latency</span>
-                      <strong>{fmt(p1?.head_latency_ms?.median_ms, 1, ' ms')}</strong>
-                      <small>RTX 3050 4GB · ConvGRU + Gaussians</small>
+                      <strong>{fmt(p1.telemetry?.neural_head_forward_latency?.median_ms ?? p1.head_latency_ms?.median_ms, 1, ' ms')}</strong>
+                      <small>{p1.telemetry?.gpu_name ?? '—'} · ConvGRU + Gaussians</small>
                     </div>
                     <div className="time-stat">
                       <span>Train / Val Split</span>
-                      <strong>147 / 26</strong>
-                      <small>Scene-disjoint · Zero leakage</small>
+                      <strong>{p1.splits?.train_windows ?? '—'} / {p1.splits?.val_windows ?? '—'}</strong>
+                      {p1.splits?.train_val_disjoint && <small>Scene-disjoint</small>}
                     </div>
                   </div>
                   <div style={{ overflowX: 'auto' }}>
@@ -180,26 +184,18 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
                     </div>
                     <div className="time-stat">
                       <span>Conformal Coverage (Dynamic)</span>
-                      <strong>{fmt((p2.heldout_eval_conformal_coverage?.mean_dynamic ?? 0) * 100, 2, '%')}</strong>
+                      <strong>{fmt(p2.heldout_eval_conformal_coverage?.mean_dynamic == null ? null : p2.heldout_eval_conformal_coverage.mean_dynamic * 100, 2, '%')}</strong>
                       <small>Target ≥ {fmt((p2.heldout_eval_conformal_coverage?.target_coverage ?? 0.9) * 100, 0, '%')}</small>
                     </div>
                     <div className="time-stat">
-                      <span>CPU Latency (3A-3E + UQ + Risk)</span>
-                      <strong>
-                        {fmt(
-                          (p2.latency_ms_median?.physics_guard ?? 0) +
-                            (p2.latency_ms_median?.conformal_uq ?? 0) +
-                            (p2.latency_ms_median?.risk_field ?? 0),
-                          1,
-                          ' ms'
-                        )}
-                      </strong>
+                      <span>Tổng trung vị thời gian CPU từng bước</span>
+                      <strong>{fmt(stageTimes.every(Number.isFinite) ? stageTimes.reduce((a, b) => a + b) : null, 1, ' ms')}</strong>
                       <small>Guard {fmt(p2.latency_ms_median?.physics_guard, 1)} · UQ {fmt(p2.latency_ms_median?.conformal_uq, 1)} · Risk {fmt(p2.latency_ms_median?.risk_field, 1)}</small>
                     </div>
                     <div className="time-stat">
                       <span>HIGH_RISK Windows</span>
-                      <strong>{p2.summary_counts?.high_risk_windows ?? 0} / {p2.window_count ?? 26}</strong>
-                      <small>Ray ghost rate: {fmt((p2.summary_counts?.mean_ray_violation_rate ?? 0) * 100, 2, '%')}</small>
+                      <strong>{p2.summary_counts?.high_risk_windows ?? '—'} / {p2.window_count ?? '—'}</strong>
+                      <small>Ray ghost rate: {fmt(p2.summary_counts?.mean_ray_violation_rate * 100, 2, '%')}</small>
                     </div>
                   </div>
                   <h3>Top-3 Safety & Uncertainty BEV Dashboards</h3>
@@ -303,13 +299,14 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
             <section className="card">
               <div className="card-title">
                 <h2>Giai đoạn 5 — Offline Video 4D Reconstructor & Online Fast-Init Cached-CSR</h2>
-                <span className="micro-tag">TESLA DUAL-PARADIGM</span>
+                <span className="micro-tag">OFFLINE · ONLINE</span>
               </div>
+              {!p5a && !p5b ? <p>Chưa có báo cáo giai đoạn 5.</p> : (
               <div className="timing-grid" style={{ marginBottom: 16 }}>
                 <div className="time-stat">
                   <span>Phase 5A · Offline Video 4D</span>
                   <strong>{fmt(p5a?.elapsed_seconds, 3, ' s')}</strong>
-                  <small>{p5a?.frames_processed ?? 0} frames · {p5a?.static_voxels ?? 0} static voxels · {p5a?.dynamic_gaussian_states ?? 0} Gaussians</small>
+                  <small>{p5a?.frames_processed ?? '—'} frames · {p5a?.static_voxels ?? '—'} static voxels · {p5a?.dynamic_gaussian_states ?? '—'} Gaussians</small>
                 </div>
                 <div className="time-stat">
                   <span>Phase 5B · Cold CSR Build</span>
@@ -317,16 +314,17 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
                   <small>Frame đầu tạo CSR cache 1 lần</small>
                 </div>
                 <div className="time-stat">
-                  <span>Phase 5B · Warm Cached-CSR + FP16</span>
+                  <span>Phase 5B · Warm Cached-CSR{p5b?.fp16 ? ' + FP16' : ''}</span>
                   <strong>{fmt(p5b?.warm_median_forward_ms, 0, ' ms')}</strong>
-                  <small>Speedup {fmt(p5b?.csr_cache_speedup_x, 2, 'x')} vs cold (~13.2x vs FP32 gốc)</small>
+                  <small>Speedup {fmt(p5b?.csr_cache_speedup_x, 2, 'x')} vs cold</small>
                 </div>
                 <div className="time-stat">
-                  <span>Peak VRAM (Warm Streaming)</span>
-                  <strong>{p5b?.frames?.[1]?.peak_vram_mb ? `${Math.round(p5b.frames[1].peak_vram_mb)} MB` : '—'}</strong>
-                  <small>Giảm từ 5,318 MB (-58.7%) gọn trong 4GB RTX 3050</small>
+                  <span>Đỉnh bộ nhớ PyTorch khi đã có cache</span>
+                  <strong>{fmt(warmPeaks.length ? Math.max(...warmPeaks) : null, 0, ' MiB')}</strong>
+                  <small>{warmPeaks.length} frame có số đo</small>
                 </div>
               </div>
+              )}
             </section>
           )}
         </main>

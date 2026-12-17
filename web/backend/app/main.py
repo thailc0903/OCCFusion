@@ -410,6 +410,9 @@ def create_app(settings=None):
         if offset<0:raise HTTPException(422,'Log offset must be nonnegative')
         return jobs.log(request.state.auth,job_id,kind,offset)
 
+    from .urban_lab import register_routes
+    register_routes(app,database,settings)
+
     @app.get('/api/pipeline-v2/summary')
     def pipeline_v2_summary(_request: Request):
         from .pipeline_v2 import load_pipeline_v2_summary
