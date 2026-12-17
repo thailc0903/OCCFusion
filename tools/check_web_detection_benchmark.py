@@ -20,10 +20,18 @@ from tools.check_web_review import stop,wait_ready
 
 BROWSER=r"""
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=process.env.DET_ROOT,out=process.env.DET_OUT,base='http://127.0.0.1:3006',id='benchmark_detection_mini_val';
+const root=process.env.DET_ROOT,out=process.env.DET_OUT,base=process.env.VIEWER_E2E_URL || 'http://127.0.0.1:3006',id='benchmark_detection_mini_val';
 const {chromium}=require(root+'/web/frontend/node_modules/playwright');
 const expect=require(root+'/web/frontend/node_modules/@playwright/test').expect.configure({timeout:180000});
 const bench='/api/benchmarks/'+id,col='/api/collections/'+id;
+// APIRequestContext does not inherit page.setDefaultTimeout. Full hash checks
+// of the 81-frame collection can take longer than its default 30 seconds.
+const apiTimeout=180000;
+async function readJSON(page,url){
+ const response=await page.request.get(base+url,{timeout:apiTimeout});
+ assert.equal(response.status(),200,url);
+ return response.json();
+}
 async function sign(page,user,password){
  await page.goto(base+'/benchmarks?benchmark='+id);
  await page.getByRole('textbox',{name:'Tên tài khoản'}).fill(user);
@@ -31,8 +39,8 @@ async function sign(page,user,password){
  await page.getByRole('button',{name:'Đăng nhập',exact:true}).click();
 }
 async function post(page,url,body){
- const s=await(await page.request.get(base+'/api/auth/session')).json();
- return page.request.post(base+url,{data:body,headers:{'X-CSRF-Token':s.csrf_token,Origin:base}});
+ const s=await readJSON(page,'/api/auth/session');
+ return page.request.post(base+url,{timeout:apiTimeout,data:body,headers:{'X-CSRF-Token':s.csrf_token,Origin:base}});
 }
 (async()=>{
  const browser=await chromium.launch({headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -44,7 +52,7 @@ async function post(page,url,body){
   page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/jobs'))jobs.push(r.url());});
   await sign(page,'qa_engineer',process.env.DET_PASSWORD);
   await expect(page.getByTestId('detection-map')).toBeVisible();
-  const data=await(await page.request.get(base+bench)).json();
+  const data=await readJSON(page,bench);
   const percent=new Intl.NumberFormat('vi-VN',{style:'percent',maximumFractionDigits:4});
   await expect(page.getByTestId('benchmark-status')).toHaveText('COMPLETE');
   await expect(page.getByTestId('benchmark-coverage')).toHaveText('81/81 frame hợp lệ');
@@ -72,7 +80,7 @@ async function post(page,url,body){
   await expect(page.getByLabel('Detection benchmark occupancy overlay').locator('option[value="benchmark:benchmark_mini_val"]')).toHaveCount(1);
   await page.getByLabel('Detection benchmark occupancy overlay').selectOption('benchmark:benchmark_mini_val');
   await expect(page.locator('.viewport-count')).toContainText('voxel occupancy');
-  const frame=await(await page.request.get(base+bench+'/frames/'+token)).json(),hash=frame.artifacts['detections.json'].sha256;
+  const frame=await readJSON(page,bench+'/frames/'+token),hash=frame.artifacts['detections.json'].sha256;
   await page.getByLabel('Detection benchmark minimum score').focus();await page.getByLabel('Detection benchmark minimum score').press('End');
   await expect(page.getByTestId('detection-visible-boxes')).toHaveText(String(frame.boxes.filter(b=>b.score>=1).length));
   await page.getByLabel('Detection benchmark minimum score').press('Home');
@@ -86,7 +94,7 @@ async function post(page,url,body){
   await page.getByLabel('Detection benchmark boxes',{exact:true}).check();
   await page.getByRole('button',{name:'Reset camera',exact:true}).click();
   await page.locator('.detection-benchmark-playback').screenshot({path:path.join(out,'detection-occupancy-overlay.png')});
-  assert.equal((await(await page.request.get(base+bench+'/frames/'+token)).json()).artifacts['detections.json'].sha256,hash);
+  assert.equal((await readJSON(page,bench+'/frames/'+token)).artifacts['detections.json'].sha256,hash);
   await page.getByLabel('Chọn scene benchmark detection').selectOption('scene-0916');
   await expect(page.getByTestId('detection-benchmark-token')).toHaveText(data.frames.find(f=>f.scene==='scene-0916').sample_token);
   await expect(page.getByLabel('Detection benchmark occupancy overlay')).toHaveValue('');
@@ -104,7 +112,7 @@ async function post(page,url,body){
   await page.getByLabel('Nhận xét collection',{exact:true}).fill('QA saved detection collection; independent approval');
   await page.getByRole('button',{name:'Đăng ký collection',exact:true}).click();
   await expect(page.getByTestId('collection-state')).toHaveText('draft');
-  let info=await(await page.request.get(base+col+'/review')).json();
+  let info=await readJSON(page,col+'/review');
   assert.equal((await post(page,col+'/review/decision',{comment:'Engineer denied',decision:'approved',revision_id:info.revision_id,fingerprint:info.fingerprint})).status(),403);
   await page.getByLabel('Nhận xét collection',{exact:true}).fill('QA submit all 81 saved frames with immutable evaluation/GPU report');
   await page.getByRole('button',{name:'Gửi review collection',exact:true}).click();
@@ -132,9 +140,9 @@ async function post(page,url,body){
    assert.equal((await post(page,col+'/export')).status(),409);
    await page.screenshot({path:path.join(out,'detection-hash-mismatch.png'),fullPage:true});
   }finally{fs.writeFileSync(file,previous);}
-  const health=await(await page.request.get(base+'/api/health')).json();
+  const health=await readJSON(page,'/api/health');
   assert.equal(health.model_modules_loaded,false);assert.deepEqual(jobs,[]);assert.deepEqual(errors,[]);
-  info=await(await page.request.get(base+col+'/review')).json();assert.equal(info.approval_valid,true);
+  info=await readJSON(page,col+'/review');assert.equal(info.approval_valid,true);
   fs.writeFileSync(path.join(out,'browser-evidence.json'),JSON.stringify({status:'passed',benchmark:id,coverage:81,
    metrics:data.metrics,source_report:data.latency.source_report,metric_units:true,task_switch:true,frame_switch:true,
    overlay:true,webgl:true,filters_preserve_hash:true,hash_mismatch_blocks_metric_export:true,

@@ -32,7 +32,17 @@ export VIEWER_NEXT_DIST_DIR=.next VIEWER_API_ORIGIN=http://127.0.0.1:8000
 viewer_backend_pid=''
 viewer_frontend_pid=''
 viewer_worker_pid=''
+lab_replay_pid=""
+replay_temp=""
+if [[ "${VIEWER_LAB_REPLAY:-0}" == 1 && -z "${URBAN_REPLAY_DIR:-}" ]]; then
+  replay_temp="$(mktemp -d /tmp/urban-replay-XXXXXXXX)"
+  export URBAN_REPLAY_DIR="$replay_temp"
+fi
 cleanup() {
+  if [[ -n "$lab_replay_pid" ]]; then
+    kill "$lab_replay_pid" 2>/dev/null || true
+    wait "$lab_replay_pid" 2>/dev/null || true
+  fi
   trap - EXIT
   if [[ -n "$viewer_worker_pid" ]]; then
     kill "$viewer_worker_pid" 2>/dev/null || true
@@ -46,6 +56,17 @@ cleanup() {
     kill "$viewer_frontend_pid" 2>/dev/null || true
     wait "$viewer_frontend_pid" 2>/dev/null || true
   fi
+  if [[ -n "$replay_temp" ]]; then
+    .venv-web/bin/python -c 'from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+for name in ("live.request","live.json"):
+    (root/name).unlink(missing_ok=True)
+try:
+    root.rmdir()
+except OSError:
+    pass' "$replay_temp"
+  fi
 }
 trap cleanup EXIT
 trap 'exit 130' INT
@@ -57,6 +78,12 @@ NEXT_TELEMETRY_DISABLED=1 node web/frontend/node_modules/next/dist/bin/next star
   web/frontend --hostname 127.0.0.1 --port 3000 &
 viewer_frontend_pid=$!
 viewer_processes=("$viewer_backend_pid" "$viewer_frontend_pid")
+if [[ "${VIEWER_LAB_REPLAY:-0}" == 1 ]]; then
+  printf '%s\n' 'Urban replay ON: local nuScenes replay on Engineer request.'
+  .venv-web/bin/python -u tools/lab_replay_worker.py &
+  lab_replay_pid=$!
+  viewer_processes+=("$lab_replay_pid")
+fi
 if [[ "${VIEWER_START_WORKER:-0}" == 1 ]]; then
   .venv-web/bin/python -u tools/run_inference_worker.py &
   viewer_worker_pid=$!

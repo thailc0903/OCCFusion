@@ -178,6 +178,14 @@ def _estimate_ego_velocity_xy(window: dict, flow_index: AnnotationFlowIndex) -> 
     return dx / dt, dy / dt
 
 
+def anchor_frame_index(window: dict) -> int:
+    """Use the scene frame of the anchor, never the filtered window ordinal."""
+    anchor = window['history'][-1]
+    if anchor['sample_token'] != window['anchor_token']:
+        raise ValueError('Last history frame is not the anchor')
+    return int(anchor['frame_index'])
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description='Phase 2: Physics Guard + Conformal UQ + 4D Risk Field')
     ap.add_argument(
@@ -263,7 +271,7 @@ def main() -> int:
         gt_lbl = item['gt_lbl']
         token = win['anchor_token']
         scene = win.get('scene') or win.get('scene_name') or 'unknown_scene'
-        frame_idx = int(win.get('anchor_frame_index', win.get('frame_index', idx)))
+        frame_idx = anchor_frame_index(win)
 
         anc_lbl = prior.aligned_labels[2]
         anc_prb = prior.aligned_prob[2]

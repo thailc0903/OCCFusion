@@ -167,6 +167,7 @@ def reconstruct_sequence_4d(
     frames_rgb: list[np.ndarray],
     dt_s: float = 0.5,
     fov_deg: float = 70.0,
+    motion_maps: list[np.ndarray] | None = None,
 ) -> dict:
     """Decompose video frames into Static Log-Odds Voxels + Dynamic RTS-Smoothed Gaussians."""
     if len(frames_rgb) < 2:
@@ -176,6 +177,11 @@ def reconstruct_sequence_4d(
     bmin = np.asarray(occupancy.BOUNDS[:3], dtype=np.float32)
     vsize = np.asarray(occupancy.VOXEL_SIZE, dtype=np.float32)
     h, w = frames_rgb[0].shape[:2]
+    if not np.isfinite(dt_s) or dt_s <= 0:
+        raise ValueError('Expected positive frame interval')
+    if motion_maps is not None and (len(motion_maps) != len(frames_rgb) or
+                                    any(m.shape != (h, w) for m in motion_maps)):
+        raise ValueError('One registered motion map per source frame is required')
     fx = (0.5 * w) / np.tan(np.deg2rad(fov_deg * 0.5))
     fy = fx
     cx, cy = 0.5 * w, 0.5 * h
@@ -196,7 +202,7 @@ def reconstruct_sequence_4d(
         # Non-causal temporal residual: compare with both previous and next frames!
         diff_prev = np.abs(grays[t_idx] - grays[max(0, t_idx - 1)])
         diff_next = np.abs(grays[t_idx] - grays[min(len(frames_rgb) - 1, t_idx + 1)])
-        motion_map = 0.5 * (diff_prev + diff_next)
+        motion_map = 0.5 * (diff_prev + diff_next) if motion_maps is None else motion_maps[t_idx]
 
         d_sub = depth[vv, uu].reshape(-1)
         m_sub = motion_map[vv, uu].reshape(-1)
@@ -211,6 +217,7 @@ def reconstruct_sequence_4d(
         iz = np.floor((z_up - bmin[2]) / vsize[2]).astype(np.int64)
         valid = (ix >= 0) & (ix < grid[0]) & (iy >= 0) & (iy < grid[1]) & (iz >= 0) & (iz < grid[2])
 
+        valid &= np.isfinite(m_sub)
         is_dyn = valid & (m_sub > 24.0) & (z_up > -1.8) & (x_fwd < 38.0)
         is_road = valid & (~is_dyn) & (z_up <= -1.2)
         is_stat = valid & (~is_dyn) & (z_up > -1.2)

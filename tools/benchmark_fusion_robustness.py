@@ -143,8 +143,21 @@ def main() -> int:
     ap.add_argument('--frames', type=int, default=4, help='Number of mini_val frames to evaluate')
     ap.add_argument('--device', default='cuda:0')
     ap.add_argument('--seed', type=int, default=42)
+    ap.add_argument('--reference',action='store_true',help='Use unoptimized upstream voxel packing and projections')
+    ap.add_argument('--release-above-mib',type=int,default=3072,
+                    help='Release unused CUDA blocks between frames above this reserved size, 0 disables')
     ap.add_argument('--out-dir', default='work/stress_test/fusion_robustness_v1')
     args = ap.parse_args()
+    cfg_names = [c.strip().upper() for c in args.configs.split(',') if c.strip()]
+    scenarios = [s.strip() for s in args.scenarios.split(',') if s.strip()]
+    for label, names, choices in [('configs', cfg_names, CONFIG_SPECS),
+                                  ('scenarios', scenarios, SUPPORTED_SCENARIOS)]:
+        if not names or len(names) != len(set(names)) or set(names) - set(choices):
+            ap.error(f'--{label} requires a non-empty subset without duplicates of {",".join(choices)}')
+    if args.release_above_mib < 0:
+        ap.error('Expected non-negative --release-above-mib')
+    if args.frames < 1 or args.seed < 0:
+        ap.error('Expected positive --frames and nonnegative --seed')
 
     import torch
     from mmengine.config import Config
@@ -157,14 +170,18 @@ def main() -> int:
     out_dir = resolve_repo_path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    cfg_names = [c.strip().upper() for c in args.configs.split(',') if c.strip()]
-    scenarios = [s.strip() for s in args.scenarios.split(',') if s.strip()]
-    for s in scenarios:
-        if s not in SUPPORTED_SCENARIOS:
-            raise ValueError(f'Unknown scenario: {s}')
+    configs = {}
+    for name in cfg_names:
+        cfg = Config.fromfile(str(resolve_repo_path(CONFIG_SPECS[name])))
+        checkpoint = resolve_repo_path(cfg.load_from)
+        if not checkpoint.is_file():
+            raise FileNotFoundError(f'Missing {name} checkpoint: {checkpoint}')
+        configs[name] = (cfg, checkpoint)
 
     nusc = NuScenes(version='v1.0-mini', dataroot=str(resolve_repo_path('data/nuscenes')), verbose=False)
     eval_frames = _select_eval_frames(nusc, args.frames)
+    if len({row[2] for row in eval_frames}) != args.frames:
+        raise ValueError(f'Only {len(eval_frames)} eligible frames for --frames {args.frames}')
     print(f'[Phase 3] Selected {len(eval_frames)} mini_val frames x {len(scenarios)} scenarios x {len(cfg_names)} configs.')
 
     gt_by_token = {
@@ -174,15 +191,9 @@ def main() -> int:
     # Store compact (labels uint8, max_prob float16) in RAM for Adaptive Ensemble across configs.
     saved_preds: dict[tuple[str, str], dict[str, tuple[np.ndarray, np.ndarray]]] = {}
     metrics_rows = []
+    projections = {}
 
-    for cfg_name in cfg_names:
-        cfg_path = resolve_repo_path(CONFIG_SPECS[cfg_name])
-        cfg = Config.fromfile(str(cfg_path))
-        ckpt_path = resolve_repo_path(cfg.load_from)
-        if not ckpt_path.exists():
-            print(f'[Phase 3] WARNING: Skipping {cfg_name} because checkpoint {ckpt_path} is missing.')
-            continue
-
+    for cfg_name, (cfg, ckpt_path) in configs.items():
         print(f'\n[Phase 3] === Loading {cfg_name} ({ckpt_path.name}) ===')
         model = MODELS.build(cfg.model)
         dummy_rep = {}
@@ -190,11 +201,19 @@ def main() -> int:
         model.to(args.device)
         model.eval()
         model.data_preprocessor.cpu()
+        if not args.reference:
+            from tools.online_stream.fast_occfusion_runtime import accelerate_preprocessor, install_cached_csr_view_transform
+            accelerate_preprocessor(model.data_preprocessor)
+            # Weather scenarios can alter calibration. Never reuse the fixed-rig approximation.
+            projections[cfg_name] = install_cached_csr_view_transform(model,optimized=True,exact=True)
 
         for sc_name in scenarios:
             conf_mat = np.zeros((17, 17), dtype=np.int64)
             latencies_ms = []
+            provenance = []
             peak_vram_mb = 0.0
+            releases_ms = []
+            reserved_mib = []
             prov_sample = None
 
             for f_i, (sname, f_idx, tok, _) in enumerate(eval_frames):
@@ -202,6 +221,7 @@ def main() -> int:
                     nusc, sname, f_idx, cfg, model, sc_name, seed=args.seed + f_i * 17
                 )
                 prov_sample = prov
+                provenance.append(prov)
                 batch = infer.move_data(prepared, args.device)
                 if args.device.startswith('cuda'):
                     torch.cuda.reset_peak_memory_stats(args.device)
@@ -223,6 +243,13 @@ def main() -> int:
                 conf_mat += occupancy.confusion_statistics(pred_np, gt)
                 saved_preds.setdefault((sc_name, tok), {})[cfg_name] = (pred_np, prob_np)
                 print(f'  [{cfg_name} | {sc_name}] {sname}/f{f_idx:02d}: {dt_ms/1000.0:.1f}s', flush=True)
+                del batch, prepared, logits, logits_cpu, max_p, pred_l
+                if args.device.startswith('cuda'):
+                    reserved_mib.append(torch.cuda.memory_reserved(args.device)/2**20)
+                    if not args.reference and args.release_above_mib and reserved_mib[-1]>args.release_above_mib:
+                        started = time.perf_counter()
+                        torch.cuda.empty_cache()
+                        releases_ms.append((time.perf_counter()-started)*1000)
 
             m = occupancy.summarize(conf_mat)
             metrics_rows.append(dict(
@@ -233,6 +260,8 @@ def main() -> int:
                 iou_pct=round(float(m['occupancy_iou']) * 100.0, 2),
                 miou_pct=round(float(m['semantic_miou']) * 100.0, 2),
                 median_latency_ms=round(float(np.median(latencies_ms)), 1),
+                frame_latency_ms=latencies_ms, provenance=provenance, reserved_mib=reserved_mib,
+                cache_release_ms=releases_ms,
                 peak_vram_mb=round(float(peak_vram_mb), 1),
             ))
 
@@ -247,14 +276,15 @@ def main() -> int:
         for sc_name in scenarios:
             conf_mat = np.zeros((17, 17), dtype=np.int64)
             hw = SCENARIO_HEALTH_WEIGHTS.get(sc_name)
-            t0 = time.perf_counter()
+            latencies_ms = []
             for _, _, tok, _ in eval_frames:
-                preds = saved_preds.get((sc_name, tok), {})
-                if not preds:
-                    continue
+                preds = saved_preds[sc_name, tok]
+                if set(preds) != set(cfg_names):
+                    raise RuntimeError(f'Incomplete ensemble for {sc_name} {tok}')
+                t0 = time.perf_counter()
                 ens_l, _ = spatial_sensor_health_ensemble(preds, health_weights=hw)
+                latencies_ms.append((time.perf_counter() - t0) * 1000.0)
                 conf_mat += occupancy.confusion_statistics(ens_l, gt_by_token[tok])
-            dt_ms = ((time.perf_counter() - t0) * 1000.0) / max(1, len(eval_frames))
             m = occupancy.summarize(conf_mat)
             metrics_rows.append(dict(
                 config='ADAPTIVE_ENSEMBLE',
@@ -263,12 +293,19 @@ def main() -> int:
                 frame_count=len(eval_frames),
                 iou_pct=round(float(m['occupancy_iou']) * 100.0, 2),
                 miou_pct=round(float(m['semantic_miou']) * 100.0, 2),
-                median_latency_ms=round(dt_ms, 1),
+                median_latency_ms=round(float(np.median(latencies_ms)), 1),
+                frame_latency_ms=latencies_ms, health_weights=hw,
                 peak_vram_mb=0.0,
             ))
 
     report = dict(
         schema_version='rav25_fusion_robustness_v1',
+        implementation='upstream' if args.reference else 'stable_voxel_packing_chunked_per_frame_csr',
+        projection_stats=projections,
+        release_above_mib=0 if args.reference else args.release_above_mib,
+        seed=args.seed, configs=cfg_names, scenarios=scenarios, device=args.device,
+        latency_scope=dict(model='forward + CPU softmax/argmax and conversion',
+                           ensemble='CPU fusion only, excludes base models'),
         analysis_only_no_vehicle_control=True,
         evaluated_frames=[dict(scene=s, frame_index=fi, sample_token=tok) for s, fi, tok, _ in eval_frames],
         results=metrics_rows,

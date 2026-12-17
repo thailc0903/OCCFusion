@@ -18,7 +18,7 @@ from tools.check_web_review import stop,wait_ready
 
 BROWSER=r"""
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=process.env.DET_ROOT,out=process.env.DET_OUT,base='http://127.0.0.1:3005';
+const root=process.env.DET_ROOT,out=process.env.DET_OUT,base=process.env.VIEWER_E2E_URL || 'http://127.0.0.1:3005';
 const {chromium}=require(root+'/web/frontend/node_modules/playwright');
 const expect=require(root+'/web/frontend/node_modules/@playwright/test').expect.configure({timeout:40000});
 (async()=>{

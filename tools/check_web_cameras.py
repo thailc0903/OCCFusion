@@ -19,7 +19,7 @@ from tools.check_web_review import stop,wait_ready
 
 BROWSER=r"""
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const root=process.env.CAMERA_ROOT,out=process.env.CAMERA_OUT,base='http://127.0.0.1:3007';
+const root=process.env.CAMERA_ROOT,out=process.env.CAMERA_OUT,base=process.env.VIEWER_E2E_URL || 'http://127.0.0.1:3007';
 const {chromium}=require(root+'/web/frontend/node_modules/playwright');
 const expect=require(root+'/web/frontend/node_modules/@playwright/test').expect.configure({timeout:180000});
 const endpoint='/api/runs/detection/cameras',sample='3950bd41f74548429c0f7700ff3d8269';
@@ -45,7 +45,7 @@ async function imagesReady(page){
   page.setDefaultTimeout(180000);page.setDefaultNavigationTimeout(180000);
   page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/jobs'))jobs.push(r.url());});
   const health=await(await page.request.get(base+'/api/health')).json();
-  const direct=await(await page.request.get('http://127.0.0.1:8007/api/health')).json();
+  const direct=await(await page.request.get((process.env.VIEWER_API_ORIGIN || 'http://127.0.0.1:8007')+'/api/health')).json();
   assert.equal(health.workspace_id,direct.workspace_id);assert.equal(health.model_modules_loaded,false);
   assert.equal((await page.request.get(base+endpoint)).status(),401);
   await sign(page,'qa_engineer',process.env.CAMERA_PASSWORD);

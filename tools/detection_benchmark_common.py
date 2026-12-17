@@ -65,7 +65,8 @@ def exclusive_lock(path):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open('a+') as stream:
         try:
-            fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            wait = os.environ.get('RAV25_WAIT_FOR_GPU') == '1' and path == gpu_lock_path()
+            fcntl.flock(stream, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as error:
             raise RuntimeError('Lock is busy: ' + str(path)) from error
         try:
