@@ -1,0 +1,6366 @@
+{
+  "frames": 81,
+  "windows": 26,
+  "analysis_only": true,
+  "runs": [
+    {
+      "directory": "work/lab-next1/finalbase",
+      "report_sha256": "98f4e4db31c9548d317051dcd83951f486ee5afcaf496523b5d064c656573065",
+      "checkpoint": "29f5184b3aeeb4097afb47bc935dd35203008836bc581b880bb261fab47331c0",
+      "free_bias": 0.0,
+      "cuda_graph": false,
+      "robust_radar": false,
+      "dice_weight": 0.0,
+      "consensus": false,
+      "bridge": false,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.3446402087961194,
+      "semantic_miou": 0.08361581558891881,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.026357660260436292,
+        "car": 0.2105152746820506,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.00034028073160357296,
+        "pedestrian": 0.08153637508476218,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.04757402338890271,
+        "driveable_surface": 0.25055227366918836,
+        "other_flat": 0.0001841112031667127,
+        "sidewalk": 0.11430961186001366,
+        "terrain": 0.07409623870866817,
+        "manmade": 0.21268140212322018,
+        "vegetation": 0.3197057977106885
+      },
+      "response_ms_p95": 74.37961499090306,
+      "missed": 0,
+      "future_miou": [
+        0.07771994930756689,
+        0.07632859734924842,
+        0.0759006277291914
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.5352963638217394,
+        "pooled_moving_epe_mps": 3.0482331991797826,
+        "pooled_stationary_dynamic_epe_mps": 0.14677189939492813,
+        "pooled_dynamic_epe_bev_mps": 0.45766146941246194,
+        "pooled_static_epe_mps": 0.0030391654418234194,
+        "pooled_overall_epe_mps": 0.05205346460518516,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5398177272985393,
+        "FDE_m": 0.798787697046659,
+        "moving_ADE_m": 2.0270010816805577,
+        "moving_FDE_m": 3.0281291868268143,
+        "stationary_ADE_m": 0.16507112807926103,
+        "stationary_FDE_m": 0.23702902799491352,
+        "displacement_error_by_horizon_m": [
+          0.27822768796340436,
+          0.5424377968855547,
+          0.798787697046659
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 20.278448500903323,
+          "p95": 31.679546558734728
+        },
+        "gpu_with_copy_ms": {
+          "median": 8.938458500779234,
+          "p95": 37.750095852970844
+        },
+        "total_ms": {
+          "median": 43.07168300874764,
+          "p95": 73.89519044954795
+        },
+        "forecast_ms": {
+          "median": 6.748254505509976,
+          "p95": 10.439247746398904
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 4.669421149999835,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 43.72999499901198,
+          "p95": 74.37961499090306
+        }
+      },
+      "setup_s": 3.178163057003985
+    },
+    {
+      "directory": "work/lab-next1/finalstudent",
+      "report_sha256": "0531d1114c50a2d400e5f30f81944b4cbb08cd8de707ebc01fb43fc70f421c06",
+      "checkpoint": "eee883eebf6f039ae443cd042b50f1afc905773a2c20487a8744e6d9fc7e7d19",
+      "free_bias": 0.45,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.0,
+      "consensus": false,
+      "bridge": false,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.3483958772719335,
+      "semantic_miou": 0.0942715652742036,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.09551190321321712,
+        "car": 0.23325107588491173,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.00034782608695652176,
+        "pedestrian": 0.10763138948884089,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.05795442034570076,
+        "driveable_surface": 0.2553057854465007,
+        "other_flat": 0.0005875440658049354,
+        "sidewalk": 0.1242095716779587,
+        "terrain": 0.0907232923083451,
+        "manmade": 0.21644777690791783,
+        "vegetation": 0.3263744589611034
+      },
+      "response_ms_p95": 69.88116700085811,
+      "missed": 0,
+      "future_miou": [
+        0.08533691632295423,
+        0.0829361608769066,
+        0.08176756474870983
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.5552613069876711,
+        "pooled_moving_epe_mps": 3.202104349257627,
+        "pooled_stationary_dynamic_epe_mps": 0.14603363779840398,
+        "pooled_dynamic_epe_bev_mps": 0.47782670257445775,
+        "pooled_static_epe_mps": 0.002494395700731569,
+        "pooled_overall_epe_mps": 0.05339738553326482,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5317330867138076,
+        "FDE_m": 0.7846888338935304,
+        "moving_ADE_m": 2.007947335867881,
+        "moving_FDE_m": 2.994778012553554,
+        "stationary_ADE_m": 0.15975052789918984,
+        "stationary_FDE_m": 0.2277814416518183,
+        "displacement_error_by_horizon_m": [
+          0.27510315660044177,
+          0.5354072696474507,
+          0.7846888338935304
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 20.779625505383592,
+          "p95": 33.59978616135777
+        },
+        "gpu_with_copy_ms": {
+          "median": 7.779072999255732,
+          "p95": 36.72312520138803
+        },
+        "total_ms": {
+          "median": 44.002267000905704,
+          "p95": 69.00857375876512
+        },
+        "forecast_ms": {
+          "median": 8.596522005973384,
+          "p95": 14.893608252896227
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 4.6346961700037355,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 45.41649100428913,
+          "p95": 69.88116700085811
+        }
+      },
+      "setup_s": 2.1170603950013174
+    },
+    {
+      "directory": "work/lab-next2/consensus",
+      "report_sha256": "c0a907118236e5695ae5316a979bed5318f164c77202717e9962ba7aab51d848",
+      "checkpoint": "eee883eebf6f039ae443cd042b50f1afc905773a2c20487a8744e6d9fc7e7d19",
+      "free_bias": 0.45,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.0,
+      "consensus": true,
+      "bridge": false,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.3483958772719335,
+      "semantic_miou": 0.0942715652742036,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.09551190321321712,
+        "car": 0.23325107588491173,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.00034782608695652176,
+        "pedestrian": 0.10763138948884089,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.05795442034570076,
+        "driveable_surface": 0.2553057854465007,
+        "other_flat": 0.0005875440658049354,
+        "sidewalk": 0.1242095716779587,
+        "terrain": 0.0907232923083451,
+        "manmade": 0.21644777690791783,
+        "vegetation": 0.3263744589611034
+      },
+      "response_ms_p95": 62.77956601115875,
+      "missed": 0,
+      "future_miou": [
+        0.0855153697084036,
+        0.08292665362641752,
+        0.08166041114887017
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.5368473393407139,
+        "pooled_moving_epe_mps": 3.0644850457288784,
+        "pooled_stationary_dynamic_epe_mps": 0.14604997053761395,
+        "pooled_dynamic_epe_bev_mps": 0.45913109487076137,
+        "pooled_static_epe_mps": 0.002817212967887418,
+        "pooled_overall_epe_mps": 0.051994776852335355,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5244211584216119,
+        "FDE_m": 0.7757397738824082,
+        "moving_ADE_m": 1.962040221659196,
+        "moving_FDE_m": 2.9406399933366583,
+        "stationary_ADE_m": 0.16216397383595077,
+        "stationary_FDE_m": 0.2302192820754843,
+        "displacement_error_by_horizon_m": [
+          0.27035475192349007,
+          0.5271689494589369,
+          0.7757397738824082
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 18.421937500534113,
+          "p95": 21.512359697953798
+        },
+        "gpu_with_copy_ms": {
+          "median": 5.8787554953596555,
+          "p95": 35.212536792096216
+        },
+        "total_ms": {
+          "median": 34.56065950012999,
+          "p95": 61.50873790829792
+        },
+        "forecast_ms": {
+          "median": 8.870194491464645,
+          "p95": 10.78657700199983
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 4.397902059004991,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 36.34568001143634,
+          "p95": 62.77956601115875
+        }
+      },
+      "setup_s": 1.6799286710011074
+    },
+    {
+      "directory": "work/lab-next2/rot",
+      "report_sha256": "f8bc81fef6e99ce50bea6be7e36d77862cc7d05bb34d78682f1acd8803d005c5",
+      "checkpoint": "6646a7a34ad1db757b2add657aa99a7bbdc939f1ffe3e640906345d6aaa5216d",
+      "free_bias": 0.6,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.3,
+      "consensus": true,
+      "bridge": false,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.349697694978792,
+      "semantic_miou": 0.10141112803834926,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.128175493965728,
+        "car": 0.24364529632777562,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.0,
+        "pedestrian": 0.11813205847710109,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.08649538083343246,
+        "driveable_surface": 0.2554147024509837,
+        "other_flat": 0.0007499625018749063,
+        "sidewalk": 0.12063355027228051,
+        "terrain": 0.0986068068656799,
+        "manmade": 0.2271847376586036,
+        "vegetation": 0.3435400592601285
+      },
+      "response_ms_p95": 84.28298099897802,
+      "missed": 3,
+      "future_miou": [
+        0.09474863510986746,
+        0.09100209695587747,
+        0.08899440025737962
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.5406486631775835,
+        "pooled_moving_epe_mps": 3.0927122833510223,
+        "pooled_stationary_dynamic_epe_mps": 0.14607480581770343,
+        "pooled_dynamic_epe_bev_mps": 0.4630764817820624,
+        "pooled_static_epe_mps": 0.002744605867552342,
+        "pooled_overall_epe_mps": 0.052278910835957995,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5237399613400808,
+        "FDE_m": 0.7740248134983368,
+        "moving_ADE_m": 1.9471154585927626,
+        "moving_FDE_m": 2.910237731601222,
+        "stationary_ADE_m": 0.16507192929426626,
+        "stationary_FDE_m": 0.23573306627796717,
+        "displacement_error_by_horizon_m": [
+          0.2703195785637696,
+          0.5268754919581362,
+          0.7740248134983368
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 19.17088150366908,
+          "p95": 23.567155606724548
+        },
+        "gpu_with_copy_ms": {
+          "median": 41.2038045033114,
+          "p95": 42.5097487095627
+        },
+        "total_ms": {
+          "median": 69.61795100505697,
+          "p95": 74.06826404039748
+        },
+        "forecast_ms": {
+          "median": 8.838527501211502,
+          "p95": 11.6326918505365
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.8803904030064587,
+        "raw_bytes": 130022796,
+        "missed": 3,
+        "response_ms": {
+          "median": 70.7758799981093,
+          "p95": 84.28298099897802
+        }
+      },
+      "setup_s": 1.0190143510117196
+    },
+    {
+      "directory": "work/lab-next2/bridge",
+      "report_sha256": "697acbdefc53681e3f8563fe10b2a9aad198af9fbc62639aa9545aee055e8078",
+      "checkpoint": "6646a7a34ad1db757b2add657aa99a7bbdc939f1ffe3e640906345d6aaa5216d",
+      "free_bias": 0.6,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.3,
+      "consensus": true,
+      "bridge": true,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.3497019614829097,
+      "semantic_miou": 0.10141692309617042,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.12820740477670248,
+        "car": 0.24365911631721396,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.0,
+        "pedestrian": 0.11812796618976686,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.08654646324549237,
+        "driveable_surface": 0.2554147024509837,
+        "other_flat": 0.0007499625018749063,
+        "sidewalk": 0.12063355027228051,
+        "terrain": 0.0986068068656799,
+        "manmade": 0.2271847376586036,
+        "vegetation": 0.3435400592601285
+      },
+      "response_ms_p95": 70.87435499124695,
+      "missed": 0,
+      "future_miou": [
+        0.09474702361635937,
+        0.09099956533114237,
+        0.08900549080191729
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.5405545003621688,
+        "pooled_moving_epe_mps": 3.092009090416992,
+        "pooled_stationary_dynamic_epe_mps": 0.14607480581770343,
+        "pooled_dynamic_epe_bev_mps": 0.4629815975956548,
+        "pooled_static_epe_mps": 0.0027457624278649914,
+        "pooled_overall_epe_mps": 0.05227128966172392,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.523742958467723,
+        "FDE_m": 0.7740282738262814,
+        "moving_ADE_m": 1.947130349833252,
+        "moving_FDE_m": 2.9102549242542373,
+        "stationary_ADE_m": 0.16507192929426626,
+        "stationary_FDE_m": 0.23573306627796717,
+        "displacement_error_by_horizon_m": [
+          0.2703214160242789,
+          0.5268791855526087,
+          0.7740282738262814
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 21.494179003639147,
+          "p95": 28.90913919618469
+        },
+        "gpu_with_copy_ms": {
+          "median": 9.982159004721325,
+          "p95": 39.22065730585018
+        },
+        "total_ms": {
+          "median": 44.62651999347145,
+          "p95": 69.3215050479921
+        },
+        "forecast_ms": {
+          "median": 9.106801000598352,
+          "p95": 13.458880192774814
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.471087127996725,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 46.23427499609534,
+          "p95": 70.87435499124695
+        }
+      },
+      "setup_s": 2.7435679280024488
+    },
+    {
+      "directory": "work/lab-next2/wide",
+      "report_sha256": "1b4697edc280fe49bde981c7bfe7dd90c3ab87b5e3b48e5836086df8137eb2db",
+      "checkpoint": "6646a7a34ad1db757b2add657aa99a7bbdc939f1ffe3e640906345d6aaa5216d",
+      "free_bias": 0.25,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.3,
+      "consensus": true,
+      "bridge": true,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.3489244947413214,
+      "semantic_miou": 0.09974780657363813,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.12606942459089843,
+        "car": 0.24015329734080262,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.0,
+        "pedestrian": 0.11663932624173445,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.08693703350028258,
+        "driveable_surface": 0.2508049479323489,
+        "other_flat": 0.0007154099298898269,
+        "sidewalk": 0.11725996053918725,
+        "terrain": 0.09717926897610993,
+        "manmade": 0.22237603568751738,
+        "vegetation": 0.33783020043943873
+      },
+      "response_ms_p95": 51.574504002928734,
+      "missed": 0,
+      "future_miou": [
+        0.0936427365202684,
+        0.0900734630548569,
+        0.08813544574084903
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.537680478113917,
+        "pooled_moving_epe_mps": 3.070925371453243,
+        "pooled_stationary_dynamic_epe_mps": 0.14601617926173552,
+        "pooled_dynamic_epe_bev_mps": 0.46007276639045863,
+        "pooled_static_epe_mps": 0.0027598064248795327,
+        "pooled_overall_epe_mps": 0.052019378508897436,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5242535784913351,
+        "FDE_m": 0.7743544436728432,
+        "moving_ADE_m": 1.9500063682392417,
+        "moving_FDE_m": 2.912544123498441,
+        "stationary_ADE_m": 0.16498650647152527,
+        "stationary_FDE_m": 0.23556458387552012,
+        "displacement_error_by_horizon_m": [
+          0.27079427113022625,
+          0.5276120206709356,
+          0.7743544436728432
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 18.6530485007097,
+          "p95": 20.470053652388742
+        },
+        "gpu_with_copy_ms": {
+          "median": 8.313000507769175,
+          "p95": 22.31774214815232
+        },
+        "total_ms": {
+          "median": 35.76218550733756,
+          "p95": 50.09324225538876
+        },
+        "forecast_ms": {
+          "median": 8.429685498413164,
+          "p95": 10.923093747260282
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.096603313999367,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 37.71315699850675,
+          "p95": 51.574504002928734
+        }
+      },
+      "setup_s": 1.6994770539895399
+    },
+    {
+      "directory": "work/lab-next2/flow",
+      "report_sha256": "ddd9eab893647b108f22a28fd98d0682955652e90fe70a8bcfc11be34eaf60ba",
+      "checkpoint": "6646a7a34ad1db757b2add657aa99a7bbdc939f1ffe3e640906345d6aaa5216d",
+      "free_bias": 0.45,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.3,
+      "consensus": true,
+      "bridge": false,
+      "dynamic_bias": 0.0,
+      "occupancy_iou": 0.3499825492744034,
+      "semantic_miou": 0.10082515589799877,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.12736405328674383,
+        "car": 0.24232841392128293,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.0,
+        "pedestrian": 0.1176581486623134,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.08670065148503159,
+        "driveable_surface": 0.2538448308582815,
+        "other_flat": 0.0007337833871441151,
+        "sidewalk": 0.11943130301999044,
+        "terrain": 0.09815768117346382,
+        "manmade": 0.22541145266220503,
+        "vegetation": 0.3415721759115236
+      },
+      "response_ms_p95": 52.89325698686298,
+      "missed": 0,
+      "future_miou": [
+        0.09440387329442568,
+        0.09072371848934033,
+        0.08876880175306587
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.5394767548974659,
+        "pooled_moving_epe_mps": 3.084025754129529,
+        "pooled_stationary_dynamic_epe_mps": 0.14606473238692552,
+        "pooled_dynamic_epe_bev_mps": 0.46189550792910716,
+        "pooled_static_epe_mps": 0.0027688183839726936,
+        "pooled_overall_epe_mps": 0.05219297543378659,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5235342574648115,
+        "FDE_m": 0.7735700450979504,
+        "moving_ADE_m": 1.9461901791523495,
+        "moving_FDE_m": 2.9082026799328813,
+        "stationary_ADE_m": 0.1650475470395788,
+        "stationary_FDE_m": 0.2356765041772437,
+        "displacement_error_by_horizon_m": [
+          0.27027778654059426,
+          0.52675494075589,
+          0.7735700450979504
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 18.069945501338225,
+          "p95": 20.255285246821586
+        },
+        "gpu_with_copy_ms": {
+          "median": 5.711555510060862,
+          "p95": 22.66364340975997
+        },
+        "total_ms": {
+          "median": 32.383396493969485,
+          "p95": 51.15668909129454
+        },
+        "forecast_ms": {
+          "median": 8.421121994615532,
+          "p95": 10.588127662049372
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.4081640309887007,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 34.519093998824246,
+          "p95": 52.89325698686298
+        }
+      },
+      "setup_s": 1.707171518006362
+    },
+    {
+      "directory": "work/lab-next2/chosen",
+      "report_sha256": "3b44070dcebabdb4f9ad2cc92f5a3e76fa0d4b5951b98cca6b6b8d11f138490a",
+      "checkpoint": "6646a7a34ad1db757b2add657aa99a7bbdc939f1ffe3e640906345d6aaa5216d",
+      "free_bias": 0.6,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.3,
+      "consensus": true,
+      "bridge": false,
+      "dynamic_bias": 0.35,
+      "occupancy_iou": 0.35003310193833137,
+      "semantic_miou": 0.10127364077951428,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.12673589390716877,
+        "car": 0.24073359248285173,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.0,
+        "pedestrian": 0.11927080067715844,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.08766102087718959,
+        "driveable_surface": 0.2557213449090308,
+        "other_flat": 0.0007722007722007722,
+        "sidewalk": 0.1205031269294165,
+        "terrain": 0.09855583644923477,
+        "manmade": 0.22700733469806111,
+        "vegetation": 0.3434171007699159
+      },
+      "response_ms_p95": 48.54784600320272,
+      "missed": 0,
+      "future_miou": [
+        0.09469821113006055,
+        0.0910312094566306,
+        0.08912383683966796
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.534819844141916,
+        "pooled_moving_epe_mps": 3.049045361521353,
+        "pooled_stationary_dynamic_epe_mps": 0.14609612823341134,
+        "pooled_dynamic_epe_bev_mps": 0.4571820105622967,
+        "pooled_static_epe_mps": 0.003193093423728951,
+        "pooled_overall_epe_mps": 0.05214933616175181,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5228555190309809,
+        "FDE_m": 0.7726992022230484,
+        "moving_ADE_m": 1.9451850571933587,
+        "moving_FDE_m": 2.906148473969814,
+        "stationary_ADE_m": 0.16445105207339775,
+        "stationary_FDE_m": 0.23510385001701828,
+        "displacement_error_by_horizon_m": [
+          0.2697825379214576,
+          0.5260848169484368,
+          0.7726992022230484
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 18.183189000410493,
+          "p95": 21.633660793304443
+        },
+        "gpu_with_copy_ms": {
+          "median": 5.605879501672462,
+          "p95": 19.803942542057484
+        },
+        "total_ms": {
+          "median": 32.889439004065935,
+          "p95": 46.754003244132036
+        },
+        "forecast_ms": {
+          "median": 8.614207006758079,
+          "p95": 11.275978849880628
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.104314278010861,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 34.37101800227538,
+          "p95": 48.54784600320272
+        }
+      },
+      "setup_s": 1.5695216269959928
+    },
+    {
+      "directory": "work/lab-next2/repeat",
+      "report_sha256": "17a2d2970b5fc89bbb84d0ff77fdec120dc03690a49b9f52f5a06c53b3207b46",
+      "checkpoint": "6646a7a34ad1db757b2add657aa99a7bbdc939f1ffe3e640906345d6aaa5216d",
+      "free_bias": 0.6,
+      "cuda_graph": true,
+      "robust_radar": true,
+      "dice_weight": 1.3,
+      "consensus": true,
+      "bridge": false,
+      "dynamic_bias": 0.35,
+      "occupancy_iou": 0.35003310193833137,
+      "semantic_miou": 0.10127364077951428,
+      "class_iou": {
+        "barrier": 0.0,
+        "bicycle": 0.0,
+        "bus": 0.12673589390716877,
+        "car": 0.24073359248285173,
+        "construction_vehicle": 0.0,
+        "motorcycle": 0.0,
+        "pedestrian": 0.11927080067715844,
+        "traffic_cone": 0.0,
+        "trailer": 0.0,
+        "truck": 0.08766102087718959,
+        "driveable_surface": 0.2557213449090308,
+        "other_flat": 0.0007722007722007722,
+        "sidewalk": 0.1205031269294165,
+        "terrain": 0.09855583644923477,
+        "manmade": 0.22700733469806111,
+        "vegetation": 0.3434171007699159
+      },
+      "response_ms_p95": 49.389717998565175,
+      "missed": 0,
+      "future_miou": [
+        0.09469821113006055,
+        0.0910312094566306,
+        0.08912383683966796
+      ],
+      "flow": {
+        "moving_speed_threshold_mps": 0.5,
+        "pooled_dynamic_epe_mps": 0.534819844141916,
+        "pooled_moving_epe_mps": 3.049045361521353,
+        "pooled_stationary_dynamic_epe_mps": 0.14609612823341134,
+        "pooled_dynamic_epe_bev_mps": 0.4571820105622967,
+        "pooled_static_epe_mps": 0.003193093423728951,
+        "pooled_overall_epe_mps": 0.05214933616175181,
+        "trajectory_track_count": 1262,
+        "moving_track_count": 254,
+        "stationary_track_count": 1008,
+        "ADE_m": 0.5228555190309809,
+        "FDE_m": 0.7726992022230484,
+        "moving_ADE_m": 1.9451850571933587,
+        "moving_FDE_m": 2.906148473969814,
+        "stationary_ADE_m": 0.16445105207339775,
+        "stationary_FDE_m": 0.23510385001701828,
+        "displacement_error_by_horizon_m": [
+          0.2697825379214576,
+          0.5260848169484368,
+          0.7726992022230484
+        ]
+      },
+      "timing": {
+        "prep_ms": {
+          "median": 17.964094011404086,
+          "p95": 21.344020958349574
+        },
+        "gpu_with_copy_ms": {
+          "median": 5.530217502382584,
+          "p95": 20.078102891420713
+        },
+        "total_ms": {
+          "median": 31.895777501631528,
+          "p95": 47.74504014858394
+        },
+        "forecast_ms": {
+          "median": 8.25266950414516,
+          "p95": 10.275201609329088
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.2307069349917583,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 33.99577000527643,
+          "p95": 49.389717998565175
+        }
+      },
+      "setup_s": 1.624977986997692
+    }
+  ],
+  "label_sha256": "33f0b2621ec25a91ab2d32af5a69e8d92b3ea9d8622bcb922dd44d1518bf68d0",
+  "downstream_allowed": false,
+  "source": "nuScenes v1.0-mini validation",
+  "gpu": "RTX 3050 Laptop 4 GiB",
+  "lab": {
+    "gpu": {
+      "kinematic": {
+        "flow": {
+          "unit_flow": "m/s in anchor native LIDAR_TOP",
+          "unit_trajectory": "metres in anchor native LIDAR_TOP",
+          "moving_speed_threshold_mps": 0.5,
+          "by_horizon": [
+            {
+              "horizon_us": 500000,
+              "dynamic_voxel_count": 113952,
+              "moving_voxel_count": 15548,
+              "stationary_dynamic_voxel_count": 98404,
+              "static_voxel_count": 1139521,
+              "total_valid_flow_voxels": 1253473,
+              "dynamic_epe_mps": 0.40744916899289285,
+              "moving_epe_mps": 1.7456649854369048,
+              "stationary_dynamic_epe_mps": 0.19600879741409902,
+              "dynamic_epe_bev_mps": 0.3276105996967199,
+              "static_epe_mps": 0.005658430716456768,
+              "overall_epe_mps": 0.04218483232867853
+            },
+            {
+              "horizon_us": 1000000,
+              "dynamic_voxel_count": 112470,
+              "moving_voxel_count": 15069,
+              "stationary_dynamic_voxel_count": 97401,
+              "static_voxel_count": 1106459,
+              "total_valid_flow_voxels": 1218929,
+              "dynamic_epe_mps": 0.4340485756054045,
+              "moving_epe_mps": 2.0804592434827867,
+              "stationary_dynamic_epe_mps": 0.17933083275742806,
+              "dynamic_epe_bev_mps": 0.355145624011021,
+              "static_epe_mps": 0.010389879071602675,
+              "overall_epe_mps": 0.04948066581894948
+            },
+            {
+              "horizon_us": 1500000,
+              "dynamic_voxel_count": 110664,
+              "moving_voxel_count": 14521,
+              "stationary_dynamic_voxel_count": 96143,
+              "static_voxel_count": 1077426,
+              "total_valid_flow_voxels": 1188090,
+              "dynamic_epe_mps": 0.44658485886366894,
+              "moving_epe_mps": 2.374075579533243,
+              "stationary_dynamic_epe_mps": 0.15546546386028048,
+              "dynamic_epe_bev_mps": 0.36947555668845417,
+              "static_epe_mps": 0.014107093591533375,
+              "overall_epe_mps": 0.05439000096056738
+            }
+          ],
+          "pooled_dynamic_voxel_count": 337086,
+          "pooled_moving_voxel_count": 45138,
+          "pooled_stationary_dynamic_voxel_count": 291948,
+          "pooled_static_voxel_count": 3323406,
+          "pooled_dynamic_epe_mps": 0.4291722522581983,
+          "pooled_moving_epe_mps": 2.0595948208608563,
+          "pooled_stationary_dynamic_epe_mps": 0.17709307217059955,
+          "pooled_dynamic_epe_bev_mps": 0.350541862891165,
+          "pooled_static_epe_mps": 0.009972668177190929,
+          "pooled_overall_epe_mps": 0.04857576060288957,
+          "trajectory_track_count": 1262,
+          "moving_track_count": 254,
+          "stationary_track_count": 1008,
+          "ADE_m": 0.5165446342382705,
+          "FDE_m": 0.7751683677707237,
+          "moving_ADE_m": 1.7349503081610318,
+          "moving_FDE_m": 2.6303821103239664,
+          "stationary_ADE_m": 0.20952574418233647,
+          "stationary_FDE_m": 0.3076839524844901,
+          "displacement_error_by_horizon_m": [
+            0.25817342320909864,
+            0.5162921117349886,
+            0.7751683677707237
+          ]
+        },
+        "occupancy": [
+          {
+            "occupancy_iou": 0.43760227355735687,
+            "semantic_miou": 0.2111043308445759,
+            "valid_voxel_count": 15380503
+          },
+          {
+            "occupancy_iou": 0.4359901966729208,
+            "semantic_miou": 0.20119090868772532,
+            "valid_voxel_count": 14329399
+          },
+          {
+            "occupancy_iou": 0.4361425220235139,
+            "semantic_miou": 0.19502221131794586,
+            "valid_voxel_count": 13490977
+          }
+        ]
+      },
+      "temporal": {
+        "flow": {
+          "unit_flow": "m/s in anchor native LIDAR_TOP",
+          "unit_trajectory": "metres in anchor native LIDAR_TOP",
+          "moving_speed_threshold_mps": 0.5,
+          "by_horizon": [
+            {
+              "horizon_us": 500000,
+              "dynamic_voxel_count": 113952,
+              "moving_voxel_count": 15548,
+              "stationary_dynamic_voxel_count": 98404,
+              "static_voxel_count": 1139521,
+              "total_valid_flow_voxels": 1253473,
+              "dynamic_epe_mps": 0.45091035452427336,
+              "moving_epe_mps": 1.978318288389441,
+              "stationary_dynamic_epe_mps": 0.209577297729223,
+              "dynamic_epe_bev_mps": 0.37263945708345814,
+              "static_epe_mps": 0.004274699991297185,
+              "overall_epe_mps": 0.044877908919883365
+            },
+            {
+              "horizon_us": 1000000,
+              "dynamic_voxel_count": 112470,
+              "moving_voxel_count": 15069,
+              "stationary_dynamic_voxel_count": 97401,
+              "static_voxel_count": 1106459,
+              "total_valid_flow_voxels": 1218929,
+              "dynamic_epe_mps": 0.46736886618115525,
+              "moving_epe_mps": 2.2591534174780468,
+              "stationary_dynamic_epe_mps": 0.1901601933413228,
+              "dynamic_epe_bev_mps": 0.38713592342072467,
+              "static_epe_mps": 0.0041422126297834564,
+              "overall_epe_mps": 0.046883915981597045
+            },
+            {
+              "horizon_us": 1500000,
+              "dynamic_voxel_count": 110664,
+              "moving_voxel_count": 14521,
+              "stationary_dynamic_voxel_count": 96143,
+              "static_voxel_count": 1077426,
+              "total_valid_flow_voxels": 1188090,
+              "dynamic_epe_mps": 0.4675764824161214,
+              "moving_epe_mps": 2.4762344847663966,
+              "stationary_dynamic_epe_mps": 0.16419795117366778,
+              "dynamic_epe_bev_mps": 0.38985161073621677,
+              "static_epe_mps": 0.004359863447614089,
+              "overall_epe_mps": 0.04750592470688813
+            }
+          ],
+          "pooled_dynamic_voxel_count": 337086,
+          "pooled_moving_voxel_count": 45138,
+          "pooled_stationary_dynamic_voxel_count": 291948,
+          "pooled_static_voxel_count": 3323406,
+          "pooled_dynamic_epe_mps": 0.4618732221102098,
+          "pooled_moving_epe_mps": 2.2322539002425574,
+          "pooled_stationary_dynamic_epe_mps": 0.18815515440103917,
+          "pooled_dynamic_epe_bev_mps": 0.38312693903400263,
+          "pooled_static_epe_mps": 0.004258200499075223,
+          "pooled_overall_epe_mps": 0.04639887917691714,
+          "trajectory_track_count": 1262,
+          "moving_track_count": 254,
+          "stationary_track_count": 1008,
+          "ADE_m": 0.5286322401484362,
+          "FDE_m": 0.7861213850078063,
+          "moving_ADE_m": 1.7151674764683729,
+          "moving_FDE_m": 2.591573077528031,
+          "stationary_ADE_m": 0.22964419448845225,
+          "stationary_FDE_m": 0.33117621645608303,
+          "displacement_error_by_horizon_m": [
+            0.2683552902540379,
+            0.5314200451834646,
+            0.7861213850078063
+          ]
+        },
+        "occupancy": [
+          {
+            "occupancy_iou": 0.44476296061081855,
+            "semantic_miou": 0.21134495290803623,
+            "valid_voxel_count": 15380503
+          },
+          {
+            "occupancy_iou": 0.4424855145441654,
+            "semantic_miou": 0.20318452454135333,
+            "valid_voxel_count": 14329399
+          },
+          {
+            "occupancy_iou": 0.44225655932956126,
+            "semantic_miou": 0.19759002749519636,
+            "valid_voxel_count": 13490977
+          }
+        ]
+      },
+      "hybrid": {
+        "flow": {
+          "unit_flow": "m/s in anchor native LIDAR_TOP",
+          "unit_trajectory": "metres in anchor native LIDAR_TOP",
+          "moving_speed_threshold_mps": 0.5,
+          "by_horizon": [
+            {
+              "horizon_us": 500000,
+              "dynamic_voxel_count": 113952,
+              "moving_voxel_count": 15548,
+              "stationary_dynamic_voxel_count": 98404,
+              "static_voxel_count": 1139521,
+              "total_valid_flow_voxels": 1253473,
+              "dynamic_epe_mps": 0.44099876941572713,
+              "moving_epe_mps": 1.981412559786032,
+              "stationary_dynamic_epe_mps": 0.1976107563372962,
+              "dynamic_epe_bev_mps": 0.36207416264470527,
+              "static_epe_mps": 0.0026641801793906403,
+              "overall_epe_mps": 0.04251274741032343
+            },
+            {
+              "horizon_us": 1000000,
+              "dynamic_voxel_count": 112470,
+              "moving_voxel_count": 15069,
+              "stationary_dynamic_voxel_count": 97401,
+              "static_voxel_count": 1106459,
+              "total_valid_flow_voxels": 1218929,
+              "dynamic_epe_mps": 0.4584794600825845,
+              "moving_epe_mps": 2.254267843885534,
+              "stationary_dynamic_epe_mps": 0.18065134911401023,
+              "dynamic_epe_bev_mps": 0.37959303768982494,
+              "static_epe_mps": 0.002878655607803978,
+              "overall_epe_mps": 0.044916725486589835
+            },
+            {
+              "horizon_us": 1500000,
+              "dynamic_voxel_count": 110664,
+              "moving_voxel_count": 14521,
+              "stationary_dynamic_voxel_count": 96143,
+              "static_voxel_count": 1077426,
+              "total_valid_flow_voxels": 1188090,
+              "dynamic_epe_mps": 0.4601951466200969,
+              "moving_epe_mps": 2.469643965674435,
+              "stationary_dynamic_epe_mps": 0.15669716450876012,
+              "dynamic_epe_bev_mps": 0.3830930612906453,
+              "static_epe_mps": 0.0032870340747108394,
+              "overall_epe_mps": 0.04584549291766264
+            }
+          ],
+          "pooled_dynamic_voxel_count": 337086,
+          "pooled_moving_voxel_count": 45138,
+          "pooled_stationary_dynamic_voxel_count": 291948,
+          "pooled_static_voxel_count": 3323406,
+          "pooled_dynamic_epe_mps": 0.45313336167481183,
+          "pooled_moving_epe_mps": 2.2295685374766894,
+          "pooled_stationary_dynamic_epe_mps": 0.17847920317671204,
+          "pooled_dynamic_epe_bev_mps": 0.3748198218417022,
+          "pooled_static_epe_mps": 0.0029375103861321744,
+          "pooled_overall_epe_mps": 0.04439497531912366,
+          "trajectory_track_count": 1262,
+          "moving_track_count": 254,
+          "stationary_track_count": 1008,
+          "ADE_m": 0.5167678552563463,
+          "FDE_m": 0.7754556608111797,
+          "moving_ADE_m": 1.7196748879392045,
+          "moving_FDE_m": 2.60590294951073,
+          "stationary_ADE_m": 0.21365437678268945,
+          "stationary_FDE_m": 0.31421199877776124,
+          "displacement_error_by_horizon_m": [
+            0.25853232768729334,
+            0.5163155772705659,
+            0.7754556608111797
+          ]
+        },
+        "occupancy": [
+          {
+            "occupancy_iou": 0.44476296061081855,
+            "semantic_miou": 0.21134495290803623,
+            "valid_voxel_count": 15380503
+          },
+          {
+            "occupancy_iou": 0.4424855145441654,
+            "semantic_miou": 0.20318452454135333,
+            "valid_voxel_count": 14329399
+          },
+          {
+            "occupancy_iou": 0.44225655932956126,
+            "semantic_miou": 0.19759002749519636,
+            "valid_voxel_count": 13490977
+          }
+        ]
+      }
+    },
+    "gpu_ms": {
+      "model_ms": {
+        "median": 221.5379280023626,
+        "p95": 344.5680215008906
+      },
+      "gate_ms": {
+        "median": 15.00685499922838,
+        "p95": 18.45304099333589
+      },
+      "cached_forecast_ms": {
+        "median": 1339.4958735079854,
+        "p95": 1547.9730872430082
+      },
+      "checks_with_sensor_io_ms": {
+        "median": 277.60247999685816,
+        "p95": 306.4002780010924
+      }
+    },
+    "cpu_ms": {
+      "model_ms": {
+        "median": 1945.7854940046673,
+        "p95": 2154.1547419983544
+      },
+      "gate_ms": {
+        "median": 16.725771507481113,
+        "p95": 24.38260925191571
+      },
+      "cached_forecast_ms": {
+        "median": 3400.341381508042,
+        "p95": 3797.746603260748
+      },
+      "checks_with_sensor_io_ms": {
+        "median": 303.1019554982777,
+        "p95": 480.94207825124613
+      }
+    },
+    "coverage": {
+      "empirical_coverage_overall": 0.9428276923076921,
+      "empirical_coverage_dynamic": 0.9573888461538462,
+      "empirical_coverage_geo_occupied": 0.9020526923076922
+    },
+    "risk": {
+      "tp": 0,
+      "fp": 33,
+      "fn": 0,
+      "tn": 45,
+      "unobserved": 0
+    },
+    "priority": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 73,
+      "unobserved": 0
+    },
+    "conservative": {
+      "original": {
+        "tp": 0,
+        "fp": 27,
+        "fn": 0,
+        "tn": 51,
+        "unobserved": 0
+      },
+      "shifted": {
+        "tp": 197,
+        "fp": 47,
+        "fn": 9,
+        "tn": 59,
+        "unobserved": 0
+      }
+    },
+    "shifted": {
+      "counts": {
+        "tp": 197,
+        "fp": 54,
+        "fn": 9,
+        "tn": 52,
+        "unobserved": 0
+      },
+      "priority_counts": {
+        "tp": 179,
+        "fp": 26,
+        "fn": 27,
+        "tn": 80,
+        "unobserved": 0
+      }
+    },
+    "before": {
+      "sample_count": 2079395,
+      "ece": 0.049229,
+      "brier_top1": 0.053412,
+      "nll_top1": 0.254711,
+      "mean_confidence": 0.985602,
+      "mean_accuracy": 0.936375,
+      "bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.0667,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_low": 0.0667,
+          "bin_high": 0.1333,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_low": 0.1333,
+          "bin_high": 0.2,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.2667,
+          "count": 20,
+          "avg_confidence": 0.24908,
+          "empirical_accuracy": 0.35
+        },
+        {
+          "bin_low": 0.2667,
+          "bin_high": 0.3333,
+          "count": 187,
+          "avg_confidence": 0.30925,
+          "empirical_accuracy": 0.24064
+        },
+        {
+          "bin_low": 0.3333,
+          "bin_high": 0.4,
+          "count": 957,
+          "avg_confidence": 0.37154,
+          "empirical_accuracy": 0.28631
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.4667,
+          "count": 2231,
+          "avg_confidence": 0.4373,
+          "empirical_accuracy": 0.32138
+        },
+        {
+          "bin_low": 0.4667,
+          "bin_high": 0.5333,
+          "count": 7281,
+          "avg_confidence": 0.50678,
+          "empirical_accuracy": 0.39761
+        },
+        {
+          "bin_low": 0.5333,
+          "bin_high": 0.6,
+          "count": 9746,
+          "avg_confidence": 0.56695,
+          "empirical_accuracy": 0.43915
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.6667,
+          "count": 10333,
+          "avg_confidence": 0.6337,
+          "empirical_accuracy": 0.45176
+        },
+        {
+          "bin_low": 0.6667,
+          "bin_high": 0.7333,
+          "count": 11272,
+          "avg_confidence": 0.70039,
+          "empirical_accuracy": 0.48563
+        },
+        {
+          "bin_low": 0.7333,
+          "bin_high": 0.8,
+          "count": 13246,
+          "avg_confidence": 0.76769,
+          "empirical_accuracy": 0.49766
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.8667,
+          "count": 17690,
+          "avg_confidence": 0.83529,
+          "empirical_accuracy": 0.52233
+        },
+        {
+          "bin_low": 0.8667,
+          "bin_high": 0.9333,
+          "count": 29775,
+          "avg_confidence": 0.90393,
+          "empirical_accuracy": 0.57303
+        },
+        {
+          "bin_low": 0.9333,
+          "bin_high": 1.0,
+          "count": 1976657,
+          "avg_confidence": 0.99792,
+          "empirical_accuracy": 0.95911
+        }
+      ]
+    },
+    "after": {
+      "sample_count": 2079395,
+      "ece": 0.020111,
+      "brier_top1": 0.045691,
+      "nll_top1": 0.160905,
+      "mean_confidence": 0.952442,
+      "mean_accuracy": 0.936375,
+      "bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.0667,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_low": 0.0667,
+          "bin_high": 0.1333,
+          "count": 0,
+          "avg_confidence": null,
+          "empirical_accuracy": null
+        },
+        {
+          "bin_low": 0.1333,
+          "bin_high": 0.2,
+          "count": 207,
+          "avg_confidence": 0.18571,
+          "empirical_accuracy": 0.25121
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.2667,
+          "count": 3210,
+          "avg_confidence": 0.24161,
+          "empirical_accuracy": 0.31028
+        },
+        {
+          "bin_low": 0.2667,
+          "bin_high": 0.3333,
+          "count": 14874,
+          "avg_confidence": 0.30326,
+          "empirical_accuracy": 0.41764
+        },
+        {
+          "bin_low": 0.3333,
+          "bin_high": 0.4,
+          "count": 15591,
+          "avg_confidence": 0.36631,
+          "empirical_accuracy": 0.45404
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.4667,
+          "count": 14341,
+          "avg_confidence": 0.43339,
+          "empirical_accuracy": 0.49313
+        },
+        {
+          "bin_low": 0.4667,
+          "bin_high": 0.5333,
+          "count": 14284,
+          "avg_confidence": 0.50014,
+          "empirical_accuracy": 0.50322
+        },
+        {
+          "bin_low": 0.5333,
+          "bin_high": 0.6,
+          "count": 14952,
+          "avg_confidence": 0.56687,
+          "empirical_accuracy": 0.54013
+        },
+        {
+          "bin_low": 0.6,
+          "bin_high": 0.6667,
+          "count": 16793,
+          "avg_confidence": 0.63406,
+          "empirical_accuracy": 0.56839
+        },
+        {
+          "bin_low": 0.6667,
+          "bin_high": 0.7333,
+          "count": 19544,
+          "avg_confidence": 0.70105,
+          "empirical_accuracy": 0.60371
+        },
+        {
+          "bin_low": 0.7333,
+          "bin_high": 0.8,
+          "count": 25767,
+          "avg_confidence": 0.76861,
+          "empirical_accuracy": 0.6442
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 0.8667,
+          "count": 40598,
+          "avg_confidence": 0.83628,
+          "empirical_accuracy": 0.70673
+        },
+        {
+          "bin_low": 0.8667,
+          "bin_high": 0.9333,
+          "count": 90063,
+          "avg_confidence": 0.90576,
+          "empirical_accuracy": 0.8028
+        },
+        {
+          "bin_low": 0.9333,
+          "bin_high": 1.0,
+          "count": 1809171,
+          "avg_confidence": 0.98827,
+          "empirical_accuracy": 0.97917
+        }
+      ]
+    }
+  },
+  "live": {
+    "Thăm dò 100 ms": {
+      "n": 50,
+      "median": 124.35009765625,
+      "p95": 150.51496582031245,
+      "measurements": [
+        158.260009765625,
+        124.3701171875,
+        125.22998046875,
+        124.6201171875,
+        123.8798828125,
+        124.050048828125,
+        123.7099609375,
+        123.9599609375,
+        124.6201171875,
+        123.820068359375,
+        123.919921875,
+        123.989990234375,
+        124.330078125,
+        124.469970703125,
+        124.06005859375,
+        124.659912109375,
+        124.1298828125,
+        124.659912109375,
+        124.31005859375,
+        124.639892578125,
+        125.530029296875,
+        124.260009765625,
+        124.669921875,
+        124.530029296875,
+        123.699951171875,
+        125.56005859375,
+        124.330078125,
+        126.340087890625,
+        124.800048828125,
+        124.25,
+        124.110107421875,
+        124.449951171875,
+        123.72998046875,
+        125.360107421875,
+        124.0400390625,
+        124.449951171875,
+        174.43994140625,
+        157.760009765625,
+        108.0400390625,
+        123.909912109375,
+        125.139892578125,
+        124.56005859375,
+        141.659912109375,
+        124.800048828125,
+        107.760009765625,
+        108.60009765625,
+        108.52001953125,
+        124.280029296875,
+        125.530029296875,
+        108.010009765625
+      ]
+    },
+    "Chờ frame mới": {
+      "n": 35,
+      "median": 66.7900390625,
+      "p95": 93.8399658203124,
+      "measurements": [
+        135.590087890625,
+        66.389892578125,
+        66.89990234375,
+        66.830078125,
+        66.679931640625,
+        66.070068359375,
+        66.7900390625,
+        117.429931640625,
+        66.159912109375,
+        66.3701171875,
+        66.18994140625,
+        66.919921875,
+        66.68994140625,
+        66.530029296875,
+        83.489990234375,
+        66.81005859375,
+        67.280029296875,
+        50.050048828125,
+        66.8798828125,
+        66.679931640625,
+        66.64990234375,
+        66.7099609375,
+        66.89990234375,
+        66.699951171875,
+        66.85009765625,
+        83.72998046875,
+        66.719970703125,
+        67,
+        50.31005859375,
+        66.860107421875,
+        66.1201171875,
+        66.1298828125,
+        66.989990234375,
+        83.64990234375,
+        83.570068359375
+      ]
+    }
+  },
+  "fp32": {
+    "occupancy": {
+      "metrics": {
+        "occupancy_iou": 0.4417857207068074,
+        "semantic_miou": 0.23068032969893656,
+        "valid_voxel_count": 50536501
+      },
+      "sessions": [
+        {
+          "id": "b90dcbdc961d484abae7e37065086308",
+          "predictions_new": 46,
+          "predictions_cached": 0,
+          "wall_s": 1949.445019423
+        },
+        {
+          "id": "a76383c439954935bc229073436a0252",
+          "predictions_new": 33,
+          "predictions_cached": 46,
+          "wall_s": 1649.658168058
+        }
+      ],
+      "warm_count": 77,
+      "wall_s": 3599.103187481,
+      "peak_mib": 5455.810546875,
+      "timing_s": {
+        "preprocessing_s": {
+          "median": 3.020156448000307,
+          "p95": 3.61689150039997
+        },
+        "forward_s": {
+          "median": 39.256537381999806,
+          "p95": 45.36151540719991
+        },
+        "frame_wall_s": {
+          "median": 46.988214523999886,
+          "p95": 51.156575451800016
+        }
+      }
+    },
+    "fast-fp32": {
+      "metrics": {
+        "occupancy_iou": 0.4417889999347502,
+        "semantic_miou": 0.2306744823224503,
+        "valid_voxel_count": 50536501
+      },
+      "sessions": [
+        {
+          "id": "d808ae67186a4bf9bdafc55d343ad1ac",
+          "predictions_new": 79,
+          "predictions_cached": 0,
+          "wall_s": 690.970494594003
+        }
+      ],
+      "warm_count": 78,
+      "wall_s": 690.970494594003,
+      "peak_mib": 2529.72509765625,
+      "timing_s": {
+        "preprocessing_s": {
+          "median": 0.5529334474995267,
+          "p95": 0.8392209086443462
+        },
+        "forward_s": {
+          "median": 3.3541555225019692,
+          "p95": 12.458529135858365
+        },
+        "frame_wall_s": {
+          "median": 6.048895537001954,
+          "p95": 15.183641046896037
+        }
+      }
+    }
+  },
+  "matched_forward_s": {
+    "count": 77,
+    "median": {
+      "occupancy": 39.256537381999806,
+      "fast-fp32": 3.3553245390066877
+    }
+  },
+  "forward_speedup": 11.699773576484299,
+  "detection": {
+    "metrics": {
+      "mAP": 0.41280115564259257,
+      "NDS": 0.47759091555233457,
+      "per_class_ap": {
+        "car": 0.8748608091318228,
+        "truck": 0.6741976587781763,
+        "bus": 0.9769384010181086,
+        "trailer": 0.0,
+        "construction_vehicle": 0.0,
+        "pedestrian": 0.8725740842625782,
+        "motorcycle": 0.4904060184888605,
+        "bicycle": 0.2388449282760596,
+        "traffic_cone": 0.0001896564703194925,
+        "barrier": 0.0
+      },
+      "per_class_ap_by_distance": {
+        "car": {
+          "0.5": 0.7493479072727236,
+          "1.0": 0.8871900796985397,
+          "2.0": 0.9254346380533828,
+          "4.0": 0.9374706115026452
+        },
+        "truck": {
+          "0.5": 0.6360525137768106,
+          "1.0": 0.6639703899013095,
+          "2.0": 0.6841701474060199,
+          "4.0": 0.7125975840285651
+        },
+        "bus": {
+          "0.5": 0.9330385043573334,
+          "1.0": 0.9915716999050337,
+          "2.0": 0.9915716999050337,
+          "4.0": 0.9915716999050337
+        },
+        "trailer": {
+          "0.5": 0.0,
+          "1.0": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.0
+        },
+        "construction_vehicle": {
+          "0.5": 0.0,
+          "1.0": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.0
+        },
+        "pedestrian": {
+          "0.5": 0.8381888645674985,
+          "1.0": 0.8590856240730504,
+          "2.0": 0.8820448030724616,
+          "4.0": 0.9109770453373023
+        },
+        "motorcycle": {
+          "0.5": 0.41291562927723596,
+          "1.0": 0.4939578887356639,
+          "2.0": 0.5147155916231985,
+          "4.0": 0.5400349643193436
+        },
+        "bicycle": {
+          "0.5": 0.19181069835825915,
+          "1.0": 0.2545230049153264,
+          "2.0": 0.2545230049153264,
+          "4.0": 0.2545230049153264
+        },
+        "traffic_cone": {
+          "0.5": 0.0,
+          "1.0": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.00075862588127797
+        },
+        "barrier": {
+          "0.5": 0.0,
+          "1.0": 0.0,
+          "2.0": 0.0,
+          "4.0": 0.0
+        }
+      },
+      "tp_errors": {
+        "trans_err": 0.4435548293474624,
+        "scale_err": 0.4535860054471,
+        "orient_err": 0.5629353794727386,
+        "vel_err": 0.4863652483484102,
+        "attr_err": 0.3416551600739063
+      },
+      "per_class_tp_errors": {
+        "car": {
+          "trans_err": 0.19958362281182504,
+          "scale_err": 0.16443304498176162,
+          "orient_err": 0.2434134525565811,
+          "vel_err": 0.1634632125044957,
+          "attr_err": 0.10707615948168826
+        },
+        "truck": {
+          "trans_err": 0.18307952061304208,
+          "scale_err": 0.19818330742841198,
+          "orient_err": 0.07445880399801773,
+          "vel_err": 0.39670043762770324,
+          "attr_err": 0.20837968419945738
+        },
+        "bus": {
+          "trans_err": 0.20391763462214327,
+          "scale_err": 0.128397843606264,
+          "orient_err": 0.03026812005371195,
+          "vel_err": 0.5784262758548132,
+          "attr_err": 0.22828346564917323
+        },
+        "trailer": {
+          "trans_err": 1.0,
+          "scale_err": 1.0,
+          "orient_err": 1.0,
+          "vel_err": 1.0,
+          "attr_err": 1.0
+        },
+        "construction_vehicle": {
+          "trans_err": 1.0,
+          "scale_err": 1.0,
+          "orient_err": 1.0,
+          "vel_err": 1.0,
+          "attr_err": 1.0
+        },
+        "pedestrian": {
+          "trans_err": 0.1536442962643231,
+          "scale_err": 0.24176642628127443,
+          "orient_err": 0.3640891074357876,
+          "vel_err": 0.25028682774628547,
+          "attr_err": 0.13163507590477638
+        },
+        "motorcycle": {
+          "trans_err": 0.26904827444950435,
+          "scale_err": 0.27581799977988686,
+          "orient_err": 0.8288321883965999,
+          "vel_err": 0.05584586155175013,
+          "attr_err": 0.027618144660134153
+        },
+        "bicycle": {
+          "trans_err": 0.25045937249836137,
+          "scale_err": 0.17299785717598792,
+          "orient_err": 0.5253567428139501,
+          "vel_err": 0.4461993715022339,
+          "attr_err": 0.030248750696020885
+        },
+        "traffic_cone": {
+          "trans_err": 0.17581557221542476,
+          "scale_err": 0.3542635752174129,
+          "orient_err": null,
+          "vel_err": null,
+          "attr_err": null
+        },
+        "barrier": {
+          "trans_err": 1.0,
+          "scale_err": 1.0,
+          "orient_err": 1.0,
+          "vel_err": null,
+          "attr_err": null
+        }
+      }
+    },
+    "latency": {
+      "sample_count": 80,
+      "median_s": 0.06972584749746602,
+      "p95_s": 0.1027640431515465
+    }
+  },
+  "stress": [
+    {
+      "config": "CR",
+      "scenario": "clean",
+      "input_mode": "clean_real",
+      "frame_count": 4,
+      "iou_pct": 35.1,
+      "miou_pct": 18.37,
+      "median_latency_ms": 3276.5,
+      "frame_latency_ms": [
+        4473.092256012023,
+        3174.764804993174,
+        3166.8481079977937,
+        3378.2058759970823
+      ],
+      "provenance": [
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 42,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 59,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 76,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 93,
+          "notes": ""
+        }
+      ],
+      "reserved_mib": [
+        2678.0,
+        3222.0,
+        3100.0,
+        3644.0
+      ],
+      "cache_release_ms": [
+        14.00706300046295,
+        13.107527993270196,
+        18.959937006002292
+      ],
+      "peak_vram_mb": 2313.3
+    },
+    {
+      "config": "CR",
+      "scenario": "rain_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 31.32,
+      "miou_pct": 15.17,
+      "median_latency_ms": 3295.9,
+      "frame_latency_ms": [
+        3248.2406409981195,
+        4533.213331000297,
+        3343.460817995947,
+        3146.934660995612
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 42,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 59,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 76,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 93,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3644.0,
+        4188.0,
+        3644.0,
+        3100.0
+      ],
+      "cache_release_ms": [
+        8.18598800105974,
+        52.94724099803716,
+        43.25502699066419,
+        9.471640005358495
+      ],
+      "peak_vram_mb": 2313.6
+    },
+    {
+      "config": "CR",
+      "scenario": "rain_s3",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 24.3,
+      "miou_pct": 5.61,
+      "median_latency_ms": 3235.8,
+      "frame_latency_ms": [
+        3351.5422150085215,
+        3336.3268969987985,
+        3135.259299990139,
+        3098.461411995231
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 42,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 59,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 76,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 93,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3646.0,
+        3100.0,
+        3100.0,
+        3644.0
+      ],
+      "cache_release_ms": [
+        20.02258198626805,
+        16.751845003454946,
+        8.241295989137143,
+        12.69238100212533
+      ],
+      "peak_vram_mb": 2311.5
+    },
+    {
+      "config": "CR",
+      "scenario": "fog_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 34.57,
+      "miou_pct": 17.82,
+      "median_latency_ms": 3088.0,
+      "frame_latency_ms": [
+        3356.453351007076,
+        3090.062724004383,
+        3072.6216349867173,
+        3085.951022003428
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 42,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 59,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 76,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 93,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3644.0,
+        3100.0,
+        3644.0,
+        3644.0
+      ],
+      "cache_release_ms": [
+        17.384462000336498,
+        7.708913006354123,
+        12.00044401048217,
+        11.584848994971253
+      ],
+      "peak_vram_mb": 2311.4
+    },
+    {
+      "config": "CR",
+      "scenario": "cam_front_drop",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 30.56,
+      "miou_pct": 16.5,
+      "median_latency_ms": 3644.8,
+      "frame_latency_ms": [
+        3084.452061986667,
+        3130.432453006506,
+        4159.137138994993,
+        7337.594458003878
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 42,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 59,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 76,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 93,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        }
+      ],
+      "reserved_mib": [
+        3644.0,
+        3644.0,
+        4188.0,
+        4730.0
+      ],
+      "cache_release_ms": [
+        11.91012300841976,
+        9.635897004045546,
+        37.91859099874273,
+        137.00822601094842
+      ],
+      "peak_vram_mb": 2313.3
+    },
+    {
+      "config": "CR",
+      "scenario": "extrinsic_drift_2deg",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 34.64,
+      "miou_pct": 17.03,
+      "median_latency_ms": 3389.4,
+      "frame_latency_ms": [
+        3523.128084008931,
+        4601.627233991167,
+        3255.5988270032685,
+        3145.8160699985456
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 42,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 59,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 76,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 93,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        }
+      ],
+      "reserved_mib": [
+        3644.0,
+        4188.0,
+        3644.0,
+        3644.0
+      ],
+      "cache_release_ms": [
+        14.455982993240468,
+        60.89828399126418,
+        28.286905988352373,
+        13.623680992168374
+      ],
+      "peak_vram_mb": 2313.0
+    },
+    {
+      "config": "CL",
+      "scenario": "clean",
+      "input_mode": "clean_real",
+      "frame_count": 4,
+      "iou_pct": 44.84,
+      "miou_pct": 21.96,
+      "median_latency_ms": 3249.2,
+      "frame_latency_ms": [
+        3375.1524679973954,
+        3235.9294339985354,
+        3256.7259710049257,
+        3241.6360399947735
+      ],
+      "provenance": [
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 42,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 59,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 76,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 93,
+          "notes": ""
+        }
+      ],
+      "reserved_mib": [
+        2812.0,
+        2814.0,
+        3358.0,
+        3356.0
+      ],
+      "cache_release_ms": [
+        13.096116002998315,
+        13.511958008166403
+      ],
+      "peak_vram_mb": 2439.6
+    },
+    {
+      "config": "CL",
+      "scenario": "rain_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 36.14,
+      "miou_pct": 15.83,
+      "median_latency_ms": 3296.7,
+      "frame_latency_ms": [
+        3233.2843619951745,
+        3413.396638003178,
+        3338.559310999699,
+        3254.8789150023367
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 42,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 59,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 76,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 93,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3356.0,
+        3900.0,
+        3900.0,
+        3356.0
+      ],
+      "cache_release_ms": [
+        8.664250999572687,
+        15.136189002078027,
+        30.931203000363894,
+        5.85222800145857
+      ],
+      "peak_vram_mb": 2438.9
+    },
+    {
+      "config": "CL",
+      "scenario": "rain_s3",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 32.11,
+      "miou_pct": 6.95,
+      "median_latency_ms": 3554.7,
+      "frame_latency_ms": [
+        5038.0907299986575,
+        3649.748477007961,
+        3459.5550289959647,
+        3391.7068220034707
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 42,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 59,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 76,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 93,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        4444.0,
+        3900.0,
+        3900.0,
+        3900.0
+      ],
+      "cache_release_ms": [
+        85.97211200685706,
+        68.13651099218987,
+        22.80358999269083,
+        14.755020005395636
+      ],
+      "peak_vram_mb": 2438.7
+    },
+    {
+      "config": "CL",
+      "scenario": "fog_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 37.02,
+      "miou_pct": 18.69,
+      "median_latency_ms": 3397.1,
+      "frame_latency_ms": [
+        3407.6826500095194,
+        3490.339511001366,
+        3386.5876180061605,
+        3250.1449789997423
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 42,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 59,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 76,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 93,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3900.0,
+        3900.0,
+        3900.0,
+        3356.0
+      ],
+      "cache_release_ms": [
+        30.739017005544156,
+        19.323988002724946,
+        36.08836898638401,
+        13.625598992803134
+      ],
+      "peak_vram_mb": 2439.4
+    },
+    {
+      "config": "CL",
+      "scenario": "cam_front_drop",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 43.37,
+      "miou_pct": 20.19,
+      "median_latency_ms": 4212.7,
+      "frame_latency_ms": [
+        3441.5572919970145,
+        3637.363390007522,
+        6004.787746001966,
+        4787.998653991963
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 42,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 59,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 76,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 93,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        }
+      ],
+      "reserved_mib": [
+        3900.0,
+        3900.0,
+        4444.0,
+        4444.0
+      ],
+      "cache_release_ms": [
+        21.22776600299403,
+        10.699892998673022,
+        65.16526700579561,
+        110.27206399012357
+      ],
+      "peak_vram_mb": 2439.3
+    },
+    {
+      "config": "CL",
+      "scenario": "extrinsic_drift_2deg",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 44.7,
+      "miou_pct": 20.79,
+      "median_latency_ms": 3471.4,
+      "frame_latency_ms": [
+        3471.869829998468,
+        3470.876037987182,
+        3242.45030801103,
+        5512.002685994958
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 42,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 59,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 76,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 93,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        }
+      ],
+      "reserved_mib": [
+        3900.0,
+        3900.0,
+        3356.0,
+        4444.0
+      ],
+      "cache_release_ms": [
+        14.103225010330789,
+        30.564772998332046,
+        4.816236003534868,
+        68.01612599520013
+      ],
+      "peak_vram_mb": 2441.1
+    },
+    {
+      "config": "CLR",
+      "scenario": "clean",
+      "input_mode": "clean_real",
+      "frame_count": 4,
+      "iou_pct": 45.69,
+      "miou_pct": 22.79,
+      "median_latency_ms": 3293.4,
+      "frame_latency_ms": [
+        3728.305224009091,
+        3261.5257230063435,
+        3234.3019360123435,
+        3325.2100460085785
+      ],
+      "provenance": [
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 42,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 59,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 76,
+          "notes": ""
+        },
+        {
+          "input_mode": "clean_real",
+          "scenario": "clean",
+          "seed": 93,
+          "notes": ""
+        }
+      ],
+      "reserved_mib": [
+        2916.0,
+        3460.0,
+        3358.0,
+        3356.0
+      ],
+      "cache_release_ms": [
+        15.422279990161769,
+        13.7215099966852,
+        12.721197999780998
+      ],
+      "peak_vram_mb": 2526.1
+    },
+    {
+      "config": "CLR",
+      "scenario": "rain_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 37.55,
+      "miou_pct": 17.58,
+      "median_latency_ms": 3589.1,
+      "frame_latency_ms": [
+        3603.2024680025643,
+        3499.82741799613,
+        3575.0011729978723,
+        5316.668899002252
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 42,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 59,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 76,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s2",
+          "seed": 93,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=2); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3902.0,
+        3900.0,
+        3902.0,
+        4446.0
+      ],
+      "cache_release_ms": [
+        17.088089996832423,
+        17.99327100161463,
+        15.524631991866045,
+        84.79532800265588
+      ],
+      "peak_vram_mb": 2525.2
+    },
+    {
+      "config": "CLR",
+      "scenario": "rain_s3",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 32.82,
+      "miou_pct": 9.09,
+      "median_latency_ms": 3543.5,
+      "frame_latency_ms": [
+        5339.350006994209,
+        3586.2902990047587,
+        3500.797872999101,
+        3422.663407996879
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 42,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 59,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 76,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "rain_s3",
+          "seed": 93,
+          "notes": "Synchronized Camera rain streaks + LiDAR Beer-Lambert attenuation (sev=3); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        4446.0,
+        3902.0,
+        3358.0,
+        3902.0
+      ],
+      "cache_release_ms": [
+        111.36369800078683,
+        43.367114005377516,
+        21.242558999801986,
+        26.03310500853695
+      ],
+      "peak_vram_mb": 2525.2
+    },
+    {
+      "config": "CLR",
+      "scenario": "fog_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 38.34,
+      "miou_pct": 19.22,
+      "median_latency_ms": 3745.4,
+      "frame_latency_ms": [
+        3634.0077360073337,
+        3647.9567520000273,
+        3851.287540004705,
+        3842.918775990256
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 42,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 59,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 76,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "fog_s2",
+          "seed": 93,
+          "notes": "Koschmieder camera haze + LiDAR fog attenuation (sev=2); Radar resilient"
+        }
+      ],
+      "reserved_mib": [
+        3902.0,
+        3902.0,
+        3902.0,
+        3902.0
+      ],
+      "cache_release_ms": [
+        25.89999500196427,
+        23.095787008060142,
+        20.020613999804482,
+        64.65313700027764
+      ],
+      "peak_vram_mb": 2525.4
+    },
+    {
+      "config": "CLR",
+      "scenario": "cam_front_drop",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 44.53,
+      "miou_pct": 20.74,
+      "median_latency_ms": 3438.3,
+      "frame_latency_ms": [
+        3762.8952539962484,
+        3467.097280008602,
+        3289.8859060078394,
+        3409.538452004199
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 42,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 59,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 76,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "cam_front_drop",
+          "seed": 93,
+          "notes": "CAM_FRONT complete blackout (sensor failure simulation)"
+        }
+      ],
+      "reserved_mib": [
+        3902.0,
+        3358.0,
+        3356.0,
+        3902.0
+      ],
+      "cache_release_ms": [
+        50.98242699750699,
+        26.90752799389884,
+        8.69324299856089,
+        14.737003002665006
+      ],
+      "peak_vram_mb": 2526.3
+    },
+    {
+      "config": "CLR",
+      "scenario": "extrinsic_drift_2deg",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 45.65,
+      "miou_pct": 21.45,
+      "median_latency_ms": 3438.7,
+      "frame_latency_ms": [
+        3433.5060400044313,
+        5232.512507995125,
+        3443.8099230028456,
+        3247.763623003266
+      ],
+      "provenance": [
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 42,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 59,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 76,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        },
+        {
+          "input_mode": "simulated_corruption",
+          "scenario": "extrinsic_drift_2deg",
+          "seed": 93,
+          "notes": "+2.0 deg yaw extrinsic calibration drift on all lidar2img matrices"
+        }
+      ],
+      "reserved_mib": [
+        3900.0,
+        4444.0,
+        3900.0,
+        3358.0
+      ],
+      "cache_release_ms": [
+        12.693327997112647,
+        106.53861399623565,
+        55.67574599990621,
+        26.094824992469512
+      ],
+      "peak_vram_mb": 2525.0
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "clean",
+      "input_mode": "clean_real",
+      "frame_count": 4,
+      "iou_pct": 45.76,
+      "miou_pct": 23.9,
+      "median_latency_ms": 256.6,
+      "frame_latency_ms": [
+        287.69051800190937,
+        236.54806599370204,
+        271.5740800049389,
+        241.65199299750384
+      ],
+      "health_weights": {
+        "CLR": 1.0,
+        "CL": 0.85,
+        "CR": 0.7
+      },
+      "peak_vram_mb": 0.0
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "rain_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 38.75,
+      "miou_pct": 18.25,
+      "median_latency_ms": 224.3,
+      "frame_latency_ms": [
+        216.97816900268663,
+        220.30474898929242,
+        234.9431520124199,
+        228.22564400848933
+      ],
+      "health_weights": {
+        "CLR": 0.95,
+        "CL": 0.65,
+        "CR": 1.05
+      },
+      "peak_vram_mb": 0.0
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "rain_s3",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 30.45,
+      "miou_pct": 7.61,
+      "median_latency_ms": 208.8,
+      "frame_latency_ms": [
+        236.45490499620792,
+        207.47997099533677,
+        210.14454901160207,
+        194.53488499857485
+      ],
+      "health_weights": {
+        "CLR": 0.85,
+        "CL": 0.45,
+        "CR": 1.25
+      },
+      "peak_vram_mb": 0.0
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "fog_s2",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 40.7,
+      "miou_pct": 21.3,
+      "median_latency_ms": 206.4,
+      "frame_latency_ms": [
+        211.73533200635575,
+        218.96659999038093,
+        201.030294992961,
+        198.0565870035207
+      ],
+      "health_weights": {
+        "CLR": 0.9,
+        "CL": 0.55,
+        "CR": 1.15
+      },
+      "peak_vram_mb": 0.0
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "cam_front_drop",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 43.93,
+      "miou_pct": 21.93,
+      "median_latency_ms": 264.5,
+      "frame_latency_ms": [
+        237.19554299896117,
+        296.456648997264,
+        278.1332919985289,
+        250.86012500105426
+      ],
+      "health_weights": {
+        "CLR": 1.0,
+        "CL": 0.95,
+        "CR": 0.65
+      },
+      "peak_vram_mb": 0.0
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "extrinsic_drift_2deg",
+      "input_mode": "simulated_corruption",
+      "frame_count": 4,
+      "iou_pct": 45.28,
+      "miou_pct": 22.39,
+      "median_latency_ms": 205.7,
+      "frame_latency_ms": [
+        235.80615399987437,
+        210.77711500402074,
+        200.6072780059185,
+        197.65514601022005
+      ],
+      "health_weights": {
+        "CLR": 0.95,
+        "CL": 0.85,
+        "CR": 0.85
+      },
+      "peak_vram_mb": 0.0
+    }
+  ],
+  "videos": {
+    "video-online": {
+      "mode": "online_replay",
+      "analysis_only_no_vehicle_control": true,
+      "review_status": "pending_engineer_review",
+      "downstream_allowed": false,
+      "metric_depth": false,
+      "frames": [
+        {
+          "verified": false,
+          "tracks": 0,
+          "time_s": 0.0,
+          "kernel_ms": 0.4311669908929616,
+          "with_decode_ms": 46.78552500263322
+        },
+        {
+          "verified": false,
+          "tracks": 149,
+          "time_s": 0.5,
+          "kernel_ms": 15.527543000644073,
+          "with_decode_ms": 15.967736006132327
+        },
+        {
+          "verified": false,
+          "tracks": 158,
+          "time_s": 1.0,
+          "kernel_ms": 10.78714600589592,
+          "with_decode_ms": 11.279553000349551
+        },
+        {
+          "verified": true,
+          "tracks": 121,
+          "inlier_ratio": 0.5371900826446281,
+          "transform": [
+            [
+              1.0603122495764372,
+              -0.009307667786647426,
+              -17.731294655432443
+            ],
+            [
+              0.009307667786647426,
+              1.0603122495764372,
+              -10.788910173654173
+            ]
+          ],
+          "moving_pixel_count": 17207,
+          "time_s": 1.5,
+          "kernel_ms": 15.97134799521882,
+          "with_decode_ms": 16.425964000518434
+        },
+        {
+          "verified": false,
+          "tracks": 130,
+          "time_s": 2.0,
+          "kernel_ms": 13.5091550037032,
+          "with_decode_ms": 13.962883997010067
+        },
+        {
+          "verified": true,
+          "tracks": 106,
+          "inlier_ratio": 0.6415094339622641,
+          "transform": [
+            [
+              1.0680776063380906,
+              -0.016048570148326446,
+              -17.017003839718335
+            ],
+            [
+              0.016048570148326446,
+              1.0680776063380906,
+              -11.74322763594513
+            ]
+          ],
+          "moving_pixel_count": 17965,
+          "time_s": 2.5,
+          "kernel_ms": 16.824718011775985,
+          "with_decode_ms": 17.405262013198808
+        },
+        {
+          "verified": true,
+          "tracks": 112,
+          "inlier_ratio": 0.6160714285714286,
+          "transform": [
+            [
+              1.0713748595826273,
+              0.004326207524301988,
+              -21.011588015848915
+            ],
+            [
+              -0.004326207524301988,
+              1.0713748595826273,
+              -0.7031632791890078
+            ]
+          ],
+          "moving_pixel_count": 16385,
+          "time_s": 3.0,
+          "kernel_ms": 12.163817998953164,
+          "with_decode_ms": 12.540828000055626
+        },
+        {
+          "verified": true,
+          "tracks": 101,
+          "inlier_ratio": 0.5247524752475248,
+          "transform": [
+            [
+              1.0884602765000815,
+              -0.004244524752298284,
+              -20.80886594318573
+            ],
+            [
+              0.004244524752298284,
+              1.0884602765000815,
+              -6.0011176460540625
+            ]
+          ],
+          "moving_pixel_count": 14442,
+          "time_s": 3.5,
+          "kernel_ms": 10.60128900280688,
+          "with_decode_ms": 10.93590799428057
+        },
+        {
+          "verified": true,
+          "tracks": 96,
+          "inlier_ratio": 0.6354166666666666,
+          "transform": [
+            [
+              1.0783379519539618,
+              -0.01997859368430288,
+              -15.610270846136267
+            ],
+            [
+              0.01997859368430288,
+              1.0783379519539618,
+              -4.472670606691757
+            ]
+          ],
+          "moving_pixel_count": 18770,
+          "time_s": 4.0,
+          "kernel_ms": 12.49014600762166,
+          "with_decode_ms": 12.809806008590385
+        },
+        {
+          "verified": true,
+          "tracks": 124,
+          "inlier_ratio": 0.532258064516129,
+          "transform": [
+            [
+              1.0987315315893065,
+              -0.015542092501275306,
+              -16.339655792451424
+            ],
+            [
+              0.015542092501275306,
+              1.0987315315893065,
+              -9.935937216740264
+            ]
+          ],
+          "moving_pixel_count": 15314,
+          "time_s": 4.5,
+          "kernel_ms": 13.075266993837431,
+          "with_decode_ms": 13.596001997939311
+        },
+        {
+          "verified": false,
+          "tracks": 162,
+          "time_s": 5.0,
+          "kernel_ms": 11.272782008745708,
+          "with_decode_ms": 11.710895007126965
+        },
+        {
+          "verified": false,
+          "tracks": 163,
+          "time_s": 5.5,
+          "kernel_ms": 8.980956001323648,
+          "with_decode_ms": 10.052336991066113
+        },
+        {
+          "verified": true,
+          "tracks": 170,
+          "inlier_ratio": 0.5058823529411764,
+          "transform": [
+            [
+              1.053712551427561,
+              -0.0021023137799282745,
+              -9.037593789305996
+            ],
+            [
+              0.0021023137799282745,
+              1.053712551427561,
+              -3.589612332914295
+            ]
+          ],
+          "moving_pixel_count": 7495,
+          "time_s": 6.0,
+          "kernel_ms": 11.486378993140534,
+          "with_decode_ms": 12.046313990140334
+        },
+        {
+          "verified": true,
+          "tracks": 228,
+          "inlier_ratio": 0.5614035087719298,
+          "transform": [
+            [
+              1.0587748925243254,
+              -0.0063104427487676515,
+              -9.995718034316717
+            ],
+            [
+              0.0063104427487676515,
+              1.0587748925243254,
+              -5.608276440713262
+            ]
+          ],
+          "moving_pixel_count": 6757,
+          "time_s": 6.5,
+          "kernel_ms": 10.836849003680982,
+          "with_decode_ms": 11.310215995763429
+        },
+        {
+          "verified": true,
+          "tracks": 209,
+          "inlier_ratio": 0.7081339712918661,
+          "transform": [
+            [
+              1.0428514446001578,
+              0.00020891469681291394,
+              -7.81576185512328
+            ],
+            [
+              -0.00020891469681291394,
+              1.0428514446001578,
+              -3.604395139292533
+            ]
+          ],
+          "moving_pixel_count": 6832,
+          "time_s": 7.0,
+          "kernel_ms": 11.06017900747247,
+          "with_decode_ms": 11.970484993071295
+        },
+        {
+          "verified": true,
+          "tracks": 215,
+          "inlier_ratio": 0.7953488372093023,
+          "transform": [
+            [
+              1.0308253878783993,
+              -0.0047819642038158605,
+              -5.4928817322724175
+            ],
+            [
+              0.0047819642038158605,
+              1.0308253878783993,
+              -2.441879675984777
+            ]
+          ],
+          "moving_pixel_count": 6731,
+          "time_s": 7.5,
+          "kernel_ms": 10.926217000815086,
+          "with_decode_ms": 11.32755700382404
+        },
+        {
+          "verified": true,
+          "tracks": 231,
+          "inlier_ratio": 0.7056277056277056,
+          "transform": [
+            [
+              1.024918409132814,
+              -0.0006250720809019248,
+              -4.28789346540485
+            ],
+            [
+              0.0006250720809019248,
+              1.024918409132814,
+              -0.6914444041425599
+            ]
+          ],
+          "moving_pixel_count": 5699,
+          "time_s": 8.0,
+          "kernel_ms": 12.104232999263331,
+          "with_decode_ms": 12.445005006156862
+        },
+        {
+          "verified": true,
+          "tracks": 211,
+          "inlier_ratio": 0.7014218009478673,
+          "transform": [
+            [
+              1.0172699173738131,
+              -0.0013359430317817478,
+              -3.1945002946500254
+            ],
+            [
+              0.0013359430317817478,
+              1.0172699173738131,
+              -0.908383061742224
+            ]
+          ],
+          "moving_pixel_count": 4959,
+          "time_s": 8.5,
+          "kernel_ms": 12.363100991933607,
+          "with_decode_ms": 12.789212996722199
+        },
+        {
+          "verified": true,
+          "tracks": 196,
+          "inlier_ratio": 0.7142857142857143,
+          "transform": [
+            [
+              1.019715018044805,
+              -0.0013106242049353207,
+              -3.6349932853283633
+            ],
+            [
+              0.0013106242049353207,
+              1.019715018044805,
+              -1.5422977745533235
+            ]
+          ],
+          "moving_pixel_count": 5173,
+          "time_s": 9.0,
+          "kernel_ms": 10.931659999187104,
+          "with_decode_ms": 11.893194998265244
+        },
+        {
+          "verified": true,
+          "tracks": 244,
+          "inlier_ratio": 0.7295081967213115,
+          "transform": [
+            [
+              1.0340213576398622,
+              -0.002782450753189137,
+              -6.26745347672248
+            ],
+            [
+              0.002782450753189137,
+              1.0340213576398622,
+              -2.598389750018195
+            ]
+          ],
+          "moving_pixel_count": 5421,
+          "time_s": 9.5,
+          "kernel_ms": 11.531383002875373,
+          "with_decode_ms": 11.959598006797023
+        },
+        {
+          "verified": true,
+          "tracks": 224,
+          "inlier_ratio": 0.7633928571428571,
+          "transform": [
+            [
+              1.0277707221759511,
+              0.0010343413661500224,
+              -4.440438946423643
+            ],
+            [
+              -0.0010343413661500224,
+              1.0277707221759511,
+              -2.070352018260749
+            ]
+          ],
+          "moving_pixel_count": 5065,
+          "time_s": 10.0,
+          "kernel_ms": 10.718464007368311,
+          "with_decode_ms": 11.14437599608209
+        },
+        {
+          "verified": true,
+          "tracks": 214,
+          "inlier_ratio": 0.6822429906542056,
+          "transform": [
+            [
+              1.0292514973801314,
+              0.0025327807787809977,
+              -4.8664342950607855
+            ],
+            [
+              -0.0025327807787809977,
+              1.0292514973801314,
+              -2.0066044525455387
+            ]
+          ],
+          "moving_pixel_count": 5402,
+          "time_s": 10.5,
+          "kernel_ms": 9.715637992485426,
+          "with_decode_ms": 10.581245995126665
+        },
+        {
+          "verified": true,
+          "tracks": 217,
+          "inlier_ratio": 0.695852534562212,
+          "transform": [
+            [
+              1.028547681283565,
+              0.0052407596679999455,
+              -5.094251442326991
+            ],
+            [
+              -0.0052407596679999455,
+              1.028547681283565,
+              -1.3680307119892008
+            ]
+          ],
+          "moving_pixel_count": 4699,
+          "time_s": 11.0,
+          "kernel_ms": 9.43867200112436,
+          "with_decode_ms": 9.79402699158527
+        },
+        {
+          "verified": true,
+          "tracks": 211,
+          "inlier_ratio": 0.7440758293838863,
+          "transform": [
+            [
+              1.036911920476494,
+              0.004833093384149521,
+              -6.481888946512339
+            ],
+            [
+              -0.004833093384149521,
+              1.036911920476494,
+              -2.7466167431887607
+            ]
+          ],
+          "moving_pixel_count": 4282,
+          "time_s": 11.5,
+          "kernel_ms": 9.149429999524727,
+          "with_decode_ms": 9.466500006965362
+        },
+        {
+          "verified": true,
+          "tracks": 200,
+          "inlier_ratio": 0.715,
+          "transform": [
+            [
+              1.0401284426975959,
+              0.0015008102258038578,
+              -6.620918587587403
+            ],
+            [
+              -0.0015008102258038578,
+              1.0401284426975959,
+              -3.0597366824431376
+            ]
+          ],
+          "moving_pixel_count": 4480,
+          "time_s": 12.0,
+          "kernel_ms": 9.170043995254673,
+          "with_decode_ms": 10.056871004053392
+        },
+        {
+          "verified": true,
+          "tracks": 186,
+          "inlier_ratio": 0.7634408602150538,
+          "transform": [
+            [
+              1.046316580038685,
+              0.001217773652997189,
+              -8.19499337123774
+            ],
+            [
+              -0.001217773652997189,
+              1.046316580038685,
+              -3.8164876000008636
+            ]
+          ],
+          "moving_pixel_count": 4766,
+          "time_s": 12.5,
+          "kernel_ms": 9.070015992620029,
+          "with_decode_ms": 9.42538799426984
+        },
+        {
+          "verified": true,
+          "tracks": 170,
+          "inlier_ratio": 0.7235294117647059,
+          "transform": [
+            [
+              1.053082402783481,
+              -0.0003152338405359466,
+              -9.04840297792346
+            ],
+            [
+              0.0003152338405359466,
+              1.053082402783481,
+              -3.7870200429838983
+            ]
+          ],
+          "moving_pixel_count": 4689,
+          "time_s": 13.0,
+          "kernel_ms": 8.465685998089612,
+          "with_decode_ms": 8.801603005849756
+        },
+        {
+          "verified": true,
+          "tracks": 178,
+          "inlier_ratio": 0.7191011235955056,
+          "transform": [
+            [
+              1.058063994944509,
+              -6.49793725311619e-05,
+              -10.724908257368162
+            ],
+            [
+              6.49793725311619e-05,
+              1.058063994944509,
+              -4.865506597756303
+            ]
+          ],
+          "moving_pixel_count": 4018,
+          "time_s": 13.5,
+          "kernel_ms": 8.657703001517802,
+          "with_decode_ms": 9.173476995783858
+        },
+        {
+          "verified": true,
+          "tracks": 179,
+          "inlier_ratio": 0.6424581005586593,
+          "transform": [
+            [
+              1.0651857151340265,
+              -0.0002172367683629657,
+              -10.929421527026477
+            ],
+            [
+              0.0002172367683629657,
+              1.0651857151340265,
+              -4.103601408929106
+            ]
+          ],
+          "moving_pixel_count": 4633,
+          "time_s": 14.0,
+          "kernel_ms": 8.110009002848528,
+          "with_decode_ms": 8.45387700246647
+        },
+        {
+          "verified": false,
+          "tracks": 179,
+          "time_s": 14.5,
+          "kernel_ms": 8.029712000279687,
+          "with_decode_ms": 8.350653006345965
+        },
+        {
+          "verified": false,
+          "tracks": 185,
+          "time_s": 15.0,
+          "kernel_ms": 8.252179002738558,
+          "with_decode_ms": 8.994030999019742
+        },
+        {
+          "verified": false,
+          "tracks": 150,
+          "time_s": 15.5,
+          "kernel_ms": 8.540373004507273,
+          "with_decode_ms": 8.855489999405108
+        }
+      ],
+      "verified_pairs": 23,
+      "first_frame_ms": 46.78552500263322,
+      "decode_and_kernel_ms": {
+        "median": 11.310215995763429,
+        "p95": 16.19685000332538
+      },
+      "elapsed_s": 0.42417844900046475
+    },
+    "video-offline": {
+      "mode": "offline",
+      "analysis_only_no_vehicle_control": true,
+      "review_status": "pending_engineer_review",
+      "downstream_allowed": false,
+      "metric_depth": false,
+      "frames": [
+        {
+          "verified": false,
+          "tracks": 0,
+          "time_s": 0.0,
+          "kernel_ms": 0.19557299674488604,
+          "with_decode_ms": 9.810093994019553
+        },
+        {
+          "verified": false,
+          "tracks": 149,
+          "time_s": 0.5,
+          "kernel_ms": 15.937517004203983,
+          "with_decode_ms": 16.248288011411205
+        },
+        {
+          "verified": false,
+          "tracks": 158,
+          "time_s": 1.0,
+          "kernel_ms": 16.388118994655088,
+          "with_decode_ms": 16.816635994473472
+        },
+        {
+          "verified": true,
+          "tracks": 121,
+          "inlier_ratio": 0.5371900826446281,
+          "transform": [
+            [
+              1.0603122495764372,
+              -0.009307667786647426,
+              -17.731294655432443
+            ],
+            [
+              0.009307667786647426,
+              1.0603122495764372,
+              -10.788910173654173
+            ]
+          ],
+          "moving_pixel_count": 17207,
+          "time_s": 1.5,
+          "kernel_ms": 20.40248400589917,
+          "with_decode_ms": 21.194125001784414
+        },
+        {
+          "verified": false,
+          "tracks": 130,
+          "time_s": 2.0,
+          "kernel_ms": 16.989381998428144,
+          "with_decode_ms": 17.570929994690232
+        },
+        {
+          "verified": true,
+          "tracks": 106,
+          "inlier_ratio": 0.6415094339622641,
+          "transform": [
+            [
+              1.0680776063380906,
+              -0.016048570148326446,
+              -17.017003839718335
+            ],
+            [
+              0.016048570148326446,
+              1.0680776063380906,
+              -11.74322763594513
+            ]
+          ],
+          "moving_pixel_count": 17965,
+          "time_s": 2.5,
+          "kernel_ms": 17.109323001932353,
+          "with_decode_ms": 17.41744599712547
+        },
+        {
+          "verified": true,
+          "tracks": 112,
+          "inlier_ratio": 0.6160714285714286,
+          "transform": [
+            [
+              1.0713748595826273,
+              0.004326207524301988,
+              -21.011588015848915
+            ],
+            [
+              -0.004326207524301988,
+              1.0713748595826273,
+              -0.7031632791890078
+            ]
+          ],
+          "moving_pixel_count": 16385,
+          "time_s": 3.0,
+          "kernel_ms": 11.713150001014583,
+          "with_decode_ms": 12.030718993628398
+        },
+        {
+          "verified": true,
+          "tracks": 101,
+          "inlier_ratio": 0.5247524752475248,
+          "transform": [
+            [
+              1.0884602765000815,
+              -0.004244524752298284,
+              -20.80886594318573
+            ],
+            [
+              0.004244524752298284,
+              1.0884602765000815,
+              -6.0011176460540625
+            ]
+          ],
+          "moving_pixel_count": 14442,
+          "time_s": 3.5,
+          "kernel_ms": 10.486805011169054,
+          "with_decode_ms": 10.774840004160069
+        },
+        {
+          "verified": true,
+          "tracks": 96,
+          "inlier_ratio": 0.6354166666666666,
+          "transform": [
+            [
+              1.0783379519539618,
+              -0.01997859368430288,
+              -15.610270846136267
+            ],
+            [
+              0.01997859368430288,
+              1.0783379519539618,
+              -4.472670606691757
+            ]
+          ],
+          "moving_pixel_count": 18770,
+          "time_s": 4.0,
+          "kernel_ms": 12.468015003832988,
+          "with_decode_ms": 12.7720849995967
+        },
+        {
+          "verified": true,
+          "tracks": 124,
+          "inlier_ratio": 0.532258064516129,
+          "transform": [
+            [
+              1.0987315315893065,
+              -0.015542092501275306,
+              -16.339655792451424
+            ],
+            [
+              0.015542092501275306,
+              1.0987315315893065,
+              -9.935937216740264
+            ]
+          ],
+          "moving_pixel_count": 15314,
+          "time_s": 4.5,
+          "kernel_ms": 15.16106900817249,
+          "with_decode_ms": 15.485876007005572
+        },
+        {
+          "verified": false,
+          "tracks": 162,
+          "time_s": 5.0,
+          "kernel_ms": 10.10363300156314,
+          "with_decode_ms": 10.447705004480667
+        },
+        {
+          "verified": false,
+          "tracks": 163,
+          "time_s": 5.5,
+          "kernel_ms": 8.38507000298705,
+          "with_decode_ms": 9.10212000599131
+        },
+        {
+          "verified": true,
+          "tracks": 170,
+          "inlier_ratio": 0.5058823529411764,
+          "transform": [
+            [
+              1.053712551427561,
+              -0.0021023137799282745,
+              -9.037593789305996
+            ],
+            [
+              0.0021023137799282745,
+              1.053712551427561,
+              -3.589612332914295
+            ]
+          ],
+          "moving_pixel_count": 7495,
+          "time_s": 6.0,
+          "kernel_ms": 11.166159005369991,
+          "with_decode_ms": 11.467845004517585
+        },
+        {
+          "verified": true,
+          "tracks": 228,
+          "inlier_ratio": 0.5614035087719298,
+          "transform": [
+            [
+              1.0587748925243254,
+              -0.0063104427487676515,
+              -9.995718034316717
+            ],
+            [
+              0.0063104427487676515,
+              1.0587748925243254,
+              -5.608276440713262
+            ]
+          ],
+          "moving_pixel_count": 6757,
+          "time_s": 6.5,
+          "kernel_ms": 9.629293999751098,
+          "with_decode_ms": 9.915919988998212
+        },
+        {
+          "verified": true,
+          "tracks": 209,
+          "inlier_ratio": 0.7081339712918661,
+          "transform": [
+            [
+              1.0428514446001578,
+              0.00020891469681291394,
+              -7.81576185512328
+            ],
+            [
+              -0.00020891469681291394,
+              1.0428514446001578,
+              -3.604395139292533
+            ]
+          ],
+          "moving_pixel_count": 6832,
+          "time_s": 7.0,
+          "kernel_ms": 10.54126099916175,
+          "with_decode_ms": 11.156900000059977
+        },
+        {
+          "verified": true,
+          "tracks": 215,
+          "inlier_ratio": 0.7953488372093023,
+          "transform": [
+            [
+              1.0308253878783993,
+              -0.0047819642038158605,
+              -5.4928817322724175
+            ],
+            [
+              0.0047819642038158605,
+              1.0308253878783993,
+              -2.441879675984777
+            ]
+          ],
+          "moving_pixel_count": 6731,
+          "time_s": 7.5,
+          "kernel_ms": 12.64900500245858,
+          "with_decode_ms": 12.931461998960003
+        },
+        {
+          "verified": true,
+          "tracks": 231,
+          "inlier_ratio": 0.7056277056277056,
+          "transform": [
+            [
+              1.024918409132814,
+              -0.0006250720809019248,
+              -4.28789346540485
+            ],
+            [
+              0.0006250720809019248,
+              1.024918409132814,
+              -0.6914444041425599
+            ]
+          ],
+          "moving_pixel_count": 5699,
+          "time_s": 8.0,
+          "kernel_ms": 11.64687100390438,
+          "with_decode_ms": 12.022599010379054
+        },
+        {
+          "verified": true,
+          "tracks": 211,
+          "inlier_ratio": 0.7014218009478673,
+          "transform": [
+            [
+              1.0172699173738131,
+              -0.0013359430317817478,
+              -3.1945002946500254
+            ],
+            [
+              0.0013359430317817478,
+              1.0172699173738131,
+              -0.908383061742224
+            ]
+          ],
+          "moving_pixel_count": 4959,
+          "time_s": 8.5,
+          "kernel_ms": 10.833617998287082,
+          "with_decode_ms": 11.129555001389235
+        },
+        {
+          "verified": true,
+          "tracks": 196,
+          "inlier_ratio": 0.7142857142857143,
+          "transform": [
+            [
+              1.019715018044805,
+              -0.0013106242049353207,
+              -3.6349932853283633
+            ],
+            [
+              0.0013106242049353207,
+              1.019715018044805,
+              -1.5422977745533235
+            ]
+          ],
+          "moving_pixel_count": 5173,
+          "time_s": 9.0,
+          "kernel_ms": 10.218342009466141,
+          "with_decode_ms": 10.733330011134967
+        },
+        {
+          "verified": true,
+          "tracks": 244,
+          "inlier_ratio": 0.7295081967213115,
+          "transform": [
+            [
+              1.0340213576398622,
+              -0.002782450753189137,
+              -6.26745347672248
+            ],
+            [
+              0.002782450753189137,
+              1.0340213576398622,
+              -2.598389750018195
+            ]
+          ],
+          "moving_pixel_count": 5421,
+          "time_s": 9.5,
+          "kernel_ms": 9.993828993174247,
+          "with_decode_ms": 10.256879992084578
+        },
+        {
+          "verified": true,
+          "tracks": 224,
+          "inlier_ratio": 0.7633928571428571,
+          "transform": [
+            [
+              1.0277707221759511,
+              0.0010343413661500224,
+              -4.440438946423643
+            ],
+            [
+              -0.0010343413661500224,
+              1.0277707221759511,
+              -2.070352018260749
+            ]
+          ],
+          "moving_pixel_count": 5065,
+          "time_s": 10.0,
+          "kernel_ms": 9.838277997914702,
+          "with_decode_ms": 10.118816993781365
+        },
+        {
+          "verified": true,
+          "tracks": 214,
+          "inlier_ratio": 0.6822429906542056,
+          "transform": [
+            [
+              1.0292514973801314,
+              0.0025327807787809977,
+              -4.8664342950607855
+            ],
+            [
+              -0.0025327807787809977,
+              1.0292514973801314,
+              -2.0066044525455387
+            ]
+          ],
+          "moving_pixel_count": 5402,
+          "time_s": 10.5,
+          "kernel_ms": 10.386348003521562,
+          "with_decode_ms": 10.97828199272044
+        },
+        {
+          "verified": true,
+          "tracks": 217,
+          "inlier_ratio": 0.695852534562212,
+          "transform": [
+            [
+              1.028547681283565,
+              0.0052407596679999455,
+              -5.094251442326991
+            ],
+            [
+              -0.0052407596679999455,
+              1.028547681283565,
+              -1.3680307119892008
+            ]
+          ],
+          "moving_pixel_count": 4699,
+          "time_s": 11.0,
+          "kernel_ms": 8.877183994627558,
+          "with_decode_ms": 9.160054993117228
+        },
+        {
+          "verified": true,
+          "tracks": 211,
+          "inlier_ratio": 0.7440758293838863,
+          "transform": [
+            [
+              1.036911920476494,
+              0.004833093384149521,
+              -6.481888946512339
+            ],
+            [
+              -0.004833093384149521,
+              1.036911920476494,
+              -2.7466167431887607
+            ]
+          ],
+          "moving_pixel_count": 4282,
+          "time_s": 11.5,
+          "kernel_ms": 8.876284002326429,
+          "with_decode_ms": 9.13536200823728
+        },
+        {
+          "verified": true,
+          "tracks": 200,
+          "inlier_ratio": 0.715,
+          "transform": [
+            [
+              1.0401284426975959,
+              0.0015008102258038578,
+              -6.620918587587403
+            ],
+            [
+              -0.0015008102258038578,
+              1.0401284426975959,
+              -3.0597366824431376
+            ]
+          ],
+          "moving_pixel_count": 4480,
+          "time_s": 12.0,
+          "kernel_ms": 8.606980001786724,
+          "with_decode_ms": 9.232599011738785
+        },
+        {
+          "verified": true,
+          "tracks": 186,
+          "inlier_ratio": 0.7634408602150538,
+          "transform": [
+            [
+              1.046316580038685,
+              0.001217773652997189,
+              -8.19499337123774
+            ],
+            [
+              -0.001217773652997189,
+              1.046316580038685,
+              -3.8164876000008636
+            ]
+          ],
+          "moving_pixel_count": 4766,
+          "time_s": 12.5,
+          "kernel_ms": 8.942799002397805,
+          "with_decode_ms": 9.23543400131166
+        },
+        {
+          "verified": true,
+          "tracks": 170,
+          "inlier_ratio": 0.7235294117647059,
+          "transform": [
+            [
+              1.053082402783481,
+              -0.0003152338405359466,
+              -9.04840297792346
+            ],
+            [
+              0.0003152338405359466,
+              1.053082402783481,
+              -3.7870200429838983
+            ]
+          ],
+          "moving_pixel_count": 4689,
+          "time_s": 13.0,
+          "kernel_ms": 8.302834001369774,
+          "with_decode_ms": 8.620858992799185
+        },
+        {
+          "verified": true,
+          "tracks": 178,
+          "inlier_ratio": 0.7191011235955056,
+          "transform": [
+            [
+              1.058063994944509,
+              -6.49793725311619e-05,
+              -10.724908257368162
+            ],
+            [
+              6.49793725311619e-05,
+              1.058063994944509,
+              -4.865506597756303
+            ]
+          ],
+          "moving_pixel_count": 4018,
+          "time_s": 13.5,
+          "kernel_ms": 8.043914000154473,
+          "with_decode_ms": 8.62420599150937
+        },
+        {
+          "verified": true,
+          "tracks": 179,
+          "inlier_ratio": 0.6424581005586593,
+          "transform": [
+            [
+              1.0651857151340265,
+              -0.0002172367683629657,
+              -10.929421527026477
+            ],
+            [
+              0.0002172367683629657,
+              1.0651857151340265,
+              -4.103601408929106
+            ]
+          ],
+          "moving_pixel_count": 4633,
+          "time_s": 14.0,
+          "kernel_ms": 8.017760002985597,
+          "with_decode_ms": 8.28713399823755
+        },
+        {
+          "verified": false,
+          "tracks": 179,
+          "time_s": 14.5,
+          "kernel_ms": 7.763200002955273,
+          "with_decode_ms": 8.060481995926239
+        },
+        {
+          "verified": false,
+          "tracks": 185,
+          "time_s": 15.0,
+          "kernel_ms": 7.2738369926810265,
+          "with_decode_ms": 7.953722000820562
+        },
+        {
+          "verified": false,
+          "tracks": 150,
+          "time_s": 15.5,
+          "kernel_ms": 8.36566899670288,
+          "with_decode_ms": 8.620273001724854
+        }
+      ],
+      "verified_pairs": 23,
+      "first_frame_ms": 9.810093994019553,
+      "decode_and_kernel_ms": {
+        "median": 10.733330011134967,
+        "p95": 17.49418799590785
+      },
+      "depth_backend": "nonmetric_inverse_perspective_proxy",
+      "interval_s": 0.5,
+      "static_voxels": 2133,
+      "road_voxels": 288,
+      "gaussian_proxies": [
+        {
+          "frame_index": 0,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.836,
+            0.873,
+            -1.299
+          ],
+          "velocity_xy_mps": [
+            -0.302,
+            0.437
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 2,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.63,
+            1.163,
+            -1.41
+          ],
+          "velocity_xy_mps": [
+            -0.236,
+            0.36
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 3,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.545,
+            1.39,
+            -1.328
+          ],
+          "velocity_xy_mps": [
+            -0.236,
+            0.188
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 4,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.357,
+            1.451,
+            -1.403
+          ],
+          "velocity_xy_mps": [
+            -0.099,
+            0.082
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 5,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.244,
+            1.509,
+            -1.429
+          ],
+          "velocity_xy_mps": [
+            0.166,
+            -0.058
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 6,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.287,
+            1.488,
+            -1.469
+          ],
+          "velocity_xy_mps": [
+            0.512,
+            -0.212
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 7,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.622,
+            1.421,
+            -1.275
+          ],
+          "velocity_xy_mps": [
+            0.698,
+            -0.444
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 8,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            7.815,
+            1.141,
+            -1.438
+          ],
+          "velocity_xy_mps": [
+            1.198,
+            -0.562
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 9,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            8.531,
+            0.686,
+            -1.355
+          ],
+          "velocity_xy_mps": [
+            1.464,
+            -0.332
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 10,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.594,
+            0.744,
+            -1.114
+          ],
+          "velocity_xy_mps": [
+            1.067,
+            -0.55
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 11,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            10.328,
+            0.544,
+            -0.963
+          ],
+          "velocity_xy_mps": [
+            0.271,
+            -0.919
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 12,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            10.393,
+            -0.078,
+            -1.043
+          ],
+          "velocity_xy_mps": [
+            -0.386,
+            -0.962
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 13,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.91,
+            -1.054,
+            -1.187
+          ],
+          "velocity_xy_mps": [
+            -0.462,
+            -0.017
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 14,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.581,
+            -1.05,
+            -1.199
+          ],
+          "velocity_xy_mps": [
+            -0.342,
+            0.904
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 15,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.399,
+            -0.041,
+            -1.218
+          ],
+          "velocity_xy_mps": [
+            -0.202,
+            0.713
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 16,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.332,
+            0.413,
+            -1.189
+          ],
+          "velocity_xy_mps": [
+            -0.129,
+            0.326
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 17,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.303,
+            0.453,
+            -1.187
+          ],
+          "velocity_xy_mps": [
+            -0.129,
+            0.186
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 18,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.269,
+            0.39,
+            -1.177
+          ],
+          "velocity_xy_mps": [
+            -0.188,
+            0.356
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 19,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.191,
+            0.509,
+            -1.187
+          ],
+          "velocity_xy_mps": [
+            -0.278,
+            0.645
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 20,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            8.978,
+            0.738,
+            -1.228
+          ],
+          "velocity_xy_mps": [
+            -0.221,
+            1.121
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 21,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            8.785,
+            1.381,
+            -1.263
+          ],
+          "velocity_xy_mps": [
+            0.001,
+            1.433
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 22,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            8.757,
+            2.523,
+            -1.244
+          ],
+          "velocity_xy_mps": [
+            0.28,
+            0.892
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 23,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            8.929,
+            3.125,
+            -1.19
+          ],
+          "velocity_xy_mps": [
+            0.495,
+            0.041
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 24,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.155,
+            3.205,
+            -1.22
+          ],
+          "velocity_xy_mps": [
+            0.755,
+            -0.93
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 25,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            9.555,
+            2.7,
+            -1.194
+          ],
+          "velocity_xy_mps": [
+            0.968,
+            -1.821
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 26,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            10.176,
+            1.514,
+            -1.088
+          ],
+          "velocity_xy_mps": [
+            0.907,
+            -2.163
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 27,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            10.745,
+            0.31,
+            -0.929
+          ],
+          "velocity_xy_mps": [
+            0.615,
+            -2.257
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 28,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            10.945,
+            -0.584,
+            -1.05
+          ],
+          "velocity_xy_mps": [
+            0.538,
+            -2.822
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        },
+        {
+          "frame_index": 30,
+          "object_type": "rigid_vehicle_gaussian",
+          "class_id": 4,
+          "mean_xyz": [
+            11.176,
+            -2.278,
+            -1.022
+          ],
+          "velocity_xy_mps": [
+            0.538,
+            -2.822
+          ],
+          "sigma_xyz": [
+            2.1,
+            0.95,
+            0.8
+          ]
+        }
+      ],
+      "elapsed_s": 1.5713143280008808
+    },
+    "replay-10hz": {
+      "mode": "online_replay",
+      "analysis_only_no_vehicle_control": true,
+      "review_status": "pending_engineer_review",
+      "downstream_allowed": false,
+      "metric_depth": false,
+      "frames": [
+        {
+          "verified": false,
+          "tracks": 0,
+          "time_s": 0.0,
+          "kernel_ms": 0.13053200382273644,
+          "with_decode_ms": 8.210271000280045,
+          "response_ms": 8.21346600423567,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 149,
+          "time_s": 0.5,
+          "kernel_ms": 10.822322990861721,
+          "with_decode_ms": 11.29587899777107,
+          "response_ms": 13.079843993182294,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 158,
+          "time_s": 1.0,
+          "kernel_ms": 10.678285994799808,
+          "with_decode_ms": 11.044008992030285,
+          "response_ms": 11.203981004655361,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 121,
+          "inlier_ratio": 0.5371900826446281,
+          "transform": [
+            [
+              1.0603122495764372,
+              -0.009307667786647426,
+              -17.731294655432443
+            ],
+            [
+              0.009307667786647426,
+              1.0603122495764372,
+              -10.788910173654173
+            ]
+          ],
+          "moving_pixel_count": 17207,
+          "time_s": 1.5,
+          "kernel_ms": 12.964983005076647,
+          "with_decode_ms": 13.327869004569948,
+          "response_ms": 14.041228001588024,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 130,
+          "time_s": 2.0,
+          "kernel_ms": 13.032132002990693,
+          "with_decode_ms": 13.395061003393494,
+          "response_ms": 13.575560005847365,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 106,
+          "inlier_ratio": 0.6415094339622641,
+          "transform": [
+            [
+              1.0680776063380906,
+              -0.016048570148326446,
+              -17.017003839718335
+            ],
+            [
+              0.016048570148326446,
+              1.0680776063380906,
+              -11.74322763594513
+            ]
+          ],
+          "moving_pixel_count": 17965,
+          "time_s": 2.5,
+          "kernel_ms": 17.328570000245236,
+          "with_decode_ms": 17.85252199624665,
+          "response_ms": 19.636822005850263,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 112,
+          "inlier_ratio": 0.6160714285714286,
+          "transform": [
+            [
+              1.0713748595826273,
+              0.004326207524301988,
+              -21.011588015848915
+            ],
+            [
+              -0.004326207524301988,
+              1.0713748595826273,
+              -0.7031632791890078
+            ]
+          ],
+          "moving_pixel_count": 16385,
+          "time_s": 3.0,
+          "kernel_ms": 12.11205699655693,
+          "with_decode_ms": 12.457241988158785,
+          "response_ms": 14.672937992145307,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 101,
+          "inlier_ratio": 0.5247524752475248,
+          "transform": [
+            [
+              1.0884602765000815,
+              -0.004244524752298284,
+              -20.80886594318573
+            ],
+            [
+              0.004244524752298284,
+              1.0884602765000815,
+              -6.0011176460540625
+            ]
+          ],
+          "moving_pixel_count": 14442,
+          "time_s": 3.5,
+          "kernel_ms": 10.336571009247564,
+          "with_decode_ms": 10.68509800825268,
+          "response_ms": 13.00188701134175,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 96,
+          "inlier_ratio": 0.6354166666666666,
+          "transform": [
+            [
+              1.0783379519539618,
+              -0.01997859368430288,
+              -15.610270846136267
+            ],
+            [
+              0.01997859368430288,
+              1.0783379519539618,
+              -4.472670606691757
+            ]
+          ],
+          "moving_pixel_count": 18770,
+          "time_s": 4.0,
+          "kernel_ms": 12.43294301093556,
+          "with_decode_ms": 12.79319501190912,
+          "response_ms": 15.109390005818568,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 124,
+          "inlier_ratio": 0.532258064516129,
+          "transform": [
+            [
+              1.0987315315893065,
+              -0.015542092501275306,
+              -16.339655792451424
+            ],
+            [
+              0.015542092501275306,
+              1.0987315315893065,
+              -9.935937216740264
+            ]
+          ],
+          "moving_pixel_count": 15314,
+          "time_s": 4.5,
+          "kernel_ms": 12.038293993100524,
+          "with_decode_ms": 12.371079006697983,
+          "response_ms": 14.693297009216622,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 162,
+          "time_s": 5.0,
+          "kernel_ms": 9.734994993777946,
+          "with_decode_ms": 10.077063998323865,
+          "response_ms": 12.388538001687266,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 163,
+          "time_s": 5.5,
+          "kernel_ms": 7.973521001986228,
+          "with_decode_ms": 8.579123998060822,
+          "response_ms": 10.476797993760556,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 170,
+          "inlier_ratio": 0.5058823529411764,
+          "transform": [
+            [
+              1.053712551427561,
+              -0.0021023137799282745,
+              -9.037593789305996
+            ],
+            [
+              0.0021023137799282745,
+              1.053712551427561,
+              -3.589612332914295
+            ]
+          ],
+          "moving_pixel_count": 7495,
+          "time_s": 6.0,
+          "kernel_ms": 12.586288998136297,
+          "with_decode_ms": 12.99347000895068,
+          "response_ms": 13.170942009310238,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 228,
+          "inlier_ratio": 0.5614035087719298,
+          "transform": [
+            [
+              1.0587748925243254,
+              -0.0063104427487676515,
+              -9.995718034316717
+            ],
+            [
+              0.0063104427487676515,
+              1.0587748925243254,
+              -5.608276440713262
+            ]
+          ],
+          "moving_pixel_count": 6757,
+          "time_s": 6.5,
+          "kernel_ms": 10.56543699814938,
+          "with_decode_ms": 10.915478007518686,
+          "response_ms": 12.89693100261502,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 209,
+          "inlier_ratio": 0.7081339712918661,
+          "transform": [
+            [
+              1.0428514446001578,
+              0.00020891469681291394,
+              -7.81576185512328
+            ],
+            [
+              -0.00020891469681291394,
+              1.0428514446001578,
+              -3.604395139292533
+            ]
+          ],
+          "moving_pixel_count": 6832,
+          "time_s": 7.0,
+          "kernel_ms": 10.746883999672718,
+          "with_decode_ms": 11.40880401362665,
+          "response_ms": 13.824533016304485,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 215,
+          "inlier_ratio": 0.7953488372093023,
+          "transform": [
+            [
+              1.0308253878783993,
+              -0.0047819642038158605,
+              -5.4928817322724175
+            ],
+            [
+              0.0047819642038158605,
+              1.0308253878783993,
+              -2.441879675984777
+            ]
+          ],
+          "moving_pixel_count": 6731,
+          "time_s": 7.5,
+          "kernel_ms": 10.987143992679194,
+          "with_decode_ms": 11.4177909999853,
+          "response_ms": 13.83134200295899,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 231,
+          "inlier_ratio": 0.7056277056277056,
+          "transform": [
+            [
+              1.024918409132814,
+              -0.0006250720809019248,
+              -4.28789346540485
+            ],
+            [
+              0.0006250720809019248,
+              1.024918409132814,
+              -0.6914444041425599
+            ]
+          ],
+          "moving_pixel_count": 5699,
+          "time_s": 8.0,
+          "kernel_ms": 10.799313997267745,
+          "with_decode_ms": 11.155453001265414,
+          "response_ms": 11.315604991978034,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 211,
+          "inlier_ratio": 0.7014218009478673,
+          "transform": [
+            [
+              1.0172699173738131,
+              -0.0013359430317817478,
+              -3.1945002946500254
+            ],
+            [
+              0.0013359430317817478,
+              1.0172699173738131,
+              -0.908383061742224
+            ]
+          ],
+          "moving_pixel_count": 4959,
+          "time_s": 8.5,
+          "kernel_ms": 11.72240600863006,
+          "with_decode_ms": 12.073083009454422,
+          "response_ms": 12.265207013115287,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 196,
+          "inlier_ratio": 0.7142857142857143,
+          "transform": [
+            [
+              1.019715018044805,
+              -0.0013106242049353207,
+              -3.6349932853283633
+            ],
+            [
+              0.0013106242049353207,
+              1.019715018044805,
+              -1.5422977745533235
+            ]
+          ],
+          "moving_pixel_count": 5173,
+          "time_s": 9.0,
+          "kernel_ms": 11.14524999866262,
+          "with_decode_ms": 11.836104997200891,
+          "response_ms": 12.017426997772418,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 244,
+          "inlier_ratio": 0.7295081967213115,
+          "transform": [
+            [
+              1.0340213576398622,
+              -0.002782450753189137,
+              -6.26745347672248
+            ],
+            [
+              0.002782450753189137,
+              1.0340213576398622,
+              -2.598389750018195
+            ]
+          ],
+          "moving_pixel_count": 5421,
+          "time_s": 9.5,
+          "kernel_ms": 11.111166997579858,
+          "with_decode_ms": 11.561983992578462,
+          "response_ms": 14.00024100439623,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 224,
+          "inlier_ratio": 0.7633928571428571,
+          "transform": [
+            [
+              1.0277707221759511,
+              0.0010343413661500224,
+              -4.440438946423643
+            ],
+            [
+              -0.0010343413661500224,
+              1.0277707221759511,
+              -2.070352018260749
+            ]
+          ],
+          "moving_pixel_count": 5065,
+          "time_s": 10.0,
+          "kernel_ms": 10.125633009010926,
+          "with_decode_ms": 10.470111010363325,
+          "response_ms": 12.88651600771118,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 214,
+          "inlier_ratio": 0.6822429906542056,
+          "transform": [
+            [
+              1.0292514973801314,
+              0.0025327807787809977,
+              -4.8664342950607855
+            ],
+            [
+              -0.0025327807787809977,
+              1.0292514973801314,
+              -2.0066044525455387
+            ]
+          ],
+          "moving_pixel_count": 5402,
+          "time_s": 10.5,
+          "kernel_ms": 9.793940000236034,
+          "with_decode_ms": 10.392045995104127,
+          "response_ms": 10.568743993644603,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 217,
+          "inlier_ratio": 0.695852534562212,
+          "transform": [
+            [
+              1.028547681283565,
+              0.0052407596679999455,
+              -5.094251442326991
+            ],
+            [
+              -0.0052407596679999455,
+              1.028547681283565,
+              -1.3680307119892008
+            ]
+          ],
+          "moving_pixel_count": 4699,
+          "time_s": 11.0,
+          "kernel_ms": 8.881267989636399,
+          "with_decode_ms": 9.226356996805407,
+          "response_ms": 9.391963001689874,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 211,
+          "inlier_ratio": 0.7440758293838863,
+          "transform": [
+            [
+              1.036911920476494,
+              0.004833093384149521,
+              -6.481888946512339
+            ],
+            [
+              -0.004833093384149521,
+              1.036911920476494,
+              -2.7466167431887607
+            ]
+          ],
+          "moving_pixel_count": 4282,
+          "time_s": 11.5,
+          "kernel_ms": 12.240163996466435,
+          "with_decode_ms": 12.780792996636592,
+          "response_ms": 14.207800995791331,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 200,
+          "inlier_ratio": 0.715,
+          "transform": [
+            [
+              1.0401284426975959,
+              0.0015008102258038578,
+              -6.620918587587403
+            ],
+            [
+              -0.0015008102258038578,
+              1.0401284426975959,
+              -3.0597366824431376
+            ]
+          ],
+          "moving_pixel_count": 4480,
+          "time_s": 12.0,
+          "kernel_ms": 9.50212099996861,
+          "with_decode_ms": 10.189485998125747,
+          "response_ms": 11.564766013179906,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 186,
+          "inlier_ratio": 0.7634408602150538,
+          "transform": [
+            [
+              1.046316580038685,
+              0.001217773652997189,
+              -8.19499337123774
+            ],
+            [
+              -0.001217773652997189,
+              1.046316580038685,
+              -3.8164876000008636
+            ]
+          ],
+          "moving_pixel_count": 4766,
+          "time_s": 12.5,
+          "kernel_ms": 9.422587012522854,
+          "with_decode_ms": 9.981086011976004,
+          "response_ms": 11.243733009905554,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 170,
+          "inlier_ratio": 0.7235294117647059,
+          "transform": [
+            [
+              1.053082402783481,
+              -0.0003152338405359466,
+              -9.04840297792346
+            ],
+            [
+              0.0003152338405359466,
+              1.053082402783481,
+              -3.7870200429838983
+            ]
+          ],
+          "moving_pixel_count": 4689,
+          "time_s": 13.0,
+          "kernel_ms": 8.444239996606484,
+          "with_decode_ms": 8.825206008623354,
+          "response_ms": 10.069372001453303,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 178,
+          "inlier_ratio": 0.7191011235955056,
+          "transform": [
+            [
+              1.058063994944509,
+              -6.49793725311619e-05,
+              -10.724908257368162
+            ],
+            [
+              6.49793725311619e-05,
+              1.058063994944509,
+              -4.865506597756303
+            ]
+          ],
+          "moving_pixel_count": 4018,
+          "time_s": 13.5,
+          "kernel_ms": 7.8437750053126365,
+          "with_decode_ms": 8.398123012739234,
+          "response_ms": 9.655049012508243,
+          "late": false
+        },
+        {
+          "verified": true,
+          "tracks": 179,
+          "inlier_ratio": 0.6424581005586593,
+          "transform": [
+            [
+              1.0651857151340265,
+              -0.0002172367683629657,
+              -10.929421527026477
+            ],
+            [
+              0.0002172367683629657,
+              1.0651857151340265,
+              -4.103601408929106
+            ]
+          ],
+          "moving_pixel_count": 4633,
+          "time_s": 14.0,
+          "kernel_ms": 7.98271999519784,
+          "with_decode_ms": 8.347228998900391,
+          "response_ms": 9.379495997563936,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 179,
+          "time_s": 14.5,
+          "kernel_ms": 7.470748998457566,
+          "with_decode_ms": 7.802905995049514,
+          "response_ms": 9.040112010552548,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 185,
+          "time_s": 15.0,
+          "kernel_ms": 7.777465012622997,
+          "with_decode_ms": 8.550881000701338,
+          "response_ms": 9.362563010654412,
+          "late": false
+        },
+        {
+          "verified": false,
+          "tracks": 150,
+          "time_s": 15.5,
+          "kernel_ms": 8.369400005904026,
+          "with_decode_ms": 8.71514501341153,
+          "response_ms": 8.875461004208773,
+          "late": false
+        }
+      ],
+      "verified_pairs": 23,
+      "first_frame_ms": 8.210271000280045,
+      "decode_and_kernel_ms": {
+        "median": 11.044008992030285,
+        "p95": 13.36146500398172
+      },
+      "schedule": {
+        "hz": 10.0,
+        "missed": 0,
+        "response_ms_p95": 14.880538857687498
+      },
+      "elapsed_s": 3.2031985520006856
+    }
+  },
+  "preview": {
+    "analysis_only_no_vehicle_control": true,
+    "review_status": "pending_engineer_review",
+    "downstream_allowed": false,
+    "source": "LIDAR_TOP replay",
+    "setup_ms": 1.059373011230491,
+    "first_frame_ms": 8.078617000137456,
+    "frames": [
+      {
+        "scene": "scene-0103",
+        "frame_index": 0,
+        "token": "3e8750f331d7499e9b5123e9eb70f2e2",
+        "kernel_ms": 2.0593240042217076,
+        "with_io_ms": 8.078617000137456
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 1,
+        "token": "3950bd41f74548429c0f7700ff3d8269",
+        "kernel_ms": 1.6578530048718676,
+        "with_io_ms": 6.995982999796979
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 2,
+        "token": "c5f58c19249d4137ae063b0e9ecd8b8e",
+        "kernel_ms": 1.6363670001737773,
+        "with_io_ms": 8.169079999788664
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 3,
+        "token": "700c1a25559b4433be532de3475e58a9",
+        "kernel_ms": 1.3858009915566072,
+        "with_io_ms": 6.834861997049302
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 4,
+        "token": "747aa46b9a4641fe90db05d97db2acea",
+        "kernel_ms": 1.448088005417958,
+        "with_io_ms": 7.611405002535321
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 5,
+        "token": "f4f86af4da3b49e79497deda5c5f223a",
+        "kernel_ms": 1.5344509884016588,
+        "with_io_ms": 6.454894988564774
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 6,
+        "token": "6832e717621341568c759151b5974512",
+        "kernel_ms": 1.3909749977756292,
+        "with_io_ms": 5.762842993135564
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 7,
+        "token": "c59e60042a8643e899008da2e446acca",
+        "kernel_ms": 1.4620040019508451,
+        "with_io_ms": 6.831670005340129
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 8,
+        "token": "fa65a298c01f44e7a182bbf9e5fe3697",
+        "kernel_ms": 1.8551039975136518,
+        "with_io_ms": 8.465582999633625
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 9,
+        "token": "a98fba72bde9433fb882032d18aedb2e",
+        "kernel_ms": 2.7395630022510886,
+        "with_io_ms": 10.625957991578616
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 10,
+        "token": "b6b0d9f2f2e14a3aaa2c8aedeb1edb69",
+        "kernel_ms": 1.7091500048991293,
+        "with_io_ms": 9.80318100482691
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 11,
+        "token": "796b1988dd254f74bf2fb19ba9c5b8c6",
+        "kernel_ms": 1.6044430085457861,
+        "with_io_ms": 7.642274998943321
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 12,
+        "token": "0d0700a2284e477db876c3ee1d864668",
+        "kernel_ms": 1.9165770063409582,
+        "with_io_ms": 7.988229001057334
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 13,
+        "token": "de7593d76648450e947ba0c203dee1b0",
+        "kernel_ms": 1.6206849977606907,
+        "with_io_ms": 7.224168992252089
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 14,
+        "token": "f753d3f87e5b40af87ff2cbf7c8e7082",
+        "kernel_ms": 1.739650993840769,
+        "with_io_ms": 7.080288996803574
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 15,
+        "token": "b22fa0b3c34f47b6a360b60f35d5d567",
+        "kernel_ms": 1.8860109994420782,
+        "with_io_ms": 7.142902992200106
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 16,
+        "token": "0a0d6b8c2e884134a3b48df43d54c36a",
+        "kernel_ms": 1.622230003704317,
+        "with_io_ms": 7.071603002259508
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 17,
+        "token": "8e9c2cba0ee74056aa3746e8391d54a9",
+        "kernel_ms": 1.7709770036162809,
+        "with_io_ms": 8.447404004982673
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 18,
+        "token": "fdc39b23ab4242eda6ec5e1e6574fe33",
+        "kernel_ms": 1.6996189951896667,
+        "with_io_ms": 8.161773002939299
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 19,
+        "token": "9ee4020153674b9e9943d395ff8cfdf3",
+        "kernel_ms": 1.5944879996823147,
+        "with_io_ms": 7.296559997485019
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 20,
+        "token": "5b03af7a953245b5a3b23191ed4da62a",
+        "kernel_ms": 1.5550839889328927,
+        "with_io_ms": 7.757731989840977
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 21,
+        "token": "d0ecf474e0e64950aa265cd44b9c9d75",
+        "kernel_ms": 1.5526759962085634,
+        "with_io_ms": 7.891021989053115
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 22,
+        "token": "456ec36cb4a44ca78f36fbd90c0c34fa",
+        "kernel_ms": 1.7512129998067394,
+        "with_io_ms": 8.01863000378944
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 23,
+        "token": "6bfd42cf0aba4f1a94ec11fa43e2dd92",
+        "kernel_ms": 1.5531910030404106,
+        "with_io_ms": 7.329910004045814
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 24,
+        "token": "0af0feb5b1394b928dd13d648de898f5",
+        "kernel_ms": 1.63237500237301,
+        "with_io_ms": 7.283193001057953
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 25,
+        "token": "61d9340c5ad8418dafe7a4af1b96e6b9",
+        "kernel_ms": 1.7888750007841736,
+        "with_io_ms": 6.987745000515133
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 26,
+        "token": "9e7683e8586542a1b6032980c45f15ce",
+        "kernel_ms": 1.7733480053720996,
+        "with_io_ms": 7.670933002373204
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 27,
+        "token": "cc57c1ea80fe46a7abddfdb15654c872",
+        "kernel_ms": 1.7851629963843152,
+        "with_io_ms": 8.141209997120313
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 28,
+        "token": "4cf5d6c3f6ab42aab23f67b5a9782d1a",
+        "kernel_ms": 1.8529249937273562,
+        "with_io_ms": 8.880023000529036
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 29,
+        "token": "6d9984d09d52479e837da2fd09e192cc",
+        "kernel_ms": 1.6035769949667156,
+        "with_io_ms": 7.2483959957025945
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 30,
+        "token": "38a28a3aaf2647f2a8c0e90e31267bf8",
+        "kernel_ms": 1.5538790030404925,
+        "with_io_ms": 7.168867014115676
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 31,
+        "token": "6402fd1ffaf041d0b9162bd92a7ba0a2",
+        "kernel_ms": 1.7112400091718882,
+        "with_io_ms": 7.039236006676219
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 32,
+        "token": "ce94ef7a0522468e81c0e2b3a2f1e12d",
+        "kernel_ms": 1.6394470003433526,
+        "with_io_ms": 8.581628993852064
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 33,
+        "token": "9fcdc52b791045e99c623c5fc643331f",
+        "kernel_ms": 1.7486789874965325,
+        "with_io_ms": 8.214485991629772
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 34,
+        "token": "1c9a906c40f6417bbe1cea06d6e55501",
+        "kernel_ms": 1.504458996350877,
+        "with_io_ms": 6.339062005281448
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 35,
+        "token": "a771effa2a2648d78096c3e92b95b129",
+        "kernel_ms": 1.5068900102050975,
+        "with_io_ms": 6.354291006573476
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 36,
+        "token": "b9ea04a6121d4a8bb00199b885aa5ef0",
+        "kernel_ms": 1.5201439964585006,
+        "with_io_ms": 7.565697000245564
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 37,
+        "token": "87e772078a494d42bd34cd16172808bc",
+        "kernel_ms": 1.498241996159777,
+        "with_io_ms": 7.064147008350119
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 38,
+        "token": "f40544fd4f5d42abbcfa948eeaf86850",
+        "kernel_ms": 1.4724139909958467,
+        "with_io_ms": 6.432006994145922
+      },
+      {
+        "scene": "scene-0103",
+        "frame_index": 39,
+        "token": "281b92269fd648d4b52d06ac06ca6d65",
+        "kernel_ms": 1.4463150000665337,
+        "with_io_ms": 6.1864149902248755
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 0,
+        "token": "b5989651183643369174912bc5641d3b",
+        "kernel_ms": 1.4105699956417084,
+        "with_io_ms": 6.097277000662871
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 1,
+        "token": "0bb62a68055249e381b039bf54b0ccf8",
+        "kernel_ms": 1.4175719988998026,
+        "with_io_ms": 6.888328993227333
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 2,
+        "token": "07fad91090c746ccaa1b2bdb55329e20",
+        "kernel_ms": 1.381229012622498,
+        "with_io_ms": 6.206250007380731
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 3,
+        "token": "ae5004bf4ebb4db0a84cb3c27bd398d1",
+        "kernel_ms": 1.3353090034797788,
+        "with_io_ms": 7.025123995845206
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 4,
+        "token": "ac8b4d49731d43289579f014cb7c97ef",
+        "kernel_ms": 1.4625820040237159,
+        "with_io_ms": 6.454312999267131
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 5,
+        "token": "c1eed31234b94e9f8e22fbf3428b0ac2",
+        "kernel_ms": 1.3102560042170808,
+        "with_io_ms": 6.030958000337705
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 6,
+        "token": "edba7d0cf1c64d2a9c8a5ebddab507a9",
+        "kernel_ms": 1.3250220072222874,
+        "with_io_ms": 6.307326009846292
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 7,
+        "token": "a5afebb0aa5e4d7c95665788ce51ec58",
+        "kernel_ms": 1.4065610012039542,
+        "with_io_ms": 6.3253039988921955
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 8,
+        "token": "5b7cb170eee6468aa1fdbd3abcf63c5a",
+        "kernel_ms": 1.3479069893946871,
+        "with_io_ms": 6.8822309985989705
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 9,
+        "token": "d8251bbc2105497ab8ec80827d4429aa",
+        "kernel_ms": 1.4102169952820987,
+        "with_io_ms": 6.461347991717048
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 10,
+        "token": "048a45dd2cf54aa5808d8ccc85731d44",
+        "kernel_ms": 1.3772520032944158,
+        "with_io_ms": 6.117641998571344
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 11,
+        "token": "858a1ece22cf45d9bc71e42336604b78",
+        "kernel_ms": 1.3871499977540225,
+        "with_io_ms": 6.109996000304818
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 12,
+        "token": "372725a4b00e49c78d6d0b1c4a38b6e0",
+        "kernel_ms": 1.5589850081596524,
+        "with_io_ms": 6.961536011658609
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 13,
+        "token": "61a7bd24f88a46c2963280d8b13ac675",
+        "kernel_ms": 1.4532049972331151,
+        "with_io_ms": 6.554092004080303
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 14,
+        "token": "609d5177362340458a3bfd4949cd1e64",
+        "kernel_ms": 1.479664002545178,
+        "with_io_ms": 6.20075200276915
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 15,
+        "token": "b1303058fa624645b753d7283d70de45",
+        "kernel_ms": 1.369691002764739,
+        "with_io_ms": 5.696220992831513
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 16,
+        "token": "a19a80c905674faab7203a3a4e0f5246",
+        "kernel_ms": 1.5038800047477707,
+        "with_io_ms": 7.409009005641565
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 17,
+        "token": "b6c420c3a5bd4a219b1cb82ee5ea0aa7",
+        "kernel_ms": 1.4659830048913136,
+        "with_io_ms": 6.557366999913938
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 18,
+        "token": "8092909473464f80b9f791a4d31ddcb8",
+        "kernel_ms": 1.6247780004050583,
+        "with_io_ms": 6.74448799691163
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 19,
+        "token": "e174cb43655f49dab7ffa27b973670e3",
+        "kernel_ms": 1.5255030011758208,
+        "with_io_ms": 6.7681020009331405
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 20,
+        "token": "6ff9723a60bf4e14b328b3b19f04dc32",
+        "kernel_ms": 1.8425569869577885,
+        "with_io_ms": 6.78152299951762
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 21,
+        "token": "06be0e3b665c44fa8d17d9f4770bdf9c",
+        "kernel_ms": 1.6920509951887652,
+        "with_io_ms": 7.470618991646916
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 22,
+        "token": "9150678870764c1b87a649a25939c61b",
+        "kernel_ms": 1.62899999122601,
+        "with_io_ms": 7.033083995338529
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 23,
+        "token": "8573a885a7cb41d185c05029eeb9a54e",
+        "kernel_ms": 1.6506120009580627,
+        "with_io_ms": 7.146980002289638
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 24,
+        "token": "55c258972acb4300a3a6077a531ab050",
+        "kernel_ms": 1.5433299995493144,
+        "with_io_ms": 7.086817000526935
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 25,
+        "token": "44237858a539457da65822bfcf58c414",
+        "kernel_ms": 1.5356240037363023,
+        "with_io_ms": 6.732791996910237
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 26,
+        "token": "8cd36e9531fb4eba8e6ac1d666c4641c",
+        "kernel_ms": 1.510153990238905,
+        "with_io_ms": 6.338576989946887
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 27,
+        "token": "7bebe3c9be714f02837f8617c56df122",
+        "kernel_ms": 1.599915005499497,
+        "with_io_ms": 7.4830340017797425
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 28,
+        "token": "4b894442c95141f9affd731d9da7b43c",
+        "kernel_ms": 1.6234860086115077,
+        "with_io_ms": 6.9732930132886395
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 29,
+        "token": "e00dc15130dc44e796687baadd076ae4",
+        "kernel_ms": 1.5982949989847839,
+        "with_io_ms": 6.254769992665388
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 30,
+        "token": "e63b83b436a0479db7362338cdfab118",
+        "kernel_ms": 1.4716809964738786,
+        "with_io_ms": 6.506908001028933
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 31,
+        "token": "c567f9b8e9f34817acdc9c49d791c557",
+        "kernel_ms": 1.5796689986018464,
+        "with_io_ms": 6.464543999754824
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 32,
+        "token": "8e352d4a6c6f40c8ad4f10a3d2c3f158",
+        "kernel_ms": 1.4415259938687086,
+        "with_io_ms": 7.017778989393264
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 33,
+        "token": "841dd6709e9b4d7c9d6bf888f1fe6d7e",
+        "kernel_ms": 1.5055129915708676,
+        "with_io_ms": 6.7484799947123975
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 34,
+        "token": "e54b784a608644a2804fcf800c7499f7",
+        "kernel_ms": 1.7127339961007237,
+        "with_io_ms": 7.520351995481178
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 35,
+        "token": "a1289b27ca1d41deb6fc982be9a3d03c",
+        "kernel_ms": 1.6233130008913577,
+        "with_io_ms": 7.248437992529944
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 36,
+        "token": "e6e877f31dd447199b56cae07f86daad",
+        "kernel_ms": 1.5011409996077418,
+        "with_io_ms": 6.564461989910342
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 37,
+        "token": "cb4e6195faad467094fbd4d0a9e960e9",
+        "kernel_ms": 1.5984759957063943,
+        "with_io_ms": 7.67379799799528
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 38,
+        "token": "7f594234e8034228b1a7d727f1981e09",
+        "kernel_ms": 1.5162820054683834,
+        "with_io_ms": 7.2265149938175455
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 39,
+        "token": "9cdbf5ff7f294549aea0a4307e5d104a",
+        "kernel_ms": 1.614569002413191,
+        "with_io_ms": 8.742492005694658
+      },
+      {
+        "scene": "scene-0916",
+        "frame_index": 40,
+        "token": "b4ff30109dd14c89b24789dc5713cf8c",
+        "kernel_ms": 1.5560379979433492,
+        "with_io_ms": 6.99736199749168
+      }
+    ],
+    "binary_bev_obstacle_iou": 0.16965339608831403,
+    "observed_fraction": 0.1176424591261895,
+    "unknown_positive_cells": 400809,
+    "kernel_ms": {
+      "median": 1.5544814959866926,
+      "p95": 1.853033943916671
+    },
+    "with_io_ms": {
+      "median": 7.029103995591868,
+      "p95": 8.589672144444194
+    }
+  },
+  "temporal": {
+    "temporal-cpu": {
+      "window_count": 26,
+      "warm_median_ms": 2066.479586996138,
+      "warm_p95_ms": 3687.4971942015673
+    },
+    "temporal": {
+      "window_count": 26,
+      "warm_median_ms": 214.04173599148635,
+      "warm_p95_ms": 335.51242680696305
+    }
+  },
+  "cadence": {
+    "delays": [
+      337.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      272.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125,
+      272.368408203125,
+      270.368408203125,
+      272.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      272.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      270.368408203125,
+      271.368408203125,
+      270.368408203125,
+      271.368408203125
+    ],
+    "shown": [
+      24501.299999999814,
+      24534.399999999907,
+      24634.399999999907,
+      24734.5,
+      24834.399999999907,
+      24934.5,
+      25034.799999999814,
+      25134.299999999814,
+      25234.299999999814,
+      25334.59999999986,
+      25434.399999999907,
+      25534.199999999953,
+      25634.59999999986,
+      25734.399999999907,
+      25834.199999999953,
+      25934.299999999814,
+      26034.59999999986,
+      26134.299999999814,
+      26234.299999999814,
+      26334.399999999907,
+      26434.199999999953,
+      26534.799999999814,
+      26634.5,
+      26734.799999999814,
+      26834.299999999814,
+      26934.399999999907,
+      27034.699999999953,
+      27134.299999999814,
+      27234.699999999953,
+      27334.299999999814,
+      27434.399999999907,
+      27534.399999999907,
+      27634.5,
+      27735.199999999953,
+      27834.59999999986,
+      27934.5,
+      28034.699999999953,
+      28136.299999999814,
+      28234.5,
+      28334.299999999814,
+      28434.899999999907,
+      28535.899999999907,
+      28634.399999999907,
+      28736.399999999907,
+      28834.5,
+      28934.5,
+      29034.59999999986,
+      29134.399999999907,
+      29234.5,
+      29334.299999999814,
+      29434.5,
+      29534.699999999953,
+      29634.699999999953,
+      29734.899999999907,
+      29835.09999999986,
+      29934.899999999907,
+      30034.199999999953,
+      30134.899999999907,
+      30234.899999999907,
+      30334.799999999814,
+      30435,
+      30534.199999999953,
+      30635.199999999953,
+      30734.799999999814,
+      30834.299999999814,
+      30934.299999999814,
+      31034.199999999953,
+      31135.699999999953,
+      31234.799999999814,
+      31334.299999999814,
+      31434.199999999953,
+      31535,
+      31634.199999999953,
+      31735,
+      31835.199999999953,
+      31934.199999999953,
+      32034.199999999953,
+      32134,
+      32234.699999999953,
+      32334,
+      32434.199999999953,
+      32534.299999999814,
+      32634.199999999953,
+      32734,
+      32834.19999999995,
+      32934.09999999986,
+      33034.09999999986,
+      33134.19999999995,
+      33234.09999999986,
+      33334.09999999986,
+      33433.799999999814,
+      33534.299999999814,
+      33634.19999999995,
+      33734.09999999986,
+      33834.299999999814,
+      33934.39999999991,
+      34033.89999999991,
+      34134,
+      34234.59999999986,
+      34334.09999999986,
+      34434.5
+    ],
+    "sequence": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103
+    ],
+    "hz": 10.06724922482162,
+    "p95_interval_ms": 100.81000000004424,
+    "p95_latency_ms": 271.368408203125
+  },
+  "worker": [
+    {
+      "predecode": true,
+      "preload_s": 13.711828595999805
+    },
+    {
+      "cycle": 0,
+      "p95": 67.8104149999399,
+      "skipped": 0,
+      "missed": 0
+    },
+    {
+      "cycle": 1,
+      "p95": 88.3903859999009,
+      "skipped": 0,
+      "missed": 2
+    }
+  ],
+  "browser": {
+    "review": {
+      "passed": true,
+      "evidence": "review-qa-367sawrj",
+      "playwright": 18,
+      "build": "DWl4gc9mZBa3oYkXejJk-",
+      "specs": [
+        "coordinates.spec.ts",
+        "evaluation.spec.ts",
+        "pipeline-live.spec.ts",
+        "pipeline-v2.spec.ts",
+        "review.spec.ts",
+        "viewer.spec.ts"
+      ]
+    },
+    "jobs": {
+      "passed": true,
+      "evidence": "jobs-qa-e0q785ml",
+      "playwright": 4,
+      "build": "DWl4gc9mZBa3oYkXejJk-",
+      "specs": [
+        "jobs.spec.ts"
+      ]
+    },
+    "benchmark": {
+      "passed": true,
+      "evidence": "benchmark-qa-96s1zvi4",
+      "playwright": 4,
+      "build": "wSeNAYA2Cf-i8prj6-nzC",
+      "specs": [
+        "benchmark.spec.ts"
+      ]
+    },
+    "csrf": {
+      "passed": true,
+      "evidence": "csrf-qa-1ulrqh5s",
+      "playwright": 0,
+      "build": "DWl4gc9mZBa3oYkXejJk-"
+    },
+    "detection": {
+      "passed": true,
+      "evidence": "detection-qa-c0skkevq",
+      "playwright": 0,
+      "build": "DWl4gc9mZBa3oYkXejJk-"
+    },
+    "cameras": {
+      "passed": true,
+      "evidence": "cameras-qa-ubp4r_a6",
+      "playwright": 0,
+      "build": "DWl4gc9mZBa3oYkXejJk-"
+    },
+    "detection-benchmark": {
+      "passed": true,
+      "evidence": "detection-benchmark-qa-ao7p02z1",
+      "playwright": 0,
+      "build": "DWl4gc9mZBa3oYkXejJk-"
+    },
+    "urban": {
+      "passed": true,
+      "evidence": "urban-qa-fo3naxaj",
+      "playwright": 1,
+      "build": "eft_g54gTfaOM_Pu8jgcO",
+      "specs": [
+        "urban-lab.spec.ts"
+      ]
+    },
+    "smoke": {
+      "passed": true,
+      "evidence": "job-smoke-sbpxk1f0",
+      "playwright": 1,
+      "build": "DWl4gc9mZBa3oYkXejJk-",
+      "specs": [
+        "jobs-smoke.spec.ts"
+      ],
+      "job": {
+        "execution_mode": "real",
+        "inference_launch_count": 1,
+        "status": "succeeded",
+        "evaluation_status": "matched"
+      }
+    },
+    "detection-smoke": {
+      "passed": true,
+      "evidence": "detection-smoke-qa-sjgoo1kb",
+      "playwright": 0,
+      "build": "DWl4gc9mZBa3oYkXejJk-",
+      "job": {
+        "execution_mode": "real",
+        "inference_launch_count": 1,
+        "status": "succeeded",
+        "evaluation_status": "pending_dataset_evaluation"
+      }
+    }
+  },
+  "streaming": {
+    "stream": {
+      "timing": {
+        "prep_ms": {
+          "median": 67.59460500325076,
+          "p95": 84.5136969939631
+        },
+        "gpu_with_copy_ms": {
+          "median": 23.72925149393268,
+          "p95": 42.778802599787014
+        },
+        "total_ms": {
+          "median": 89.18185549555346,
+          "p95": 118.3826121559832
+        }
+      },
+      "schedule": null,
+      "metrics": {
+        "occupancy_iou": 0.33935903634484366,
+        "semantic_miou": 0.07829607254071368,
+        "valid_voxel_count": 51816190
+      }
+    },
+    "stream-paced": {
+      "timing": {
+        "prep_ms": {
+          "median": 27.417786004662048,
+          "p95": 47.77430215035565
+        },
+        "gpu_with_copy_ms": {
+          "median": 5.821468999783974,
+          "p95": 20.311792455322575
+        },
+        "total_ms": {
+          "median": 34.23723800369771,
+          "p95": 63.76332870422628
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 3.357948110991856,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 36.22431599069387,
+          "p95": 65.23498300521169
+        }
+      },
+      "metrics": {
+        "occupancy_iou": 0.3393404048211332,
+        "semantic_miou": 0.07828250737811611,
+        "valid_voxel_count": 51816190
+      }
+    },
+    "stream4d": {
+      "timing": {
+        "prep_ms": {
+          "median": 18.569156498415396,
+          "p95": 20.705831948725972
+        },
+        "gpu_with_copy_ms": {
+          "median": 41.147275995172095,
+          "p95": 42.26716109769768
+        },
+        "total_ms": {
+          "median": 65.66651400498813,
+          "p95": 68.8423731502553
+        },
+        "forecast_ms": {
+          "median": 5.987027499941178,
+          "p95": 7.444359138753497
+        }
+      },
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 4.099071683987859,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 66.82814900705125,
+          "p95": 70.11109299492091
+        }
+      },
+      "metrics": {
+        "occupancy_iou": 0.3446402087961194,
+        "semantic_miou": 0.08361581558891881,
+        "valid_voxel_count": 51816190
+      }
+    }
+  },
+  "fp16": {
+    "online-reference": 2379.2,
+    "online": 2028.8,
+    "online-exact": 2511.7
+  },
+  "tests": {
+    "unit": {
+      "passed": 618,
+      "seconds": 68.313,
+      "evidence": "test-suite-rSh89r/unit.xml"
+    },
+    "synthetic": {
+      "passed": 179,
+      "seconds": 3.342,
+      "evidence": "test-suite-rSh89r/synthetic.xml"
+    },
+    "mini": {
+      "passed": 880,
+      "seconds": 339.617,
+      "evidence": "test-suite-aOk8ku/mini.xml"
+    },
+    "web": {
+      "passed": 209,
+      "seconds": 1292.441,
+      "evidence": "test-suite-3YPib0/web.xml"
+    },
+    "urban": {
+      "passed": 119,
+      "seconds": 2.998,
+      "evidence": "lab-next1/urban.xml"
+    },
+    "gpu-final": {
+      "passed": 203,
+      "seconds": 16.801,
+      "evidence": "lab-next2/gpu-final.xml"
+    },
+    "upgrade": {
+      "passed": 13,
+      "seconds": 6.994,
+      "evidence": "lab-next2/upgrade.xml"
+    },
+    "stream-eval": {
+      "passed": 91,
+      "seconds": 8.247,
+      "evidence": "stream-eval-yAMInw/stream-eval.xml"
+    },
+    "ledger": {
+      "passed": 9,
+      "seconds": 0.376,
+      "evidence": "lab-next2/ledger.xml"
+    }
+  },
+  "totals": {
+    "pytest": 2321,
+    "playwright": 28,
+    "chromium": 5
+  }
+}

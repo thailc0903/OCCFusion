@@ -3,7 +3,25 @@
 Lab offline trên WSL để phát lại dữ liệu nuScenes, xem occupancy/BEV/LiDAR,
 box CenterPoint và sáu camera, kiểm tra metric đã lưu, rồi review/export
 snapshot theo vai trò Engineer/Reviewer. Dự án không điều khiển xe.
-Chưa triển khai temporal fusion hoặc learned 4D flow.
+Pipeline v2 bổ sung dự báo 4D và flow. Xem [báo cáo thực nghiệm](docs/THESIS_EXPERIMENTAL_REPORT.md).
+
+## Lab ADAS đô thị
+
+Chạy `bash tools/run_urban_lab.sh` trong WSL để học trọng số kết hợp vận tốc,
+hiệu chuẩn, kiểm tra hình học và sinh trang `review.html` từ cache đã xác minh.
+Thêm đường dẫn clip cục bộ để chạy cả chế độ video online và offline.
+Đặt `URBAN_PUBLISH=1` để mở bản phân tích qua trang Next.js `/urban-lab`.
+Chạy `bash tools/run_stream_benchmark.sh` để huấn luyện và đo nhánh CUDA nhẹ.
+Xem [kiến trúc và hướng dẫn sử dụng](docs/URBAN_ADAS_LAB.md),
+[so sánh trước và sau tối ưu](docs/EVAL_URBAN_2026-12-16.md)
+và [kết quả ban đầu](docs/EVAL_2026-12-16.md).
+
+## Test và eval
+
+Từ thư mục gốc trong WSL, chạy `bash tools/run_test_suite.sh quick` để kiểm tra
+mã và các ca mô phỏng. Chạy `bash tools/run_test_suite.sh mini` để đánh giá lại
+dữ liệu nuScenes mini đã lưu trên CPU. Xem [hướng dẫn test và eval](docs/TEST_AND_EVAL.md)
+để chọn từng nhóm, chạy backend, Playwright và đọc kết quả.
 
 Bản bàn giao, bảng nghiệm thu và giới hạn: [BASIC_ACCEPTANCE.md](BASIC_ACCEPTANCE.md).
 Hướng dẫn vận hành đầy đủ: [WSL_OPERATIONS.md](docs/WSL_OPERATIONS.md).
@@ -33,7 +51,7 @@ source web/viewer.env.example
 VIEWER_START_WORKER=0 bash tools/run_web_viewer.sh
 ~~~
 
-Mở **http://localhost:3000**; các trang **/benchmarks**, **/detections**, **/jobs**.
+Mở **http://localhost:3000** để xem **/urban-lab**, **/pipeline-v2**, **/benchmarks**, **/detections** và **/jobs**.
 Đăng nhập bằng tài khoản hiện có; không có tài khoản/mật khẩu mặc định và
 startup không seed account. Worker tắt thì cả job mới và job đang queued tiếp
 tục chờ. Bật worker là thao tác chủ động có thể nhận ngay job trong queue:

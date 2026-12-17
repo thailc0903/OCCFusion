@@ -1,0 +1,2146 @@
+{
+  "baseline": "EVAL_2026-12-16.json",
+  "run": "after-R9XmRA",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "analysis_only_no_vehicle_control": true,
+  "downstream_allowed": false,
+  "priority_fit": {
+    "threshold": 8,
+    "grid": [
+      {
+        "threshold": 1,
+        "tp": 79,
+        "fp": 37
+      },
+      {
+        "threshold": 2,
+        "tp": 79,
+        "fp": 32
+      },
+      {
+        "threshold": 3,
+        "tp": 79,
+        "fp": 27
+      },
+      {
+        "threshold": 4,
+        "tp": 79,
+        "fp": 24
+      },
+      {
+        "threshold": 5,
+        "tp": 79,
+        "fp": 21
+      },
+      {
+        "threshold": 6,
+        "tp": 79,
+        "fp": 20
+      },
+      {
+        "threshold": 7,
+        "tp": 78,
+        "fp": 19
+      },
+      {
+        "threshold": 8,
+        "tp": 78,
+        "fp": 18
+      },
+      {
+        "threshold": 9,
+        "tp": 78,
+        "fp": 18
+      },
+      {
+        "threshold": 10,
+        "tp": 77,
+        "fp": 16
+      }
+    ],
+    "samples": 180
+  },
+  "coverage_before": {
+    "empirical_coverage_overall": 0.8925457692307692,
+    "empirical_coverage_dynamic": 0.887825,
+    "empirical_coverage_geo_occupied": 0.8415369230769231
+  },
+  "coverage_after": {
+    "empirical_coverage_overall": 0.9428276923076921,
+    "empirical_coverage_dynamic": 0.9573888461538462,
+    "empirical_coverage_geo_occupied": 0.9020526923076922
+  },
+  "set_sizes": {
+    "baseline": 3.6973304687499993,
+    "current": 5.685327644230769
+  },
+  "risk_before": {
+    "tp": 0,
+    "fp": 33,
+    "fn": 0,
+    "tn": 45,
+    "unobserved": 0
+  },
+  "risk_after": {
+    "counts": {
+      "tp": 0,
+      "fp": 33,
+      "fn": 0,
+      "tn": 45,
+      "unobserved": 0
+    },
+    "priority_counts": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "tn": 73,
+      "unobserved": 0
+    },
+    "static_violations": 0,
+    "speed_violations": 0
+  },
+  "offsets": {
+    "counts": {
+      "tp": 197,
+      "fp": 54,
+      "fn": 9,
+      "tn": 52,
+      "unobserved": 0
+    },
+    "priority_counts": {
+      "tp": 179,
+      "fp": 26,
+      "fn": 27,
+      "tn": 80,
+      "unobserved": 0
+    }
+  },
+  "calibration": {
+    "before": {
+      "sample_count": 2079395,
+      "ece": 0.049229,
+      "nll_top1": 0.254711,
+      "brier_top1": 0.053412
+    },
+    "after": {
+      "sample_count": 2079395,
+      "ece": 0.020111,
+      "nll_top1": 0.160905,
+      "brier_top1": 0.045691
+    }
+  },
+  "top_cases": [
+    {
+      "scene_name": "scene-0916",
+      "anchor_frame_index": 16
+    },
+    {
+      "scene_name": "scene-0916",
+      "anchor_frame_index": 15
+    },
+    {
+      "scene_name": "scene-0916",
+      "anchor_frame_index": 29
+    },
+    {
+      "scene_name": "scene-0916",
+      "anchor_frame_index": 18
+    },
+    {
+      "scene_name": "scene-0916",
+      "anchor_frame_index": 11
+    }
+  ],
+  "detection": {
+    "before": {
+      "metrics": {
+        "mAP": 0.41280115564259257,
+        "NDS": 0.47759091555233457,
+        "per_class_ap": {
+          "car": 0.8748608091318228,
+          "truck": 0.6741976587781763,
+          "bus": 0.9769384010181086,
+          "trailer": 0,
+          "construction_vehicle": 0,
+          "pedestrian": 0.8725740842625782,
+          "motorcycle": 0.4904060184888605,
+          "bicycle": 0.2388449282760596,
+          "traffic_cone": 0.0001896564703194925,
+          "barrier": 0
+        }
+      },
+      "latency": {
+        "sample_count": 80,
+        "median_s": 0.06478514600166818,
+        "p95_s": 0.0901687602043239
+      },
+      "peak_bytes": 547854848
+    },
+    "after": {
+      "metrics": {
+        "mAP": 0.41280115564259257,
+        "NDS": 0.47759091555233457,
+        "per_class_ap": {
+          "car": 0.8748608091318228,
+          "truck": 0.6741976587781763,
+          "bus": 0.9769384010181086,
+          "trailer": 0.0,
+          "construction_vehicle": 0.0,
+          "pedestrian": 0.8725740842625782,
+          "motorcycle": 0.4904060184888605,
+          "bicycle": 0.2388449282760596,
+          "traffic_cone": 0.0001896564703194925,
+          "barrier": 0.0
+        }
+      },
+      "latency": {
+        "sample_count": 80,
+        "median_s": 0.06401769549847813,
+        "p95_s": 0.0799350325432897
+      },
+      "peak_bytes": 547854848
+    }
+  },
+  "occupancy": {
+    "before": {
+      "metrics": {
+        "occupancy_iou": 0.44178697015406887,
+        "semantic_miou": 0.2306723092307364,
+        "per_class_semantic": [
+          {
+            "label": 1,
+            "name": "barrier",
+            "intersection": 0,
+            "union": 9,
+            "gt_count": 0,
+            "prediction_count": 9,
+            "iou": 0
+          },
+          {
+            "label": 2,
+            "name": "bicycle",
+            "intersection": 361,
+            "union": 2666,
+            "gt_count": 1828,
+            "prediction_count": 1199,
+            "iou": 0.13540885221305327
+          },
+          {
+            "label": 3,
+            "name": "bus",
+            "intersection": 17068,
+            "union": 37473,
+            "gt_count": 25750,
+            "prediction_count": 28791,
+            "iou": 0.45547460838470366
+          },
+          {
+            "label": 4,
+            "name": "car",
+            "intersection": 195942,
+            "union": 496000,
+            "gt_count": 320362,
+            "prediction_count": 371580,
+            "iou": 0.3950443548387097
+          },
+          {
+            "label": 5,
+            "name": "construction_vehicle",
+            "intersection": 0,
+            "union": 17,
+            "gt_count": 0,
+            "prediction_count": 17,
+            "iou": 0
+          },
+          {
+            "label": 6,
+            "name": "motorcycle",
+            "intersection": 4563,
+            "union": 14999,
+            "gt_count": 11214,
+            "prediction_count": 8348,
+            "iou": 0.3042202813520901
+          },
+          {
+            "label": 7,
+            "name": "pedestrian",
+            "intersection": 17152,
+            "union": 54228,
+            "gt_count": 32942,
+            "prediction_count": 38438,
+            "iou": 0.3162941653758206
+          },
+          {
+            "label": 8,
+            "name": "traffic_cone",
+            "intersection": 103,
+            "union": 714,
+            "gt_count": 235,
+            "prediction_count": 582,
+            "iou": 0.14425770308123248
+          },
+          {
+            "label": 9,
+            "name": "trailer",
+            "intersection": 0,
+            "union": 0,
+            "gt_count": 0,
+            "prediction_count": 0,
+            "iou": 0
+          },
+          {
+            "label": 10,
+            "name": "truck",
+            "intersection": 17936,
+            "union": 47197,
+            "gt_count": 35919,
+            "prediction_count": 29214,
+            "iou": 0.38002415407758966
+          },
+          {
+            "label": 11,
+            "name": "driveable_surface",
+            "intersection": 527364,
+            "union": 1356143,
+            "gt_count": 945119,
+            "prediction_count": 938388,
+            "iou": 0.38887049522063677
+          },
+          {
+            "label": 12,
+            "name": "other_flat",
+            "intersection": 0,
+            "union": 338,
+            "gt_count": 274,
+            "prediction_count": 64,
+            "iou": 0
+          },
+          {
+            "label": 13,
+            "name": "sidewalk",
+            "intersection": 101014,
+            "union": 393621,
+            "gt_count": 294724,
+            "prediction_count": 199911,
+            "iou": 0.25662756814295984
+          },
+          {
+            "label": 14,
+            "name": "terrain",
+            "intersection": 70769,
+            "union": 375715,
+            "gt_count": 225238,
+            "prediction_count": 221246,
+            "iou": 0.18835819703764822
+          },
+          {
+            "label": 15,
+            "name": "manmade",
+            "intersection": 434351,
+            "union": 1481334,
+            "gt_count": 1095217,
+            "prediction_count": 820468,
+            "iou": 0.2932161146642148
+          },
+          {
+            "label": 16,
+            "name": "vegetation",
+            "intersection": 450207,
+            "union": 1039834,
+            "gt_count": 805240,
+            "prediction_count": 684801,
+            "iou": 0.4329604533031234
+          }
+        ]
+      },
+      "latency": {
+        "sample_count": 78,
+        "median_s": 41.78682411550108,
+        "p95_s": 52.538211756296356
+      },
+      "peak_bytes": 5720832000
+    },
+    "after": {
+      "metrics": {
+        "occupancy_iou": 0.4417854059288894,
+        "semantic_miou": 0.23067676118933855,
+        "per_class_semantic": [
+          {
+            "label": 1,
+            "name": "barrier",
+            "intersection": 0,
+            "union": 9,
+            "gt_count": 0,
+            "prediction_count": 9,
+            "iou": 0.0
+          },
+          {
+            "label": 2,
+            "name": "bicycle",
+            "intersection": 361,
+            "union": 2666,
+            "gt_count": 1828,
+            "prediction_count": 1199,
+            "iou": 0.13540885221305327
+          },
+          {
+            "label": 3,
+            "name": "bus",
+            "intersection": 17068,
+            "union": 37473,
+            "gt_count": 25750,
+            "prediction_count": 28791,
+            "iou": 0.45547460838470366
+          },
+          {
+            "label": 4,
+            "name": "car",
+            "intersection": 195936,
+            "union": 495997,
+            "gt_count": 320362,
+            "prediction_count": 371571,
+            "iou": 0.3950346473869802
+          },
+          {
+            "label": 5,
+            "name": "construction_vehicle",
+            "intersection": 0,
+            "union": 17,
+            "gt_count": 0,
+            "prediction_count": 17,
+            "iou": 0.0
+          },
+          {
+            "label": 6,
+            "name": "motorcycle",
+            "intersection": 4564,
+            "union": 14998,
+            "gt_count": 11214,
+            "prediction_count": 8348,
+            "iou": 0.3043072409654621
+          },
+          {
+            "label": 7,
+            "name": "pedestrian",
+            "intersection": 17152,
+            "union": 54229,
+            "gt_count": 32942,
+            "prediction_count": 38439,
+            "iou": 0.31628833281085766
+          },
+          {
+            "label": 8,
+            "name": "traffic_cone",
+            "intersection": 103,
+            "union": 714,
+            "gt_count": 235,
+            "prediction_count": 582,
+            "iou": 0.14425770308123248
+          },
+          {
+            "label": 9,
+            "name": "trailer",
+            "intersection": 0,
+            "union": 0,
+            "gt_count": 0,
+            "prediction_count": 0,
+            "iou": 0.0
+          },
+          {
+            "label": 10,
+            "name": "truck",
+            "intersection": 17937,
+            "union": 47198,
+            "gt_count": 35919,
+            "prediction_count": 29216,
+            "iou": 0.3800372897156659
+          },
+          {
+            "label": 11,
+            "name": "driveable_surface",
+            "intersection": 527360,
+            "union": 1356144,
+            "gt_count": 945119,
+            "prediction_count": 938385,
+            "iou": 0.38886725893415447
+          },
+          {
+            "label": 12,
+            "name": "other_flat",
+            "intersection": 0,
+            "union": 338,
+            "gt_count": 274,
+            "prediction_count": 64,
+            "iou": 0.0
+          },
+          {
+            "label": 13,
+            "name": "sidewalk",
+            "intersection": 101014,
+            "union": 393619,
+            "gt_count": 294724,
+            "prediction_count": 199909,
+            "iou": 0.2566288720818863
+          },
+          {
+            "label": 14,
+            "name": "terrain",
+            "intersection": 70768,
+            "union": 375724,
+            "gt_count": 225238,
+            "prediction_count": 221254,
+            "iou": 0.1883510236237238
+          },
+          {
+            "label": 15,
+            "name": "manmade",
+            "intersection": 434353,
+            "union": 1481344,
+            "gt_count": 1095217,
+            "prediction_count": 820480,
+            "iou": 0.29321548539704484
+          },
+          {
+            "label": 16,
+            "name": "vegetation",
+            "intersection": 450205,
+            "union": 1039838,
+            "gt_count": 805240,
+            "prediction_count": 684803,
+            "iou": 0.4329568644346523
+          }
+        ]
+      },
+      "latency": {
+        "sample_count": 78,
+        "median_s": 45.98562743000366,
+        "p95_s": 59.82383260504501
+      },
+      "peak_bytes": 5720832000
+    }
+  },
+  "fp32": {
+    "occupancy": {
+      "metrics": {
+        "occupancy_iou": 0.4417854059288894,
+        "semantic_miou": 0.23067676118933855,
+        "valid_voxel_count": 50536501
+      },
+      "wall_s": 4017.089508324003,
+      "peak_mib": 5455.810546875,
+      "timing_s": {
+        "preprocessing_s": {
+          "median": 2.6825389614969026,
+          "p95": 4.7524762804547205
+        },
+        "forward_s": {
+          "median": 45.98562743000366,
+          "p95": 59.82383260504501
+        },
+        "frame_wall_s": {
+          "median": 50.892061010497855,
+          "p95": 70.827612137307
+        }
+      }
+    },
+    "fast-fp32": {
+      "metrics": {
+        "occupancy_iou": 0.4417922224787781,
+        "semantic_miou": 0.23067718708443352,
+        "valid_voxel_count": 50536501
+      },
+      "wall_s": 686.5784916840057,
+      "peak_mib": 2529.72509765625,
+      "timing_s": {
+        "preprocessing_s": {
+          "median": 0.5936871295052697,
+          "p95": 0.7936896392930063
+        },
+        "forward_s": {
+          "median": 3.351155671502056,
+          "p95": 12.82485750434496
+        },
+        "frame_wall_s": {
+          "median": 5.99689097800001,
+          "p95": 15.660531735250677
+        }
+      }
+    }
+  },
+  "mixed_79_plus_2": {
+    "occupancy_iou": 0.438381782419487,
+    "semantic_miou": 0.22600397705460323,
+    "valid_voxel_count": 51816190
+  },
+  "temporal": {
+    "before": {
+      "window_count": 26,
+      "warm_median_ms": 76.35341200511903,
+      "warm_p95_ms": 246.14302220143134,
+      "peak_allocated_bytes": 645048832
+    },
+    "after": {
+      "window_count": 26,
+      "warm_median_ms": 83.08758700150065,
+      "warm_p95_ms": 208.12380019633557,
+      "peak_allocated_bytes": 645048832
+    }
+  },
+  "lab": {
+    "before": {
+      "timing_ms": {
+        "model_ms": {
+          "median": 220.84080049899057,
+          "p95": 349.192903502626
+        },
+        "gate_ms": {
+          "median": 15.444493998074904,
+          "p95": 20.834137747442583
+        },
+        "cached_forecast_ms": {
+          "median": 1385.221560998616,
+          "p95": 1505.3678774966102
+        },
+        "checks_with_sensor_io_ms": {
+          "median": 264.2340079983114,
+          "p95": 363.77323374472326
+        }
+      },
+      "variants": {
+        "kinematic": {
+          "flow": {
+            "pooled_dynamic_epe_mps": 0.4291722522581983,
+            "ADE_m": 0.5165446342382705,
+            "FDE_m": 0.7751683677707237,
+            "moving_ADE_m": 1.7349503081610318,
+            "moving_FDE_m": 2.6303821103239664
+          },
+          "occupancy": [
+            {
+              "occupancy_iou": 0.43760227355735687,
+              "semantic_miou": 0.2111043308445759,
+              "valid_voxel_count": 15380503
+            },
+            {
+              "occupancy_iou": 0.4359901966729208,
+              "semantic_miou": 0.20119090868772532,
+              "valid_voxel_count": 14329399
+            },
+            {
+              "occupancy_iou": 0.4361425220235139,
+              "semantic_miou": 0.19502221131794586,
+              "valid_voxel_count": 13490977
+            }
+          ]
+        },
+        "temporal": {
+          "flow": {
+            "pooled_dynamic_epe_mps": 0.4618732221102098,
+            "ADE_m": 0.5286322401484362,
+            "FDE_m": 0.7861213850078063,
+            "moving_ADE_m": 1.7151674764683729,
+            "moving_FDE_m": 2.591573077528031
+          },
+          "occupancy": [
+            {
+              "occupancy_iou": 0.44476296061081855,
+              "semantic_miou": 0.21134495290803623,
+              "valid_voxel_count": 15380503
+            },
+            {
+              "occupancy_iou": 0.4424855145441654,
+              "semantic_miou": 0.20318452454135333,
+              "valid_voxel_count": 14329399
+            },
+            {
+              "occupancy_iou": 0.44225655932956126,
+              "semantic_miou": 0.19759002749519636,
+              "valid_voxel_count": 13490977
+            }
+          ]
+        },
+        "hybrid": {
+          "flow": {
+            "pooled_dynamic_epe_mps": 0.45313336167481183,
+            "ADE_m": 0.5167678552563463,
+            "FDE_m": 0.7754556608111797,
+            "moving_ADE_m": 1.7196748879392045,
+            "moving_FDE_m": 2.60590294951073
+          },
+          "occupancy": [
+            {
+              "occupancy_iou": 0.44476296061081855,
+              "semantic_miou": 0.21134495290803623,
+              "valid_voxel_count": 15380503
+            },
+            {
+              "occupancy_iou": 0.4424855145441654,
+              "semantic_miou": 0.20318452454135333,
+              "valid_voxel_count": 14329399
+            },
+            {
+              "occupancy_iou": 0.44225655932956126,
+              "semantic_miou": 0.19759002749519636,
+              "valid_voxel_count": 13490977
+            }
+          ]
+        }
+      }
+    },
+    "after": {
+      "timing_ms": {
+        "model_ms": {
+          "median": 217.4046560030547,
+          "p95": 329.37877050062525
+        },
+        "gate_ms": {
+          "median": 15.177610992395785,
+          "p95": 17.998078496020753
+        },
+        "cached_forecast_ms": {
+          "median": 1356.2413614999969,
+          "p95": 1572.4825594952563
+        },
+        "checks_with_sensor_io_ms": {
+          "median": 274.22814699821174,
+          "p95": 304.0699167577259
+        }
+      },
+      "variants": {
+        "kinematic": {
+          "flow": {
+            "pooled_dynamic_epe_mps": 0.4291722522581983,
+            "ADE_m": 0.5165446342382705,
+            "FDE_m": 0.7751683677707237,
+            "moving_ADE_m": 1.7349503081610318,
+            "moving_FDE_m": 2.6303821103239664
+          },
+          "occupancy": [
+            {
+              "occupancy_iou": 0.43760227355735687,
+              "semantic_miou": 0.2111043308445759,
+              "valid_voxel_count": 15380503
+            },
+            {
+              "occupancy_iou": 0.4359901966729208,
+              "semantic_miou": 0.20119090868772532,
+              "valid_voxel_count": 14329399
+            },
+            {
+              "occupancy_iou": 0.4361425220235139,
+              "semantic_miou": 0.19502221131794586,
+              "valid_voxel_count": 13490977
+            }
+          ]
+        },
+        "temporal": {
+          "flow": {
+            "pooled_dynamic_epe_mps": 0.4618732221102098,
+            "ADE_m": 0.5286322401484362,
+            "FDE_m": 0.7861213850078063,
+            "moving_ADE_m": 1.7151674764683729,
+            "moving_FDE_m": 2.591573077528031
+          },
+          "occupancy": [
+            {
+              "occupancy_iou": 0.44476296061081855,
+              "semantic_miou": 0.21134495290803623,
+              "valid_voxel_count": 15380503
+            },
+            {
+              "occupancy_iou": 0.4424855145441654,
+              "semantic_miou": 0.20318452454135333,
+              "valid_voxel_count": 14329399
+            },
+            {
+              "occupancy_iou": 0.44225655932956126,
+              "semantic_miou": 0.19759002749519636,
+              "valid_voxel_count": 13490977
+            }
+          ]
+        },
+        "hybrid": {
+          "flow": {
+            "pooled_dynamic_epe_mps": 0.45313336167481183,
+            "ADE_m": 0.5167678552563463,
+            "FDE_m": 0.7754556608111797,
+            "moving_ADE_m": 1.7196748879392045,
+            "moving_FDE_m": 2.60590294951073
+          },
+          "occupancy": [
+            {
+              "occupancy_iou": 0.44476296061081855,
+              "semantic_miou": 0.21134495290803623,
+              "valid_voxel_count": 15380503
+            },
+            {
+              "occupancy_iou": 0.4424855145441654,
+              "semantic_miou": 0.20318452454135333,
+              "valid_voxel_count": 14329399
+            },
+            {
+              "occupancy_iou": 0.44225655932956126,
+              "semantic_miou": 0.19759002749519636,
+              "valid_voxel_count": 13490977
+            }
+          ]
+        }
+      }
+    }
+  },
+  "preview": {
+    "before": {
+      "with_io_ms": {
+        "median": 9.573834497132339,
+        "p95": 11.777838798661831
+      },
+      "binary_bev_obstacle_iou": 0.16965339608831403,
+      "observed_fraction": 0.1176424591261895
+    },
+    "after": {
+      "with_io_ms": {
+        "median": 9.210308999172412,
+        "p95": 11.584602496441219
+      },
+      "binary_bev_obstacle_iou": 0.16965339608831403,
+      "observed_fraction": 0.1176424591261895
+    }
+  },
+  "video": {
+    "video-online": {
+      "mode": "online_replay",
+      "verified_pairs": 23,
+      "elapsed_s": 0.3648756840120768,
+      "decode_and_kernel_ms": {
+        "median": 10.591361002298072,
+        "p95": 13.627962005557492
+      },
+      "schedule": null,
+      "frame_count": 32
+    },
+    "video-offline": {
+      "mode": "offline",
+      "verified_pairs": 23,
+      "elapsed_s": 1.4795711690094322,
+      "decode_and_kernel_ms": {
+        "median": 10.974568998790346,
+        "p95": 15.40860300156055
+      },
+      "schedule": null,
+      "frame_count": 32
+    },
+    "replay-10hz": {
+      "mode": "online_replay",
+      "verified_pairs": 23,
+      "elapsed_s": 3.203321709006559,
+      "decode_and_kernel_ms": {
+        "median": 10.996249999152496,
+        "p95": 13.275055498525035
+      },
+      "schedule": {
+        "hz": 10.0,
+        "missed": 0,
+        "response_ms_p95": 15.754008448857348
+      },
+      "frame_count": 32
+    }
+  },
+  "online": {
+    "before": {
+      "warm_median_forward_ms": 2430.1,
+      "cold_frame_forward_ms": 20467.3
+    },
+    "fp32_matched_six": {
+      "occupancy_iou": 0.48142966466528897,
+      "semantic_miou": 0.15968744677286262,
+      "valid_voxel_count": 3839208
+    },
+    "online-reference": {
+      "projection_policy": "fixed_rig_approximation",
+      "warm_median_forward_ms": 2375.1,
+      "cold_frame_forward_ms": 14848.1,
+      "csr_cache_stats": {
+        "hits": 15,
+        "misses": 3,
+        "patched_modules": 3
+      },
+      "frames": [
+        {
+          "frame_index": 3,
+          "sample_token": "700c1a25559b4433be532de3475e58a9",
+          "total_ms": 17476.6,
+          "role": "cold_csr_build",
+          "prep_ms": 1854.4,
+          "forward_ms": 14848.1,
+          "peak_vram_mb": 5317.7,
+          "stream_state": {
+            "frames_seen": 1,
+            "active_dynamic_bev_cells": 538,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27733
+          }
+        },
+        {
+          "frame_index": 4,
+          "sample_token": "747aa46b9a4641fe90db05d97db2acea",
+          "total_ms": 6269.5,
+          "role": "warm_cached_csr",
+          "prep_ms": 2814.3,
+          "forward_ms": 2412.5,
+          "peak_vram_mb": 2156.7,
+          "stream_state": {
+            "frames_seen": 2,
+            "active_dynamic_bev_cells": 588,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27564
+          }
+        },
+        {
+          "frame_index": 5,
+          "sample_token": "f4f86af4da3b49e79497deda5c5f223a",
+          "total_ms": 5103.9,
+          "role": "warm_cached_csr",
+          "prep_ms": 1904.8,
+          "forward_ms": 2374.0,
+          "peak_vram_mb": 2156.8,
+          "stream_state": {
+            "frames_seen": 3,
+            "active_dynamic_bev_cells": 633,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.26423
+          }
+        },
+        {
+          "frame_index": 6,
+          "sample_token": "6832e717621341568c759151b5974512",
+          "total_ms": 5789.1,
+          "role": "warm_cached_csr",
+          "prep_ms": 2485.3,
+          "forward_ms": 2492.9,
+          "peak_vram_mb": 2158.4,
+          "stream_state": {
+            "frames_seen": 4,
+            "active_dynamic_bev_cells": 828,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.26561
+          }
+        },
+        {
+          "frame_index": 7,
+          "sample_token": "c59e60042a8643e899008da2e446acca",
+          "total_ms": 5208.6,
+          "role": "warm_cached_csr",
+          "prep_ms": 2091.6,
+          "forward_ms": 2305.2,
+          "peak_vram_mb": 2158.4,
+          "stream_state": {
+            "frames_seen": 5,
+            "active_dynamic_bev_cells": 914,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27093
+          }
+        },
+        {
+          "frame_index": 8,
+          "sample_token": "fa65a298c01f44e7a182bbf9e5fe3697",
+          "total_ms": 5317.9,
+          "role": "warm_cached_csr",
+          "prep_ms": 2135.9,
+          "forward_ms": 2375.1,
+          "peak_vram_mb": 2158.4,
+          "stream_state": {
+            "frames_seen": 6,
+            "active_dynamic_bev_cells": 959,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.2869
+          }
+        }
+      ],
+      "warm_total_median_ms": 5317.9,
+      "max_disagreement": 0.0,
+      "metrics": {
+        "occupancy_iou": 0.48155201062356123,
+        "semantic_miou": 0.15932168310753148,
+        "valid_voxel_count": 3839208
+      }
+    },
+    "online": {
+      "projection_policy": "fixed_rig_approximation",
+      "warm_median_forward_ms": 2045.1,
+      "cold_frame_forward_ms": 3613.0,
+      "csr_cache_stats": {
+        "hits": 15,
+        "misses": 3,
+        "patched_modules": 3
+      },
+      "frames": [
+        {
+          "frame_index": 3,
+          "sample_token": "700c1a25559b4433be532de3475e58a9",
+          "total_ms": 5313.8,
+          "role": "cold_csr_build",
+          "prep_ms": 803.3,
+          "forward_ms": 3613.0,
+          "peak_vram_mb": 1986.0,
+          "stream_state": {
+            "frames_seen": 1,
+            "active_dynamic_bev_cells": 538,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.2773
+          }
+        },
+        {
+          "frame_index": 4,
+          "sample_token": "747aa46b9a4641fe90db05d97db2acea",
+          "total_ms": 3727.4,
+          "role": "warm_cached_csr",
+          "prep_ms": 897.7,
+          "forward_ms": 2038.8,
+          "peak_vram_mb": 1996.9,
+          "stream_state": {
+            "frames_seen": 2,
+            "active_dynamic_bev_cells": 588,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27562
+          }
+        },
+        {
+          "frame_index": 5,
+          "sample_token": "f4f86af4da3b49e79497deda5c5f223a",
+          "total_ms": 3648.3,
+          "role": "warm_cached_csr",
+          "prep_ms": 781.6,
+          "forward_ms": 2048.8,
+          "peak_vram_mb": 1996.9,
+          "stream_state": {
+            "frames_seen": 3,
+            "active_dynamic_bev_cells": 633,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.26422
+          }
+        },
+        {
+          "frame_index": 6,
+          "sample_token": "6832e717621341568c759151b5974512",
+          "total_ms": 3597.5,
+          "role": "warm_cached_csr",
+          "prep_ms": 708.5,
+          "forward_ms": 2043.0,
+          "peak_vram_mb": 1998.6,
+          "stream_state": {
+            "frames_seen": 4,
+            "active_dynamic_bev_cells": 828,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.26562
+          }
+        },
+        {
+          "frame_index": 7,
+          "sample_token": "c59e60042a8643e899008da2e446acca",
+          "total_ms": 3639.5,
+          "role": "warm_cached_csr",
+          "prep_ms": 739.8,
+          "forward_ms": 2053.5,
+          "peak_vram_mb": 1998.6,
+          "stream_state": {
+            "frames_seen": 5,
+            "active_dynamic_bev_cells": 914,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27093
+          }
+        },
+        {
+          "frame_index": 8,
+          "sample_token": "fa65a298c01f44e7a182bbf9e5fe3697",
+          "total_ms": 3539.8,
+          "role": "warm_cached_csr",
+          "prep_ms": 676.0,
+          "forward_ms": 2045.1,
+          "peak_vram_mb": 1998.6,
+          "stream_state": {
+            "frames_seen": 6,
+            "active_dynamic_bev_cells": 959,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.28691
+          }
+        }
+      ],
+      "warm_total_median_ms": 3639.5,
+      "max_disagreement": 9.375e-06,
+      "metrics": {
+        "occupancy_iou": 0.4815703615822256,
+        "semantic_miou": 0.15932996276709213,
+        "valid_voxel_count": 3839208
+      }
+    },
+    "online-exact": {
+      "projection_policy": "per_frame",
+      "warm_median_forward_ms": 2552.9,
+      "cold_frame_forward_ms": 3078.0,
+      "csr_cache_stats": {
+        "hits": 0,
+        "misses": 18,
+        "patched_modules": 3
+      },
+      "frames": [
+        {
+          "frame_index": 3,
+          "sample_token": "700c1a25559b4433be532de3475e58a9",
+          "total_ms": 4582.6,
+          "role": "cold_csr_build",
+          "prep_ms": 654.8,
+          "forward_ms": 3078.0,
+          "peak_vram_mb": 1986.0,
+          "stream_state": {
+            "frames_seen": 1,
+            "active_dynamic_bev_cells": 538,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.2773
+          }
+        },
+        {
+          "frame_index": 4,
+          "sample_token": "747aa46b9a4641fe90db05d97db2acea",
+          "total_ms": 4144.2,
+          "role": "warm_cached_csr",
+          "prep_ms": 787.4,
+          "forward_ms": 2555.5,
+          "peak_vram_mb": 1996.3,
+          "stream_state": {
+            "frames_seen": 2,
+            "active_dynamic_bev_cells": 571,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27512
+          }
+        },
+        {
+          "frame_index": 5,
+          "sample_token": "f4f86af4da3b49e79497deda5c5f223a",
+          "total_ms": 4256.8,
+          "role": "warm_cached_csr",
+          "prep_ms": 848.1,
+          "forward_ms": 2556.6,
+          "peak_vram_mb": 1996.6,
+          "stream_state": {
+            "frames_seen": 3,
+            "active_dynamic_bev_cells": 639,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.26398
+          }
+        },
+        {
+          "frame_index": 6,
+          "sample_token": "6832e717621341568c759151b5974512",
+          "total_ms": 4153.7,
+          "role": "warm_cached_csr",
+          "prep_ms": 809.2,
+          "forward_ms": 2549.0,
+          "peak_vram_mb": 1998.2,
+          "stream_state": {
+            "frames_seen": 4,
+            "active_dynamic_bev_cells": 827,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.26511
+          }
+        },
+        {
+          "frame_index": 7,
+          "sample_token": "c59e60042a8643e899008da2e446acca",
+          "total_ms": 4130.4,
+          "role": "warm_cached_csr",
+          "prep_ms": 782.9,
+          "forward_ms": 2552.9,
+          "peak_vram_mb": 1997.9,
+          "stream_state": {
+            "frames_seen": 5,
+            "active_dynamic_bev_cells": 911,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.27088
+          }
+        },
+        {
+          "frame_index": 8,
+          "sample_token": "fa65a298c01f44e7a182bbf9e5fe3697",
+          "total_ms": 4159.9,
+          "role": "warm_cached_csr",
+          "prep_ms": 800.8,
+          "forward_ms": 2548.8,
+          "peak_vram_mb": 1998.9,
+          "stream_state": {
+            "frames_seen": 6,
+            "active_dynamic_bev_cells": 965,
+            "tracked_objects": 1,
+            "mean_stream_occupancy": 0.28697
+          }
+        }
+      ],
+      "warm_total_median_ms": 4153.7,
+      "max_disagreement": 0.00151875,
+      "metrics": {
+        "occupancy_iou": 0.4815728791617784,
+        "semantic_miou": 0.1596712177553773,
+        "valid_voxel_count": 3839208
+      }
+    }
+  },
+  "streams": {
+    "stream": {
+      "sha256": "839e7390ba92d1775d8084e9006ea4bb215c0401a96e6c53a9fe71e3fe6da152",
+      "train_frames": 323,
+      "train_s": 63.199596430989914,
+      "peak_mib": 136.0849609375,
+      "setup_s": 0.6540572980011348,
+      "parameters": 226368,
+      "timing_ms": {
+        "prep_ms": {
+          "median": 122.80529749841662,
+          "p95": 166.47792819494498
+        },
+        "gpu_with_copy_ms": {
+          "median": 42.51686000498012,
+          "p95": 43.90899075879133
+        },
+        "total_ms": {
+          "median": 165.58635399997002,
+          "p95": 196.7773605050752
+        }
+      },
+      "warm_missed_100ms": 80,
+      "schedule": null,
+      "epochs": 24,
+      "metrics": {
+        "all": {
+          "occupancy_iou": 0.33935903634484366,
+          "semantic_miou": 0.07829607254071368,
+          "valid_voxel_count": 51816190
+        },
+        "matched": {
+          "occupancy_iou": 0.3404322085699845,
+          "semantic_miou": 0.07866635807574585,
+          "valid_voxel_count": 50536501
+        },
+        "startup": {
+          "occupancy_iou": 0.29059357793247104,
+          "semantic_miou": 0.05701085912008804,
+          "valid_voxel_count": 1279689
+        }
+      }
+    },
+    "stream-paced": {
+      "sha256": "839e7390ba92d1775d8084e9006ea4bb215c0401a96e6c53a9fe71e3fe6da152",
+      "train_frames": 323,
+      "train_s": 63.199596430989914,
+      "peak_mib": 136.0654296875,
+      "setup_s": 4.536630137998145,
+      "parameters": 225872,
+      "timing_ms": {
+        "prep_ms": {
+          "median": 26.286246997187845,
+          "p95": 33.92118479750934
+        },
+        "gpu_with_copy_ms": {
+          "median": 34.26972699526232,
+          "p95": 38.217177597107366
+        },
+        "total_ms": {
+          "median": 53.26849849370774,
+          "p95": 66.6304295475129
+        }
+      },
+      "warm_missed_100ms": 0,
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 4.662958206987241,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 54.94294100208208,
+          "p95": 67.67381601093803
+        }
+      },
+      "epochs": 24,
+      "metrics": {
+        "all": {
+          "occupancy_iou": 0.3393404048211332,
+          "semantic_miou": 0.07828250737811611,
+          "valid_voxel_count": 51816190
+        },
+        "matched": {
+          "occupancy_iou": 0.3404117041150697,
+          "semantic_miou": 0.0786514398723987,
+          "valid_voxel_count": 50536501
+        },
+        "startup": {
+          "occupancy_iou": 0.29065751893228786,
+          "semantic_miou": 0.05703980121619626,
+          "valid_voxel_count": 1279689
+        }
+      }
+    },
+    "stream4d": {
+      "sha256": "29f5184b3aeeb4097afb47bc935dd35203008836bc581b880bb261fab47331c0",
+      "train_frames": 323,
+      "train_s": 220.33696874699672,
+      "peak_mib": 136.0654296875,
+      "setup_s": 1.0099330969969742,
+      "parameters": 225872,
+      "timing_ms": {
+        "prep_ms": {
+          "median": 18.65671750420006,
+          "p95": 20.690202194236914
+        },
+        "gpu_with_copy_ms": {
+          "median": 41.329374005727004,
+          "p95": 42.451062643522164
+        },
+        "total_ms": {
+          "median": 66.17483450099826,
+          "p95": 70.56588249470224
+        },
+        "forecast_ms": {
+          "median": 5.885099497390911,
+          "p95": 7.847982950625009
+        }
+      },
+      "warm_missed_100ms": 0,
+      "schedule": {
+        "hz": 10,
+        "source": "encoded packets in RAM, all decoding timed",
+        "preload_s": 4.17703386300127,
+        "raw_bytes": 130022796,
+        "missed": 0,
+        "response_ms": {
+          "median": 67.00092800019775,
+          "p95": 71.35668299451936
+        }
+      },
+      "epochs": 96,
+      "metrics": {
+        "all": {
+          "occupancy_iou": 0.3446402087961194,
+          "semantic_miou": 0.08361581558891881,
+          "valid_voxel_count": 51816190
+        },
+        "matched": {
+          "occupancy_iou": 0.3453884539581601,
+          "semantic_miou": 0.08412829041469681,
+          "valid_voxel_count": 50536501
+        },
+        "startup": {
+          "occupancy_iou": 0.3103369815012856,
+          "semantic_miou": 0.058169056530734,
+          "valid_voxel_count": 1279689
+        }
+      },
+      "future": {
+        "occupancy": [
+          {
+            "occupancy_iou": 0.344830130882082,
+            "semantic_miou": 0.07771994930756689,
+            "valid_voxel_count": 15380503
+          },
+          {
+            "occupancy_iou": 0.3448116649214555,
+            "semantic_miou": 0.07632859734924842,
+            "valid_voxel_count": 14329399
+          },
+          {
+            "occupancy_iou": 0.34478302303180797,
+            "semantic_miou": 0.0759006277291914,
+            "valid_voxel_count": 13490977
+          }
+        ],
+        "flow": {
+          "pooled_dynamic_epe_mps": 0.5352963638217394,
+          "ADE_m": 0.5398177272985393,
+          "FDE_m": 0.798787697046659,
+          "moving_ADE_m": 2.0270010816805577,
+          "moving_FDE_m": 3.0281291868268143
+        }
+      }
+    }
+  },
+  "stress": [
+    {
+      "config": "CR",
+      "scenario": "clean",
+      "release_ms": [
+        12.240151001606137,
+        8.049890995607711,
+        11.68736899853684
+      ],
+      "before": {
+        "iou_pct": 35.1,
+        "miou_pct": 18.37,
+        "median_latency_ms": 56990.4,
+        "peak_vram_mb": 5197
+      },
+      "without_release": {
+        "iou_pct": 35.1,
+        "miou_pct": 18.37,
+        "median_latency_ms": 3053.8,
+        "peak_vram_mb": 2312.9
+      },
+      "after": {
+        "iou_pct": 35.09,
+        "miou_pct": 18.37,
+        "median_latency_ms": 3101.5,
+        "peak_vram_mb": 2313.3
+      }
+    },
+    {
+      "config": "CR",
+      "scenario": "rain_s2",
+      "release_ms": [
+        7.848755005397834,
+        29.758675998891704,
+        25.589080003555864,
+        8.202085009543225
+      ],
+      "before": {
+        "iou_pct": 31.32,
+        "miou_pct": 15.17,
+        "median_latency_ms": 52489.3,
+        "peak_vram_mb": 5197.6
+      },
+      "without_release": {
+        "iou_pct": 31.32,
+        "miou_pct": 15.17,
+        "median_latency_ms": 3574.1,
+        "peak_vram_mb": 2313.7
+      },
+      "after": {
+        "iou_pct": 31.32,
+        "miou_pct": 15.17,
+        "median_latency_ms": 3130.9,
+        "peak_vram_mb": 2313.6
+      }
+    },
+    {
+      "config": "CR",
+      "scenario": "rain_s3",
+      "release_ms": [
+        19.961683996370994,
+        10.874057988985442,
+        8.475993992760777,
+        11.518045997945592
+      ],
+      "before": {
+        "iou_pct": 24.3,
+        "miou_pct": 5.61,
+        "median_latency_ms": 46083.6,
+        "peak_vram_mb": 5197.5
+      },
+      "without_release": {
+        "iou_pct": 24.3,
+        "miou_pct": 5.61,
+        "median_latency_ms": 3043.2,
+        "peak_vram_mb": 2312.0
+      },
+      "after": {
+        "iou_pct": 24.3,
+        "miou_pct": 5.61,
+        "median_latency_ms": 3057.1,
+        "peak_vram_mb": 2311.5
+      }
+    },
+    {
+      "config": "CR",
+      "scenario": "fog_s2",
+      "release_ms": [
+        17.15032100037206,
+        9.827704998315312,
+        12.02746998751536,
+        12.084290996426716
+      ],
+      "before": {
+        "iou_pct": 34.57,
+        "miou_pct": 17.82,
+        "median_latency_ms": 47347.6,
+        "peak_vram_mb": 5197.4
+      },
+      "without_release": {
+        "iou_pct": 34.57,
+        "miou_pct": 17.82,
+        "median_latency_ms": 3062.0,
+        "peak_vram_mb": 2313.2
+      },
+      "after": {
+        "iou_pct": 34.57,
+        "miou_pct": 17.82,
+        "median_latency_ms": 3057.4,
+        "peak_vram_mb": 2311.4
+      }
+    },
+    {
+      "config": "CR",
+      "scenario": "cam_front_drop",
+      "release_ms": [
+        10.607734002405778,
+        8.805774996289983,
+        21.82105099200271,
+        122.83983400266152
+      ],
+      "before": {
+        "iou_pct": 30.56,
+        "miou_pct": 16.5,
+        "median_latency_ms": 47380.9,
+        "peak_vram_mb": 5197
+      },
+      "without_release": {
+        "iou_pct": 30.56,
+        "miou_pct": 16.5,
+        "median_latency_ms": 3011.4,
+        "peak_vram_mb": 2314.2
+      },
+      "after": {
+        "iou_pct": 30.56,
+        "miou_pct": 16.5,
+        "median_latency_ms": 3489.3,
+        "peak_vram_mb": 2313.3
+      }
+    },
+    {
+      "config": "CR",
+      "scenario": "extrinsic_drift_2deg",
+      "release_ms": [
+        7.511980002163909,
+        28.549689988722093,
+        41.053598004509695,
+        11.796353006502613
+      ],
+      "before": {
+        "iou_pct": 34.64,
+        "miou_pct": 17.03,
+        "median_latency_ms": 53790.4,
+        "peak_vram_mb": 5196.5
+      },
+      "without_release": {
+        "iou_pct": 34.64,
+        "miou_pct": 17.03,
+        "median_latency_ms": 3029.5,
+        "peak_vram_mb": 2313.3
+      },
+      "after": {
+        "iou_pct": 34.64,
+        "miou_pct": 17.03,
+        "median_latency_ms": 3100.3,
+        "peak_vram_mb": 2313.0
+      }
+    },
+    {
+      "config": "CL",
+      "scenario": "clean",
+      "release_ms": [
+        12.43032499041874,
+        11.682001000735909
+      ],
+      "before": {
+        "iou_pct": 44.84,
+        "miou_pct": 21.96,
+        "median_latency_ms": 43226.9,
+        "peak_vram_mb": 5323.1
+      },
+      "without_release": {
+        "iou_pct": 44.84,
+        "miou_pct": 21.96,
+        "median_latency_ms": 3186.2,
+        "peak_vram_mb": 2439.6
+      },
+      "after": {
+        "iou_pct": 44.84,
+        "miou_pct": 21.96,
+        "median_latency_ms": 3176.6,
+        "peak_vram_mb": 2439.6
+      }
+    },
+    {
+      "config": "CL",
+      "scenario": "rain_s2",
+      "release_ms": [
+        8.018880005693063,
+        10.882886999752373,
+        15.169411999522708,
+        4.316866004955955
+      ],
+      "before": {
+        "iou_pct": 36.14,
+        "miou_pct": 15.83,
+        "median_latency_ms": 43360,
+        "peak_vram_mb": 5323.3
+      },
+      "without_release": {
+        "iou_pct": 36.14,
+        "miou_pct": 15.83,
+        "median_latency_ms": 8479.3,
+        "peak_vram_mb": 2438.9
+      },
+      "after": {
+        "iou_pct": 36.14,
+        "miou_pct": 15.83,
+        "median_latency_ms": 5205.6,
+        "peak_vram_mb": 2438.9
+      }
+    },
+    {
+      "config": "CL",
+      "scenario": "rain_s3",
+      "release_ms": [
+        74.8018750018673,
+        41.88653999881353,
+        16.088579999632202,
+        11.473706996184774
+      ],
+      "before": {
+        "iou_pct": 32.11,
+        "miou_pct": 6.95,
+        "median_latency_ms": 40925.9,
+        "peak_vram_mb": 5323.1
+      },
+      "without_release": {
+        "iou_pct": 32.11,
+        "miou_pct": 6.95,
+        "median_latency_ms": 30535.4,
+        "peak_vram_mb": 2438.7
+      },
+      "after": {
+        "iou_pct": 32.11,
+        "miou_pct": 6.95,
+        "median_latency_ms": 3259.0,
+        "peak_vram_mb": 2438.7
+      }
+    },
+    {
+      "config": "CL",
+      "scenario": "fog_s2",
+      "release_ms": [
+        17.455380002502352,
+        15.584490000037476,
+        26.57902099599596,
+        8.333050995133817
+      ],
+      "before": {
+        "iou_pct": 37.02,
+        "miou_pct": 18.69,
+        "median_latency_ms": 42271.3,
+        "peak_vram_mb": 5323.1
+      },
+      "without_release": {
+        "iou_pct": 37.02,
+        "miou_pct": 18.69,
+        "median_latency_ms": 43312.8,
+        "peak_vram_mb": 2439.4
+      },
+      "after": {
+        "iou_pct": 37.02,
+        "miou_pct": 18.69,
+        "median_latency_ms": 3295.7,
+        "peak_vram_mb": 2439.4
+      }
+    },
+    {
+      "config": "CL",
+      "scenario": "cam_front_drop",
+      "release_ms": [
+        18.93334899796173,
+        8.27144700451754,
+        78.64105699991342,
+        88.02179399935994
+      ],
+      "before": {
+        "iou_pct": 43.37,
+        "miou_pct": 20.19,
+        "median_latency_ms": 43647.5,
+        "peak_vram_mb": 5323.1
+      },
+      "without_release": {
+        "iou_pct": 43.37,
+        "miou_pct": 20.19,
+        "median_latency_ms": 32639.1,
+        "peak_vram_mb": 2439.3
+      },
+      "after": {
+        "iou_pct": 43.37,
+        "miou_pct": 20.19,
+        "median_latency_ms": 3938.5,
+        "peak_vram_mb": 2439.3
+      }
+    },
+    {
+      "config": "CL",
+      "scenario": "extrinsic_drift_2deg",
+      "release_ms": [
+        18.247993997647427,
+        30.597988996305503,
+        4.099926009075716,
+        68.11856299464125
+      ],
+      "before": {
+        "iou_pct": 44.7,
+        "miou_pct": 20.79,
+        "median_latency_ms": 47279.8,
+        "peak_vram_mb": 5322.8
+      },
+      "without_release": {
+        "iou_pct": 44.7,
+        "miou_pct": 20.79,
+        "median_latency_ms": 44057.1,
+        "peak_vram_mb": 2441.1
+      },
+      "after": {
+        "iou_pct": 44.7,
+        "miou_pct": 20.79,
+        "median_latency_ms": 3291.8,
+        "peak_vram_mb": 2441.1
+      }
+    },
+    {
+      "config": "CLR",
+      "scenario": "clean",
+      "release_ms": [
+        13.091533997794613,
+        12.177558994153515,
+        7.938990005641244
+      ],
+      "before": {
+        "iou_pct": 45.69,
+        "miou_pct": 22.78,
+        "median_latency_ms": 77880.5,
+        "peak_vram_mb": 5449.9
+      },
+      "without_release": {
+        "iou_pct": 45.69,
+        "miou_pct": 22.79,
+        "median_latency_ms": 3199.1,
+        "peak_vram_mb": 2526.1
+      },
+      "after": {
+        "iou_pct": 45.69,
+        "miou_pct": 22.79,
+        "median_latency_ms": 3204.1,
+        "peak_vram_mb": 2526.1
+      }
+    },
+    {
+      "config": "CLR",
+      "scenario": "rain_s2",
+      "release_ms": [
+        12.366068011033349,
+        16.696769002010114,
+        16.68791499105282,
+        11.84987298620399
+      ],
+      "before": {
+        "iou_pct": 37.55,
+        "miou_pct": 17.58,
+        "median_latency_ms": 67529,
+        "peak_vram_mb": 5450.2
+      },
+      "without_release": {
+        "iou_pct": 37.55,
+        "miou_pct": 17.58,
+        "median_latency_ms": 3298.5,
+        "peak_vram_mb": 2525.5
+      },
+      "after": {
+        "iou_pct": 37.55,
+        "miou_pct": 17.58,
+        "median_latency_ms": 3358.7,
+        "peak_vram_mb": 2525.2
+      }
+    },
+    {
+      "config": "CLR",
+      "scenario": "rain_s3",
+      "release_ms": [
+        46.354798003449105,
+        14.838390008662827,
+        8.388218993786722,
+        48.00675901060458
+      ],
+      "before": {
+        "iou_pct": 32.82,
+        "miou_pct": 9.1,
+        "median_latency_ms": 86374,
+        "peak_vram_mb": 5449.9
+      },
+      "without_release": {
+        "iou_pct": 32.82,
+        "miou_pct": 9.1,
+        "median_latency_ms": 4042.0,
+        "peak_vram_mb": 2525.5
+      },
+      "after": {
+        "iou_pct": 32.82,
+        "miou_pct": 9.1,
+        "median_latency_ms": 7431.1,
+        "peak_vram_mb": 2525.2
+      }
+    },
+    {
+      "config": "CLR",
+      "scenario": "fog_s2",
+      "release_ms": [
+        12.837169007980265,
+        10.838660004083067,
+        12.368116003926843,
+        12.228484993102029
+      ],
+      "before": {
+        "iou_pct": 38.34,
+        "miou_pct": 19.21,
+        "median_latency_ms": 70558,
+        "peak_vram_mb": 5449.9
+      },
+      "without_release": {
+        "iou_pct": 38.34,
+        "miou_pct": 19.22,
+        "median_latency_ms": 3410.0,
+        "peak_vram_mb": 2523.7
+      },
+      "after": {
+        "iou_pct": 38.34,
+        "miou_pct": 19.22,
+        "median_latency_ms": 7347.8,
+        "peak_vram_mb": 2525.4
+      }
+    },
+    {
+      "config": "CLR",
+      "scenario": "cam_front_drop",
+      "release_ms": [
+        39.76223600329831,
+        13.159795998944901,
+        7.919337003841065,
+        11.387258011382073
+      ],
+      "before": {
+        "iou_pct": 44.52,
+        "miou_pct": 20.74,
+        "median_latency_ms": 68655.2,
+        "peak_vram_mb": 5449.9
+      },
+      "without_release": {
+        "iou_pct": 44.52,
+        "miou_pct": 20.74,
+        "median_latency_ms": 3214.0,
+        "peak_vram_mb": 2525.2
+      },
+      "after": {
+        "iou_pct": 44.52,
+        "miou_pct": 20.74,
+        "median_latency_ms": 3325.4,
+        "peak_vram_mb": 2526.3
+      }
+    },
+    {
+      "config": "CLR",
+      "scenario": "extrinsic_drift_2deg",
+      "release_ms": [
+        7.82864099892322,
+        65.26906200451776,
+        44.3727370002307,
+        22.592066001379862
+      ],
+      "before": {
+        "iou_pct": 45.65,
+        "miou_pct": 21.45,
+        "median_latency_ms": 72803.4,
+        "peak_vram_mb": 5449.4
+      },
+      "without_release": {
+        "iou_pct": 45.65,
+        "miou_pct": 21.45,
+        "median_latency_ms": 4187.2,
+        "peak_vram_mb": 2525.0
+      },
+      "after": {
+        "iou_pct": 45.65,
+        "miou_pct": 21.45,
+        "median_latency_ms": 3291.5,
+        "peak_vram_mb": 2525.0
+      }
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "clean",
+      "release_ms": [],
+      "before": {
+        "iou_pct": 45.77,
+        "miou_pct": 23.9,
+        "median_latency_ms": 220.8,
+        "peak_vram_mb": 0
+      },
+      "without_release": {
+        "iou_pct": 45.77,
+        "miou_pct": 23.9,
+        "median_latency_ms": 257.8,
+        "peak_vram_mb": 0.0
+      },
+      "after": {
+        "iou_pct": 45.77,
+        "miou_pct": 23.9,
+        "median_latency_ms": 210.4,
+        "peak_vram_mb": 0.0
+      }
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "rain_s2",
+      "release_ms": [],
+      "before": {
+        "iou_pct": 38.75,
+        "miou_pct": 18.25,
+        "median_latency_ms": 225.9,
+        "peak_vram_mb": 0
+      },
+      "without_release": {
+        "iou_pct": 38.75,
+        "miou_pct": 18.25,
+        "median_latency_ms": 242.9,
+        "peak_vram_mb": 0.0
+      },
+      "after": {
+        "iou_pct": 38.75,
+        "miou_pct": 18.24,
+        "median_latency_ms": 209.2,
+        "peak_vram_mb": 0.0
+      }
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "rain_s3",
+      "release_ms": [],
+      "before": {
+        "iou_pct": 30.45,
+        "miou_pct": 7.61,
+        "median_latency_ms": 252.9,
+        "peak_vram_mb": 0
+      },
+      "without_release": {
+        "iou_pct": 30.45,
+        "miou_pct": 7.61,
+        "median_latency_ms": 225.3,
+        "peak_vram_mb": 0.0
+      },
+      "after": {
+        "iou_pct": 30.45,
+        "miou_pct": 7.61,
+        "median_latency_ms": 198.2,
+        "peak_vram_mb": 0.0
+      }
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "fog_s2",
+      "release_ms": [],
+      "before": {
+        "iou_pct": 40.7,
+        "miou_pct": 21.3,
+        "median_latency_ms": 252.4,
+        "peak_vram_mb": 0
+      },
+      "without_release": {
+        "iou_pct": 40.7,
+        "miou_pct": 21.3,
+        "median_latency_ms": 204.5,
+        "peak_vram_mb": 0.0
+      },
+      "after": {
+        "iou_pct": 40.7,
+        "miou_pct": 21.3,
+        "median_latency_ms": 202.9,
+        "peak_vram_mb": 0.0
+      }
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "cam_front_drop",
+      "release_ms": [],
+      "before": {
+        "iou_pct": 43.93,
+        "miou_pct": 21.93,
+        "median_latency_ms": 206.3,
+        "peak_vram_mb": 0
+      },
+      "without_release": {
+        "iou_pct": 43.93,
+        "miou_pct": 21.93,
+        "median_latency_ms": 205.7,
+        "peak_vram_mb": 0.0
+      },
+      "after": {
+        "iou_pct": 43.93,
+        "miou_pct": 21.93,
+        "median_latency_ms": 202.5,
+        "peak_vram_mb": 0.0
+      }
+    },
+    {
+      "config": "ADAPTIVE_ENSEMBLE",
+      "scenario": "extrinsic_drift_2deg",
+      "release_ms": [],
+      "before": {
+        "iou_pct": 45.28,
+        "miou_pct": 22.39,
+        "median_latency_ms": 203.2,
+        "peak_vram_mb": 0
+      },
+      "without_release": {
+        "iou_pct": 45.29,
+        "miou_pct": 22.4,
+        "median_latency_ms": 219.9,
+        "peak_vram_mb": 0.0
+      },
+      "after": {
+        "iou_pct": 45.29,
+        "miou_pct": 22.4,
+        "median_latency_ms": 206.1,
+        "peak_vram_mb": 0.0
+      }
+    }
+  ],
+  "stress_implementation": "stable_voxel_packing_chunked_per_frame_csr",
+  "browser": {
+    "review": {
+      "passed": true,
+      "evidence": "review-qa-uo42f8pl",
+      "playwright": 18,
+      "build": "xQ6NNMPurcYN_I2ReJzZM",
+      "specs": [
+        "coordinates.spec.ts",
+        "evaluation.spec.ts",
+        "pipeline-live.spec.ts",
+        "pipeline-v2.spec.ts",
+        "review.spec.ts",
+        "viewer.spec.ts"
+      ]
+    },
+    "jobs": {
+      "passed": true,
+      "evidence": "jobs-qa-6yc6okf_",
+      "playwright": 4,
+      "build": "xQ6NNMPurcYN_I2ReJzZM",
+      "specs": [
+        "jobs.spec.ts"
+      ]
+    },
+    "benchmark": {
+      "passed": true,
+      "evidence": "benchmark-qa-kc2xoi_3",
+      "playwright": 4,
+      "build": "xQ6NNMPurcYN_I2ReJzZM",
+      "specs": [
+        "benchmark.spec.ts"
+      ]
+    },
+    "csrf": {
+      "passed": true,
+      "evidence": "csrf-qa-n_sgmqgw",
+      "playwright": 0,
+      "build": "xQ6NNMPurcYN_I2ReJzZM"
+    },
+    "detection": {
+      "passed": true,
+      "evidence": "detection-qa-i35gplhc",
+      "playwright": 0,
+      "build": "xQ6NNMPurcYN_I2ReJzZM"
+    },
+    "cameras": {
+      "passed": true,
+      "evidence": "cameras-qa-mdb85f1t",
+      "playwright": 0,
+      "build": "xQ6NNMPurcYN_I2ReJzZM"
+    },
+    "detection-benchmark": {
+      "passed": true,
+      "evidence": "detection-benchmark-qa-wym3samw",
+      "playwright": 0,
+      "build": "xQ6NNMPurcYN_I2ReJzZM"
+    },
+    "urban": {
+      "passed": true,
+      "evidence": "urban-qa-gr4ca4wm",
+      "playwright": 1,
+      "build": "xQ6NNMPurcYN_I2ReJzZM",
+      "specs": [
+        "urban-lab.spec.ts"
+      ]
+    },
+    "smoke": {
+      "passed": true,
+      "evidence": "job-smoke-3oor0u32",
+      "playwright": 1,
+      "build": "xQ6NNMPurcYN_I2ReJzZM",
+      "specs": [
+        "jobs-smoke.spec.ts"
+      ],
+      "job": {
+        "execution_mode": "real",
+        "inference_launch_count": 1,
+        "status": "succeeded",
+        "evaluation_status": "matched"
+      }
+    },
+    "detection-smoke": {
+      "passed": true,
+      "evidence": "detection-smoke-qa-sz88xla5",
+      "playwright": 0,
+      "build": "xQ6NNMPurcYN_I2ReJzZM",
+      "job": {
+        "execution_mode": "real",
+        "inference_launch_count": 1,
+        "status": "succeeded",
+        "evaluation_status": "pending_dataset_evaluation"
+      }
+    }
+  },
+  "suites": {
+    "unit": {
+      "passed": 618,
+      "seconds": 83.282,
+      "evidence": "test-suite-VxsMex/unit.xml"
+    },
+    "synthetic": {
+      "passed": 179,
+      "seconds": 5.021,
+      "evidence": "test-suite-VxsMex/synthetic.xml"
+    },
+    "mini": {
+      "passed": 880,
+      "seconds": 324.451,
+      "evidence": "test-suite-Ixb1I6/mini.xml"
+    },
+    "web": {
+      "passed": 209,
+      "seconds": 1375.47,
+      "evidence": "test-suite-VuPxwo/web.xml"
+    },
+    "lab-eval": {
+      "passed": 119,
+      "seconds": 3.974,
+      "evidence": "after-R9XmRA/lab-eval.xml"
+    },
+    "stream-eval": {
+      "passed": 91,
+      "seconds": 8.554,
+      "evidence": "after-R9XmRA/stream-eval.xml"
+    },
+    "gpu-audit": {
+      "passed": 120,
+      "seconds": 11.051,
+      "evidence": "test-suite-vodizw/gpu-audit.xml"
+    },
+    "projection": {
+      "passed": 83,
+      "seconds": 6.361,
+      "evidence": "after-R9XmRA/projection.xml"
+    }
+  },
+  "totals": {
+    "pytest": 2299,
+    "playwright": 28,
+    "separate_browser_flows": 5
+  }
+}
