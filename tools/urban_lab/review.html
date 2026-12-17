@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>OCCFusion · Phòng thử nghiệm đô thị</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:28px 4vw;max-width:1480px;background:#081420;color:#f0f5fc;font:15px/1.5 system-ui,sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+b{color:#56e2c7;letter-spacing:.13em;font-size:12px}
+h1{font-size:clamp(23px,3vw,40px);margin:15px 0 0;letter-spacing:-.04em}
+h2{font-size:16px;margin:0 0 12px;font-weight:600}
+p,small{color:#adbed3} small{font-size:13px}
+nav{margin:20px 0}button,select,.status{font:inherit;background:#14283d;color:#eff5fe;border:1px solid #324a61;border-radius:8px;padding:8px 14px}
+button,select,input{cursor:pointer;accent-color:#57d8c0}
+button[aria-pressed=true]{background:#67e2c9;color:#0b1929}
+button:hover{border-color:#67e2c9}
+.status{font-size:13px;color:#ffd392}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article,section{padding:18px;background:#102134;border:1px solid #203650;border-radius:14px}
+article img,canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;background:#0f1c2b}
+article p{margin:10px 0 0;font-size:13px}section{margin-top:16px}
+#steps{font-variant-numeric:tabular-nums;color:#ffc773}
+#tags{font-size:12px;overflow-wrap:anywhere}
+#token{word-break:break-all}input[type=range]{min-width:165px;flex:1}
+#motion{max-width:560px;width:100%;image-rendering:pixelated}
+section{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:9px 12px;border-bottom:1px solid #274057;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}th{color:#67e2c9}
+@media(max-width:840px){.grid{grid-template-columns:1fr}body{padding:18px}article{max-width:520px}h2{font-size:15px}}
+</style>
+<header><b>OCCFUSION / URBAN LAB</b><span class="status">Chờ kỹ sư duyệt · Chỉ phân tích</span></header>
+<h1>Không gian động quanh xe</h1>
+<p>nuScenes mini_val · Lưới 100 × 100 m · 0,5 m mỗi ô · +Y hướng lên, +X sang phải. Mọi bản đồ cùng hệ LiDAR tại thời điểm gốc.</p>
+<nav><select id="window" aria-label="Cửa sổ"></select><input type="range" id="seek" aria-label="Duyệt cửa sổ" min="0" value="0"><button id="worst">Ca khó nhất</button></nav>
+<div class="row"><h2 id="title"></h2><small id="token"></small></div>
+<nav id="clock"><button>Tại mốc gốc</button><button>+0,5 s</button><button>+1,0 s</button><button>+1,5 s</button>
+<label><input type="checkbox" checked id="vectors"> Vận tốc</label></nav>
+<div class="grid">
+<article><h2>01 · LiDAR tại mốc gốc</h2><img id="scan" alt="Vùng quan sát"><p>Xanh ngọc là điểm chạm. Xanh lam là vùng tia đi qua. Tím là vùng khuất. Nền tối là vùng chưa biết.</p></article>
+<article><h2 id="forecast"></h2><canvas id="occ" width="600" height="600" aria-label="BEV và mũi tên vận tốc"></canvas><p>Cam là người đi bộ, xe đạp và xe máy. Xanh ngọc là lớp động khác. Mũi tên trắng biểu diễn dịch chuyển trong 0,5 giây theo vận tốc dự báo.</p></article>
+<article><h2>03 · Kiểm chứng tại mốc gốc</h2><img id="risk" alt="Xung đột tia và hành lang"><p>Đỏ là xung đột tia, tím là bóng khuất, xám là bất định. Vàng là ba vị trí giả định của xe nếu giữ vận tốc.</p></article>
+</div>
+<section><div class="row"><h2 id="score"></h2><span id="steps"></span></div><small id="tags"></small>
+<p>Điểm dùng để xếp hàng xem xét, không biểu thị xác suất va chạm. Ô giao nhau được đếm riêng tại từng mốc. Không suy ra lệnh lái hoặc phanh.</p></section>
+<section><h2>Đối chiếu sau dự báo</h2><p id="coverage"></p><p id="audit"></p></section>
+<section><h2>So sánh dự báo trên cùng cửa sổ</h2>
+<table><thead><tr><th>Mô hình</th><th>IoU (%)</th><th>mIoU (%)</th><th>EPE động (m/s)</th><th>ADE (m)</th><th>FDE (m)</th></tr></thead>
+<tbody id="variants"></tbody></table></section>
+<section id="stress" hidden><h2>So sánh độ bền cảm biến</h2>
+<table><thead><tr><th>Cấu hình</th><th>mIoU sạch (%)</th><th>mIoU thấp nhất (%)</th><th>Điều kiện</th><th>Trung vị sạch (ms)</th></tr></thead>
+<tbody id="sensors"></tbody></table>
+<p id="scope"></p></section>
+<section id="clip" hidden><h2>Video offline · Chuyển động dư sau bù camera</h2>
+<div class="row"><img id="motion" alt="Sai khác chuyển động theo pixel"><div><p id="videoIndex"></p>
+<input type="range" id="timeline" aria-label="Frame video" min="0" value="0">
+<p>Cam là thay đổi ảnh lớn. Nền tối thiếu bằng chứng.<br>Trục video độc lập với cửa sổ 4D. Không có độ sâu mét.</p></div></div></section>
+<script>
+const {windows,motion,comparison,variants,summary}=__LAB_DATA__;
+const el=id=>document.getElementById(id), buttons=Array.from(document.querySelectorAll('#clock button'));
+let h=1, generation=0;
+windows.forEach((w,i)=>el('window').add(new Option(w.scene+' · frame '+w.frame,i)));
+el('seek').max=windows.length-1;
+function show(i){
+  const w=windows[i], myGeneration=++generation;
+  el('seek').value=i; el('window').value=i;
+  el('title').textContent=w.scene+' / frame '+w.frame+' · '+(Number(i)+1)+' trên '+windows.length;
+  el('token').textContent=w.token;
+  el('scan').src=w.preview; el('risk').src=w.risk;
+  el('score').textContent='Ưu tiên xem xét '+w.score.toFixed(3);
+  el('tags').textContent=w.tags.join('   ·   ');
+  el('steps').textContent=w.exposure.steps.map(s=>s.horizon_s+' s → '+(s.cells?s.hits+' ô, ưu tiên '+(s.alert_hits??'—'):'ngoài lưới')).join('   /   ');
+  buttons.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===h)));
+  el('forecast').textContent='02 · '+(h?'Dự báo hybrid '+buttons[h].textContent:'Occupancy gốc');
+  const map=w.maps[h],ctx=el('occ').getContext('2d'),img=new Image();
+  ctx.clearRect(0,0,600,600);
+  img.onload=()=>{
+    if(myGeneration!==generation)return;
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(img,0,0,600,600);
+    if(el('vectors').checked){
+      ctx.strokeStyle='white';ctx.lineWidth=1.6;
+      for(const [x,y,u,v] of map.arrows){
+        const a=x*3+1.5,b=y*3+1.5,ex=a+u*3,ey=b+v*3,t=Math.atan2(v,u);
+        ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(ex,ey);
+        for(const angle of [t-.6,t+.6]){ctx.moveTo(ex,ey);ctx.lineTo(ex-4*Math.cos(angle),ey-4*Math.sin(angle))}
+        ctx.stroke();
+      }
+    }
+    ctx.strokeStyle='#fffb';ctx.strokeRect(295,293,10,14);
+    el('occ').dataset.rendered=w.token+'-'+h;
+  };img.src=map.src;
+}
+el('window').onchange=e=>show(e.target.value);
+el('seek').oninput=e=>show(e.target.value);
+el('vectors').onchange=()=>show(el('window').value);
+buttons.forEach((b,n)=>b.onclick=()=>{h=n;show(el('window').value)});
+el('worst').onclick=()=>show(windows.reduce((a,w,i)=>w.score>windows[a].score?i:a,0));
+function row(id,values){
+  const tr=el(id).insertRow();
+  for(const value of values)tr.insertCell().textContent=value;
+}
+const pct=v=>(100*v).toFixed(2)+'%',cov=summary.coverage;
+el('coverage').textContent='Coverage mục tiêu 90% · Chung '+pct(cov.empirical_coverage_overall)
+  +' · Động '+pct(cov.empirical_coverage_dynamic)+' · Hình học occupied '+pct(cov.empirical_coverage_geo_occupied);
+if(summary.counts){
+  const {tp,fp,tn,fn}=summary.counts;
+  el('audit').textContent='ECE '+summary.ece[0].toFixed(4)+' → '+summary.ece[1].toFixed(4)
+    +'. Giao vật cản trong vùng có GT · TP '+tp+' · FP '+fp+' · TN '+tn+' · FN '+fn
+    +(tp+fn===0?'. Không có mẫu dương để đánh giá recall.':'')+' Đây là phép so sánh voxel, không phải nhãn va chạm.';
+  if(summary.priority) el('audit').textContent+=' Dương giả ưu tiên '+summary.priority.fp+' / '+fp+' dương giả gốc.';
+}else el('audit').textContent='Chưa có kết quả đối chiếu GT.';
+for(const v of variants)row('variants',[v.name,v.iou.toFixed(2),v.miou.toFixed(2),v.epe.toFixed(4),v.ade.toFixed(4),v.fde.toFixed(4)]);
+if(comparison.length){
+  el('stress').hidden=false;
+  for(const c of comparison)row('sensors',[c.name,c.clean.toFixed(2),c.worst.toFixed(2),c.scenario,c.latency?.toFixed(1) ?? '—']);
+  el('scope').textContent=comparison[0].frames+' frame mỗi điều kiện. C = camera, L = LiDAR, R = radar. Ensemble cần kết quả của cả ba mô hình. Nhiễu được mô phỏng.';
+}
+if(motion.length){
+  el('clip').hidden=false;el('timeline').max=motion.length-1;
+  el('timeline').value=Math.max(0,motion.findIndex(m=>m.observed));
+  el('timeline').oninput=()=>{let i=Number(el('timeline').value);el('motion').src=motion[i].src;el('videoIndex').textContent='Frame '+(i+1)+' / '+motion.length+(motion[i].observed?'':' · Thiếu điểm ghép tin cậy')};
+  el('timeline').oninput();
+}
+show(0);
+</script>
+</html>
