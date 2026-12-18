@@ -148,6 +148,7 @@ export default function Viewer({ user, onLogout }: { user: User; onLogout: () =>
         <a className="benchmark-link" href="/benchmarks">Benchmark mini_val ↗</a>
         <a className="benchmark-link" href="/detections">CenterPoint detection ↗</a>
         <a className="benchmark-link" href="/urban-lab">Urban ADAS Lab ↗</a>
+        <a className="benchmark-link" href="/drone-live">Drone 6-DoF ↗</a>
         <a className="benchmark-link" href="/pipeline-v2">Pipeline v2 Lab (4D · Safety · VLM) ↗</a>
         {user.role === 'engineer' && <a className="benchmark-link" href="/jobs">Chạy inference một frame ↗</a>}
         <section className="run-selector">

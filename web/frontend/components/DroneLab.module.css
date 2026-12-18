@@ -1,0 +1,17 @@
+.lab{max-width:1280px;margin:auto;padding:clamp(16px,3vw,48px);color:#d9e8f1;background:#0a1622;min-height:100vh;overflow-wrap:anywhere}
+.lab header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lab a,.lab strong{color:#65ddc3}
+.lab section{margin:18px 0}
+.lab button,.lab select,.lab textarea{border:1px solid #37576a;border-radius:6px;background:#132d40;color:#e0eff9;padding:10px;margin:4px;cursor:pointer}
+.lab textarea{width:100%;display:block;cursor:text}
+.lab button:disabled{opacity:.55}
+.metrics,.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.maps{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.metrics div,.maps figure{margin:0;border:1px solid #25445b;border-radius:10px;padding:14px;background:#102638}
+.metrics b{display:block;font:600 24px monospace;margin-top:8px}
+.maps img,.maps canvas{display:block;width:100%;height:auto;image-rendering:pixelated;margin-top:12px}
+.lab p{line-height:1.6;color:#a7c0d0}
+.maps figure,.metrics div{contain:layout paint}
+.maps canvas{will-change:transform}
+.metrics b{contain:layout paint;min-height:1.2em;line-height:1.2}
+.lab strong,.lab p{font-variant-numeric:tabular-nums}

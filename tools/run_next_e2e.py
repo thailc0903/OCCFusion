@@ -34,6 +34,7 @@ HOST = '127.0.0.1'
 API = f'http://{HOST}:8018'
 URL = f'http://{HOST}:3018'
 SPECS = {
+    'drone': ('drone-live',),
     'review': ('coordinates', 'evaluation', 'pipeline-live', 'pipeline-v2', 'review', 'viewer'),
     'jobs': ('jobs',),
     'benchmark': ('benchmark',),
@@ -50,6 +51,7 @@ BROWSER = {
 GPU = ('smoke', 'detection-smoke')
 VAL = ('infer_mini_cuda_v2', 'infer_mini_val_scene0103_f1', 'eval_mini_val_scene0103_f1')
 COPIES = {
+    'drone': (),
     'urban': ('infer_mini_cuda_v2',),
     'review': (*VAL, 'infer_mini_check', 'infer_mini_cuda', 'eval_existing_missing_gt'),
     'benchmark': (*VAL, 'benchmark_mini_val', 'radar_startup_audit.json'),
@@ -202,12 +204,17 @@ def verify_restart(group, qa, credentials, restart):
                     headers={'X-CSRF-Token': csrf, 'Origin': API}).raise_for_status()
         route = {'urban': '/api/urban-lab','review': '/api/runs/infer_mini_cuda_v2/review',
                  'benchmark': '/api/collections/benchmark_mini_val/review'}.get(group, '/api/jobs')
+        if group == 'drone':
+            route = '/api/drone/snapshot?fingerprint='+(qa/'fingerprint.txt').read_text()
         before = get(route)
         restart()
         assert get(session)['user']['username'] == 'qa_engineer'
         assert get('/api/health')['model_modules_loaded'] is False
         after = get(route)
-        if group == 'urban':
+        if group == 'drone':
+            assert after['review']['approval_valid'] and before['frame']==after['frame']
+            assert not after['frame']['downstream_allowed']
+        elif group == 'urban':
             assert after['review']['approval_valid'] and before['review']['events']==after['review']['events']
             assert before['fingerprint']==after['fingerprint'] and not after['report']['downstream_allowed']
         elif group in ('review', 'benchmark'):
@@ -236,6 +243,13 @@ def verify_restart(group, qa, credentials, restart):
 
 
 def run_group(group, qa, frontend, env):
+    if group == 'drone':
+        env = dict(env, DRONE_V3_ROOT=str(qa))
+        sample = WORK/'drone-v3/live.json'
+        (qa/'live.json').write_bytes(sample.read_bytes() if sample.exists() else json.dumps(dict(
+            schema='drone_v3',analysis_only_no_vehicle_control=True,downstream_allowed=False,
+            sequence=1,us=100000,xyz=[0,0,20],angles=[0,0,0],simulated=True,ages={},tier=0,
+            seed_ms=1,lidar=0,radar=0,missing=['camera'],seed='')).encode())
     if group == 'urban' and env.get('VIEWER_TEST_LIVE') == '1':
         # Keep time spent waiting on other GPU experiments out of the browser timeout.
         import fcntl
@@ -245,6 +259,11 @@ def run_group(group, qa, frontend, env):
             fcntl.flock(handle,fcntl.LOCK_EX)
     with ExitStack() as stack:
         local_state = None
+        if group=='drone' and env.get('DRONE_QA_LIVE')=='1':
+            live_dir = stack.enter_context(tempfile.TemporaryDirectory(prefix='drone-qa-'))
+            shutil.copyfile(qa/'live.json',Path(live_dir)/'live.json')
+            env['DRONE_V3_ROOT'] = live_dir
+            local_state = stack.enter_context(tempfile.TemporaryDirectory(prefix='drone-state-'))
         if group=='urban' and env.get('VIEWER_TEST_LIVE')=='1':
             env['URBAN_REPLAY_DIR']=stack.enter_context(tempfile.TemporaryDirectory(prefix='urban-replay-'))
             if env.get('URBAN_QA_LOCAL_STATE')=='1':

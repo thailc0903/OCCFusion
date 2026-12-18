@@ -412,6 +412,8 @@ def create_app(settings=None):
 
     from .urban_lab import register_routes
     register_routes(app,database,settings)
+    from .drone import register_routes as register_drone
+    register_drone(app,database,settings)
 
     @app.get('/api/pipeline-v2/summary')
     def pipeline_v2_summary(_request: Request):

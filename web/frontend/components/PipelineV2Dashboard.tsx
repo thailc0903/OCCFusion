@@ -86,6 +86,7 @@ export default function PipelineV2Dashboard({ user, onLogout }: { user: User; on
           <div className="workspace-label">ĐIỀU HƯỚNG</div>
           <a className="benchmark-link" href="/">← Occupancy explorer</a>
           <a className="benchmark-link" href="/urban-lab">Urban ADAS Lab ↗</a>
+          <a className="benchmark-link" href="/drone-live">Pipeline v3 · Drone 6-DoF ↗</a>
           <a className="benchmark-link" href="/benchmarks">Benchmark mini_val ↗</a>
           <a className="benchmark-link" href="/detections">CenterPoint detection ↗</a>
           <div className="workspace-label" style={{ marginTop: 18 }}>PIPELINE V2 (5 GIAI ĐOẠN)</div>
