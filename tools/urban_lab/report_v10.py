@@ -104,22 +104,36 @@ def generate(root=ROOT, previous=PREV, ref='v9', candidate='v10f', pattern='v10?
               ['Token','Giây','Độ lệch m',ref,candidate],
               [[t,h*.5,o,v,new[t,h,o]] for (t,h,o),v in old.items() if new[t,h,o]!=v])
     table('Next.js · replay đã giải mã, tải nền một lõi CPU',
-          ['Lượt','Giây','Frame','Hz','p95 ms','p99 ms','Max ms','≥100 ms','Đứt chuỗi','Lõi CPU','Đạt'],
-          [[k,*[r.get(x,'—') for x in ('seconds','frames','hz','p95','p99','maximum','late','gaps','cpu_cores','passed')]] for k,r in web.items()])
+          ['Lượt','Giây thực','Frame','Hz','p95 ms','p99 ms','Max ms','≥100 ms','Chắc chắn trễ','Đứt chuỗi','Số thứ tự thiếu','Lõi CPU','Đạt'],
+          [[k,*[r.get(x,'—') for x in ('elapsed_s','frames','hz','p95','p99','maximum','late','certain_late','gaps','missing','cpu_cores','passed')]] for k,r in web.items()])
     table('Worker · chu kỳ hoàn tất và đối chiếu trình duyệt',
           ['Lượt','Chu kỳ','Max worker ms','Worker trễ','Độ rộng đồng bộ ms','Sequence có cận trên ≥100 ms'],
           [[k,*[r.get(x,'—') for x in ('cycles','worker_max','worker_missed','uncertainty','late_sequences')]]
            for k,r in web.items()])
     for key,r in web.items():
         if r.get('seconds',0)>=1800 and r.get('minutes'):
-            table('Từng phút · '+key,['Phút','Frame','Hz','p95 ms','Max ms','≥100 ms','Đứt chuỗi'],
+            table('Nhóm 600 khoảng hiển thị liên tiếp · '+key,['Nhóm','Frame','Hz','p95 ms','Max ms','≥100 ms','Đứt chuỗi'],
                   [[minute[x] for x in ('minute','frames','hz','p95','maximum','late','gaps')]
                    for minute in r['minutes']])
-    lines.extend(['V10f dùng kết quả 5 phút đã lưu, v11 đo mới trong 30 phút. Thời lượng khác nhau nên không so trực tiếp số lần trễ.' if ref=='v10f' else 'V9 dùng số đo GPU đã lưu. E2E v9 và v10 đều chạy mới. V10 dùng SQLite tạm trên filesystem Linux cho QA và kernel Triton gộp. Vì vậy chênh lệch web phản ánh cả hệ thống.',
+    lines.extend(['V11e dùng kết quả 30 phút đã lưu. V12 dùng dự báo C++ ở mốc 1,5 giây khi hiển thị. Bảng CUDA đo cả ba mốc dự báo bằng NumPy.' if ref=='v11e' else
+                  'V10f dùng kết quả 5 phút đã lưu, v11 đo mới trong 30 phút. Thời lượng khác nhau nên không so trực tiếp số lần trễ.' if ref=='v10f' else 'V9 dùng số đo GPU đã lưu. E2E v9 và v10 đều chạy mới. V10 dùng SQLite tạm trên filesystem Linux cho QA và kernel Triton gộp. Vì vậy chênh lệch web phản ánh cả hệ thống.',
                   'Độ trễ là cận trên từ mốc hẹn giờ đến khi trình duyệt quan sát cả hai ảnh đã giải mã. '
                   'Replay lặp lại 81 frame, loại chi phí giải mã cảm biến khỏi phép đo web. Benchmark GPU ở trên tính cả giải mã.',
                   'Hành lang gốc không có ca dương. Các hành lang dịch ngang dùng để kiểm tra áp lực. '
                   'Chỉ dùng cho phân tích nội bộ, cần kỹ sư duyệt.'])
+    if (root/'paired.json').exists():
+        table('Benchmark xen kẽ · chồng thời gian xử lý radar và GPU',
+              ['Bản','Frame','p95 ms','Max ms','Trễ'],
+              [[r['name'],len(r['samples']),r['p95'],r['maximum'],r['missed']] for r in read(root/'paired.json')])
+    if (root/candidate/'dual.json').exists():
+        info = read(root/candidate/'dual.json')
+        if info['sha256']!=runs[candidate]['sha256']:
+            raise ValueError('Alternate radar weights mismatch')
+        table('Thử nghiệm radar ngoại tuyến trên nhãn đã lưu · không nằm trong E2E',
+              ['Chế độ','Hành lang ưu tiên','FP','FP mới','FN','FN mới','FN sửa'],
+              [[mode,key,*[info[mode][key+'_priority_event'][c][m] for c,m in
+                 [('fp','after'),('fp','added'),('fn','after'),('fn','added'),('fn','fixed')]]]
+               for mode in ('narrow','dual') for key in ('original','shifted')])
     (root/'comparison.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 
 

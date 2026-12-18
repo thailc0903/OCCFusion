@@ -88,6 +88,10 @@ def stream(checkpoint, root, cycles, free_bias, capture, demand=False, robust=Fa
     model.load_state_dict(state['state'])
     calibrate_head(model,free_bias,dynamic_bias)
     fused = os.getenv('URBAN_FUSED_LABELS')=='1'
+    native = None
+    if os.getenv('URBAN_NATIVE_HORIZON')=='1':
+        from .last_horizon import compile_forecast
+        native = compile_forecast()
     session = StreamSession(model,capture,mirror,fused=fused)
     tables = sensors._load_nuscenes_sensor_tables(DATA)
     started = perf_counter()
@@ -108,7 +112,9 @@ def stream(checkpoint, root, cycles, free_bias, capture, demand=False, robust=Fa
                           diagonal=DIAGONAL,
                           extended=EXTENDED,
                           slow_fill=os.getenv('URBAN_SLOW_FILL')=='1',
+                          radar_sigma=float(os.getenv('URBAN_RADAR_SIGMA','1.55')),
                           fused_labels=fused,
+                          native_horizon=bool(native),
                           staged_mib=sum(s.numel()*s.element_size() for _,_,s in packets if s is not None)/2**20)),flush=True)
     root.mkdir(parents=True, exist_ok=True)
     temp = root / f'.live-{os.getpid()}.tmp'
@@ -144,14 +150,19 @@ def stream(checkpoint, root, cycles, free_bias, capture, demand=False, robust=Fa
             if perf_counter() >= due+.1:
                 continue
             sleep(max(0.,due-perf_counter()))
+            wake = perf_counter()
             raster = packet if predecode else rasterize(tables,row['token'],packet)[0]
             pending = session.launch(staged if staged is not None else raster)
             host.copy_(pending,non_blocking=True)
             ready.record()
             speed = radar_velocity(raster,robust,consensus)
             ready.synchronize()
-            future, _ = rollout(labels,raster,robust,consensus,last_only=True,speed=speed)
-            pictures = [image(labels),image(future[-1])]
+            predicted = perf_counter()
+            if native:
+                last = native(labels,raster,speed)
+            else:
+                last = rollout(labels,raster,robust,consensus,last_only=True,speed=speed)[0][-1]
+            pictures = [image(labels),image(last)]
             # The host can step WSL wall time while replay is running. Preserve the
             # full monotonic delay since the scheduled tick, including late wakeup.
             published = time()*1000
@@ -168,6 +179,11 @@ def stream(checkpoint, root, cycles, free_bias, capture, demand=False, robust=Fa
             temp.replace(root/'live.json')
             history = [*history[-3:],current]
             times.append(1000*(perf_counter()-due))
+            if native and times[-1]>=65:
+                print(json.dumps(dict(sequence=seq,wake_ms=(wake-due)*1000,
+                                      inference_and_radar_ms=(predicted-wake)*1000,
+                                      forecast_and_render_ms=elapsed-(predicted-due)*1000,
+                                      worker_ms=times[-1])),flush=True)
             if slowest is None or times[-1]>slowest['worker_ms']:
                 slowest = dict(sequence=seq,worker_ms=times[-1],rendered_ms=elapsed)
         skipped = len(packets)-len(times)

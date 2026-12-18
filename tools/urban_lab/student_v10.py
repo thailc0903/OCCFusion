@@ -37,7 +37,7 @@ def margin_loss(z, base, y):
             + .17*mean((new-old).square(),near))
 
 
-def train(parent=PARENT,root=ROOT,refine_loss=None):
+def train(parent=PARENT,root=ROOT,refine_loss=None,version=None):
     start = perf_counter()
     torch.manual_seed(101)
     rng = np.random.default_rng(101)
@@ -115,7 +115,7 @@ def train(parent=PARENT,root=ROOT,refine_loss=None):
             raise ValueError('Nonfinite loss')
         print(epoch+1,losses[-1],round(perf_counter()-start,1))
         if epoch in (5,11):
-            prefix = 'v11' if refine_loss else 'v10'
+            prefix = version or ('v11' if refine_loss else 'v10')
             folder = root/(prefix+('a' if epoch==5 else 'b'))
             folder.mkdir(exist_ok=True,parents=True)
             weights = {k:t.detach().cpu() for k,t in model.state_dict().items()}

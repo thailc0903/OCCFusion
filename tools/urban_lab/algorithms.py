@@ -54,6 +54,14 @@ def evidence_score(labels, points):
     if labels.ndim != 4 or labels.shape[1:] != (200,200,16):
         raise ValueError('Expected T x 200 x 200 x 16')
     obstacles = np.isin(labels[...,4:14], [1,*DYNAMIC_CLASS_IDS,8,15,16])
+    high = obstacles[...,3:8]
+    vertical = (high[...,1:] & high[...,:-1]).any(axis=-1)
+    vulnerable = np.isin(labels[...,4:14], (2,6,7,8)).any(axis=-1)
+    return column_evidence(obstacles.any(axis=-1), vertical, vulnerable, points)
+
+
+def column_evidence(occupied, vertical, vulnerable, points):
+    """Score precomputed occupancy columns without reclassifying the same voxels."""
     hit = np.zeros((200,200), bool)
     if points is not None:
         if points.ndim != 2 or points.shape[1] != 3 or not np.isfinite(points).all():
@@ -62,10 +70,6 @@ def evidence_score(labels, points):
                 (np.abs(points[:,:2]) < 50).all(axis=1))
         x,y = np.floor(points[mask,:2]*2 + 100).astype(int).T
         hit[x.clip(0,199),y.clip(0,199)] = True
-    high = obstacles[...,3:8]
-    vertical = (high[...,1:] & high[...,:-1]).any(axis=-1)
-    vulnerable = np.isin(labels[...,4:14], (2,6,7,8)).any(axis=-1)
-    occupied = obstacles.any(axis=-1)
     # Count occupied cells within 0.5 m on each axis without wrapping the map.
     padded = np.pad(occupied,((0,0),(1,1),(1,1)))
     score = np.zeros_like(occupied,dtype='uint8')
@@ -105,13 +109,20 @@ def oriented_exposure(labels, ego_xy, shadow, uncertain, times=(.5, 1., 1.5), co
     """
     if labels.shape != (len(times), 200, 200, 16) or shadow.shape != (200, 200) or uncertain.shape != shadow.shape:
         raise ValueError('Expected SurroundOcc grid')
+    occupied = np.isin(labels[..., 4:14], [1, *DYNAMIC_CLASS_IDS, 8, 15, 16]).any(axis=-1)
+    return column_exposure(occupied,ego_xy,shadow,uncertain,times,confirmed)
+
+
+def column_exposure(occupied,ego_xy,shadow,uncertain,times=(.5,1.,1.5),confirmed=None):
+    """Intersect precomputed obstacle columns and the future footprint."""
+    if occupied.shape!=(len(times),200,200) or shadow.shape!=(200,200) or uncertain.shape!=shadow.shape:
+        raise ValueError('Expected occupancy columns')
     velocity = np.asarray(ego_xy, float)
     if velocity.shape != (2,) or not np.isfinite(velocity).all():
         raise ValueError('Invalid ego velocity')
     speed = np.linalg.norm(velocity)
     hx, hy = velocity / speed if speed >= .3 else (0., 1.)
     axis = (np.arange(200) + .5) * .5 - 50.
-    occupied = np.isin(labels[..., 4:14], [1, *DYNAMIC_CLASS_IDS, 8, 15, 16]).any(axis=-1)
     if confirmed is not None and (confirmed.shape != occupied.shape or (confirmed & ~occupied).any()):
         raise ValueError('Alerts must be a subset of raw detections')
     steps, footprint = [], np.zeros((200, 200), bool)

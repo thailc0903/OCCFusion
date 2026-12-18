@@ -26,10 +26,14 @@ VEHICLE_MARGIN = os.environ.get('URBAN_VEHICLE_MARGIN','0') == '1'
 FOLIAGE_FILTER = os.environ.get('URBAN_FOLIAGE_FILTER','0') == '1'
 DEPTH_SUPPORT = os.environ.get('URBAN_DEPTH_SUPPORT','0') == '1'
 GUARD_NEIGHBORS = os.environ.get('URBAN_GUARD_NEIGHBORS','0') == '1'
-DISTANCE_KERNEL = cv2.getGaussianKernel(7,1.55,cv2.CV_32F)
+RADAR_SIGMA = float(os.environ.get('URBAN_RADAR_SIGMA','1.55'))
+if not .5<=RADAR_SIGMA<=4:
+    raise ValueError('Unsupported radar kernel scale')
+DISTANCE_KERNEL = cv2.getGaussianKernel(7,RADAR_SIGMA,cv2.CV_32F)
+PERSISTENT_MARGIN = os.environ.get('URBAN_PERSISTENT_MARGIN','0')=='1'
 
 
-def radar_velocity(raster, robust=False, consensus=False, *, shrink=RADAR_SHRINK, local=LOCAL_RADAR,
+def radar_velocity(raster, robust=False, consensus=False, *, shrink=RADAR_SHRINK, local=LOCAL_RADAR,kernel=None,
                    weighted=WEIGHTED_RADAR, adaptive=ADAPTIVE_RADAR, motion_guard=MOTION_GUARD):
     """Local mean, optionally attenuated by return consistency and sample count."""
     radar = np.moveaxis(raster[18:21],0,-1)
@@ -56,7 +60,8 @@ def radar_velocity(raster, robust=False, consensus=False, *, shrink=RADAR_SHRINK
             if local or shrink:
                 raise ValueError('Select one radar variant')
             # Unlike the 3x3 rule this also addresses sparse, single-return cells.
-            near = cv2.sepFilter2D(radar,-1,DISTANCE_KERNEL,DISTANCE_KERNEL,borderType=cv2.BORDER_CONSTANT)
+            weights = DISTANCE_KERNEL if kernel is None else kernel
+            near = cv2.sepFilter2D(radar,-1,weights,weights,borderType=cv2.BORDER_CONSTANT)
             estimate = 20*near[...,1:3]/np.maximum(near[...,:1],1.e-7)
             multiple = sums[...,:1]>=2
             if adaptive:
@@ -228,6 +233,24 @@ def vehicle_margin(labels,retained):
     return extra
 
 
+def persistent_margin(labels,retained,points):
+    """Additional review margin backed by LiDAR and consecutive forecast steps."""
+    extra = vehicle_margin(labels,retained)
+    columns = retained & (np.isin(labels[...,4:14],[3,4,5,9,10]).sum(-1)>=2)
+    cells = np.floor(points*2+[100,100,10]).astype(np.int32)
+    cells = cells[((cells[:,:2]>=0)&(cells[:,:2]<200)).all(1)&(cells[:,2]>=8)&(cells[:,2]<=11)]
+    hit = np.zeros((200,200),np.uint8)
+    hit[cells[:,0],cells[:,1]] = 1
+    def density(mask):
+        return cv2.boxFilter(mask.astype('uint8'),-1,(3,3),normalize=False,borderType=cv2.BORDER_CONSTANT)
+    previous = np.zeros_like(hit,bool)
+    for i,mask in enumerate(columns):
+        backed = (density(mask)>=2)&(density(mask&hit)>0)
+        extra[i,...,8:12] |= (previous&backed)[...,None]
+        previous = backed
+    return extra
+
+
 def geometric_support(labels,retained,points):
     """Independent review evidence. Do not change semantic or flow predictions."""
     band = labels[...,4:14]
@@ -249,7 +272,7 @@ def geometric_support(labels,retained,points):
     return extra
 
 
-def evaluate(frozen, audit_alerts=False, *, depth=DEPTH_SUPPORT,guard=GUARD_NEIGHBORS,
+def evaluate(frozen, audit_alerts=False, *, alternate=None,depth=DEPTH_SUPPORT,guard=GUARD_NEIGHBORS,
              edge=EDGE_GUARD,foliage=FOLIAGE_FILTER):
     """Read the offline manifest only after all replay outputs have been frozen."""
     import json
@@ -281,8 +304,19 @@ def evaluate(frozen, audit_alerts=False, *, depth=DEPTH_SUPPORT,guard=GUARD_NEIG
             retained = conservative_alerts(labels,support)
             if depth:
                 retained = depth_supported(labels,support,retained,guard,edge,foliage)
-            extra = (vehicle_margin(labels,retained) if VEHICLE_MARGIN else
+            extra = (persistent_margin(labels,retained,points) if PERSISTENT_MARGIN else
+                     vehicle_margin(labels,retained) if VEHICLE_MARGIN else
                      geometric_support(labels,retained,points) if GEOMETRY else None)
+            if alternate is not None:
+                other = alternate[token]
+                score = evidence_score(other,points)
+                keep = conservative_alerts(other,score)
+                if depth:
+                    keep = depth_supported(other,score,keep,guard,edge,foliage)
+                # Preserve evidence from a narrower radar neighborhood for
+                # review, without changing primary motion or raw occupancy.
+                fallback = np.isin(other,[1,*DYNAMIC_CLASS_IDS,8,15,16]) & keep[...,None]
+                extra = fallback if extra is None else (extra|fallback)
             ego = sensors._estimate_ego_velocity_xy(window,loader.flow_index)
         targets,gt,tracks = load_offline_window_targets(window,loader)
         metrics.update(dense_flow(flows),gt,tracks,pred_occ_horizons=labels)

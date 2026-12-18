@@ -56,6 +56,8 @@ def browser(folder,run,seconds=30):
         raise ValueError('Live checkpoint or radar mode differs from benchmark')
     if configs[0].get('weighted_radar',False)!=run.get('weighted_radar',False):
         raise ValueError('Live radar weighting mismatch')
+    if configs[0].get('radar_sigma',1.55)!=run.get('radar_sigma',1.55):
+        raise ValueError('Live radar scale mismatch')
     if configs[0].get('adaptive_radar',False)!=run.get('adaptive_radar',False):
         raise ValueError('Live adaptive radar mismatch')
     if any(configs[0].get(k,False)!=run.get(k,False) for k in ('spatial','motion_guard','propagate','lidar_gate','diagonal','extended','slow_fill')):
