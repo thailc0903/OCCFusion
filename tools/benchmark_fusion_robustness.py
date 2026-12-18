@@ -129,7 +129,9 @@ def _prepare_corrupted_frame(nusc, scene_name: str, frame_index: int, cfg, model
     packed = transforms.transforms[-1](results)
     with torch.inference_mode():
         prepared = model.data_preprocessor(pseudo_collate([packed]), training=False)
-    return prepared, prov
+    from tools.drone_stream.fusion import health, config_weights, streak_fraction
+    weights = config_weights(*health(c_imgs,c_lidar,c_radar,c_l2i),streak_fraction(c_imgs))
+    return prepared, prov, weights
 
 
 def main() -> int:
@@ -144,12 +146,20 @@ def main() -> int:
     ap.add_argument('--device', default='cuda:0')
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--reference',action='store_true',help='Use unoptimized upstream voxel packing and projections')
+    ap.add_argument('--cache-logits',action='store_true',help='Save FP16 ensemble inputs for paired replay')
+    ap.add_argument('--health-v31',action='store_true',help='Evaluate full-logit fusion using the disk cache')
+    ap.add_argument('--paired-four',action='store_true',help='Keep the two historical frames and seeds first')
+    ap.add_argument('--independent',action='store_true',help='Use indexed non-mini trainval validation scenes')
     ap.add_argument('--release-above-mib',type=int,default=3072,
                     help='Release unused CUDA blocks between frames above this reserved size, 0 disables')
     ap.add_argument('--out-dir', default='work/stress_test/fusion_robustness_v1')
     args = ap.parse_args()
     cfg_names = [c.strip().upper() for c in args.configs.split(',') if c.strip()]
     scenarios = [s.strip() for s in args.scenarios.split(',') if s.strip()]
+    if args.health_v31:
+        if set(cfg_names)!=set(CONFIG_SPECS):
+            ap.error('--health-v31 requires all three configurations')
+        args.cache_logits = True
     for label, names, choices in [('configs', cfg_names, CONFIG_SPECS),
                                   ('scenarios', scenarios, SUPPORTED_SCENARIOS)]:
         if not names or len(names) != len(set(names)) or set(names) - set(choices):
@@ -178,18 +188,38 @@ def main() -> int:
             raise FileNotFoundError(f'Missing {name} checkpoint: {checkpoint}')
         configs[name] = (cfg, checkpoint)
 
-    nusc = NuScenes(version='v1.0-mini', dataroot=str(resolve_repo_path('data/nuscenes')), verbose=False)
-    eval_frames = _select_eval_frames(nusc, args.frames)
+    if args.independent:
+        from tools.corruption.independent import IndexedValidation
+        if args.paired_four:
+            ap.error('Independent validation excludes mini')
+        nusc = IndexedValidation(resolve_repo_path('data/trainval-eval'),args.frames)
+        eval_frames = nusc.frames
+    else:
+        nusc = NuScenes(version='v1.0-mini', dataroot=str(resolve_repo_path('data/nuscenes')), verbose=False)
+        eval_frames = _select_eval_frames(nusc, args.frames)
+    if args.paired_four:
+        if args.frames!=4 or len(eval_frames)!=4:
+            ap.error('Expected four frames')
+        eval_frames = [eval_frames[i] for i in (0,2,1,3)]
     if len({row[2] for row in eval_frames}) != args.frames:
         raise ValueError(f'Only {len(eval_frames)} eligible frames for --frames {args.frames}')
-    print(f'[Phase 3] Selected {len(eval_frames)} mini_val frames x {len(scenarios)} scenarios x {len(cfg_names)} configs.')
+    split = 'trainval_nonmini' if args.independent else 'mini_val'
+    print(f'[Phase 3] Selected {len(eval_frames)} {split} frames x {len(scenarios)} scenarios x {len(cfg_names)} configs.')
 
-    gt_by_token = {
-        tok: occupancy.sparse_to_dense(np.load(gt_p, allow_pickle=False))[0]
-        for _, _, tok, gt_p in eval_frames
-    }
+    if args.independent:
+        import zipfile, io, hashlib
+        with zipfile.ZipFile(resolve_repo_path('data/downloads/val.zip')) as archive:
+            names = {Path(p).name:p for p in archive.namelist()}
+            gt_by_token = {tok:occupancy.sparse_to_dense(np.load(io.BytesIO(archive.read(names[p]))))[0]
+                           for _,_,tok,p in eval_frames}
+        digest = hashlib.sha256((ROOT/'tools/corruption/health_replay.py').read_bytes()).hexdigest()
+        (out_dir/'selection.json').write_text(json.dumps(dict(split=split,frames=eval_frames,sha256=digest)))
+    else:
+        gt_by_token = {tok:occupancy.sparse_to_dense(np.load(p,allow_pickle=False))[0]
+                       for _,_,tok,p in eval_frames}
     # Store compact (labels uint8, max_prob float16) in RAM for Adaptive Ensemble across configs.
     saved_preds: dict[tuple[str, str], dict[str, tuple[np.ndarray, np.ndarray]]] = {}
+    spatial = {}
     metrics_rows = []
     projections = {}
 
@@ -217,9 +247,10 @@ def main() -> int:
             prov_sample = None
 
             for f_i, (sname, f_idx, tok, _) in enumerate(eval_frames):
-                prepared, prov = _prepare_corrupted_frame(
+                prepared, prov, weights = _prepare_corrupted_frame(
                     nusc, sname, f_idx, cfg, model, sc_name, seed=args.seed + f_i * 17
                 )
+                spatial.setdefault((sc_name,tok),{})[cfg_name] = weights[cfg_name]
                 prov_sample = prov
                 provenance.append(prov)
                 batch = infer.move_data(prepared, args.device)
@@ -240,6 +271,12 @@ def main() -> int:
                 latencies_ms.append(dt_ms)
 
                 gt = gt_by_token[tok]
+                if args.cache_logits:
+                    cache = out_dir / 'inputs'
+                    cache.mkdir(exist_ok=True)
+                    np.savez(cache/f'{sc_name}-{f_i}-{cfg_name}.npz', logits=logits_cpu.half().numpy(),
+                             labels=pred_np, probability=prob_np, quality=weights[cfg_name],token=tok)
+                    np.save(cache/f'gt-{f_i}.npy',gt)
                 conf_mat += occupancy.confusion_statistics(pred_np, gt)
                 saved_preds.setdefault((sc_name, tok), {})[cfg_name] = (pred_np, prob_np)
                 print(f'  [{cfg_name} | {sc_name}] {sname}/f{f_idx:02d}: {dt_ms/1000.0:.1f}s', flush=True)
@@ -275,31 +312,55 @@ def main() -> int:
         print('\n[Phase 3] === Evaluating Spatial Sensor-Health Adaptive Ensemble (Alg 1D) ===')
         for sc_name in scenarios:
             conf_mat = np.zeros((17, 17), dtype=np.int64)
-            hw = SCENARIO_HEALTH_WEIGHTS.get(sc_name)
+            summaries = []
+            baseline = np.zeros_like(conf_mat)
+            full = np.zeros_like(conf_mat)
+            full_ms = []
             latencies_ms = []
-            for _, _, tok, _ in eval_frames:
+            for index,(_, _, tok, _) in enumerate(eval_frames):
                 preds = saved_preds[sc_name, tok]
                 if set(preds) != set(cfg_names):
                     raise RuntimeError(f'Incomplete ensemble for {sc_name} {tok}')
                 t0 = time.perf_counter()
+                hw = spatial[sc_name,tok]
+                summaries.append({k:float(v.mean()) for k,v in hw.items()})
                 ens_l, _ = spatial_sensor_health_ensemble(preds, health_weights=hw)
                 latencies_ms.append((time.perf_counter() - t0) * 1000.0)
                 conf_mat += occupancy.confusion_statistics(ens_l, gt_by_token[tok])
+                frozen,_ = spatial_sensor_health_ensemble(preds,health_weights=SCENARIO_HEALTH_WEIGHTS[sc_name])
+                baseline += occupancy.confusion_statistics(frozen,gt_by_token[tok])
+                if args.health_v31:
+                    from tools.corruption.health_replay import read_inputs, fuse
+                    parts = read_inputs(out_dir/'inputs',sc_name,index,tok)
+                    start = time.perf_counter()
+                    labels = fuse([r['logits'] for r in parts],[r['quality'] for r in parts])
+                    full_ms.append((time.perf_counter()-start)*1000)
+                    full += occupancy.confusion_statistics(labels,gt_by_token[tok])
+            if args.health_v31:
+                summary = occupancy.summarize(full)
+                metrics_rows.append(dict(config='SENSOR_HEALTH_V31',scenario=sc_name,
+                    input_mode='clean_real' if sc_name=='clean' else 'simulated_corruption',
+                    frame_count=len(eval_frames),iou_pct=round(100*summary['occupancy_iou'],2),
+                    miou_pct=round(100*summary['semantic_miou'],2),frame_latency_ms=full_ms,
+                    median_latency_ms=round(float(np.median(full_ms)),1),peak_vram_mb=0.0,
+                    gate='bounded_full_logits_v31'))
             m = occupancy.summarize(conf_mat)
             metrics_rows.append(dict(
                 config='ADAPTIVE_ENSEMBLE',
+                frozen_miou_pct=round(float(occupancy.summarize(baseline)['semantic_miou'])*100,2),
                 scenario=sc_name,
                 input_mode='clean_real' if sc_name == 'clean' else 'simulated_corruption',
                 frame_count=len(eval_frames),
                 iou_pct=round(float(m['occupancy_iou']) * 100.0, 2),
                 miou_pct=round(float(m['semantic_miou']) * 100.0, 2),
                 median_latency_ms=round(float(np.median(latencies_ms)), 1),
-                frame_latency_ms=latencies_ms, health_weights=hw,
+                frame_latency_ms=latencies_ms, health_weights=summaries, gate='signal_spatial_v3',
                 peak_vram_mb=0.0,
             ))
 
     report = dict(
         schema_version='rav25_fusion_robustness_v1',
+        split=split,
         implementation='upstream' if args.reference else 'stable_voxel_packing_chunked_per_frame_csr',
         projection_stats=projections,
         release_above_mib=0 if args.reference else args.release_above_mib,

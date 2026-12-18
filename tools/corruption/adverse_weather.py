@@ -217,15 +217,19 @@ def spatial_sensor_health_ensemble(
     w_total = 0.0
 
     for cfg_name, (lbl, prob) in preds_by_config.items():
-        w = float(weights.get(cfg_name, 0.75))
-        if w <= 0.0:
+        w = np.asarray(weights.get(cfg_name, 0.75),dtype=np.float32)
+        if w.ndim==2 and w.shape==lbl.shape[:2]:
+            w = w[...,None]
+        if w.shape not in ((),lbl.shape,lbl.shape[:2]+(1,)) or not np.isfinite(w).all() or (w<0).any():
+            raise ValueError('Invalid spatial sensor weights')
+        if not np.any(w):
             continue
         p = np.clip(prob.astype(np.float32), 1.0 / num_classes + 1e-4, 0.999)
         rem = (1.0 - p) / (num_classes - 1)
         # Voxel-wise log-odds contribution
         log_rem = np.log(rem)
         log_top = np.log(p)
-        score_acc += w * log_rem[..., None]
+        score_acc += (w * log_rem)[..., None]
         # Add (log_top - log_rem) only at predicted top-1 class index
         delta = w * (log_top - log_rem)
         np.add.at(
@@ -238,9 +242,9 @@ def spatial_sensor_health_ensemble(
             ),
             delta,
         )
-        w_total += w
+        w_total = w_total + w
 
-    score_acc /= max(1e-6, w_total)
+    score_acc /= np.maximum(1e-6,w_total)[...,None]
     # Softmax over last axis
     max_s = score_acc.max(axis=-1, keepdims=True)
     exp_s = np.exp(np.clip(score_acc - max_s, -20.0, 0.0))
