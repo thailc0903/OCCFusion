@@ -92,7 +92,9 @@ function LivePlane({encoded,frame,name,src}:{encoded:string;frame:string;name:st
     if(!el)return;
     try{
       if(!surface.current){
-        const ctx=el.getContext('2d',{alpha:false});
+        // Every pixel is generated in CPU memory. Keep a CPU backing store
+        // for putImageData rather than synchronizing four texture uploads.
+        const ctx=el.getContext('2d',{alpha:false,willReadFrequently:true});
         if(!ctx){setFallback(true);return;}
         surface.current=makeSurface(ctx);
       }
@@ -113,6 +115,7 @@ export default function DroneLab({user,onLogout}:{user:User;onLogout:()=>Promise
   const [comment,write]=useState('');
   const [step,select]=useState(0);
   const [paused,pause]=useState(false);
+  const mapsRef=useRef<HTMLElement>(null);
   useEffect(()=>{
     const id=new URLSearchParams(location.search).get('fingerprint');
     if (paused || (!id && user.role!=='engineer')) return;
@@ -153,8 +156,8 @@ export default function DroneLab({user,onLogout}:{user:User;onLogout:()=>Promise
           flushSync(()=>update(next));
           if(trace&&next.frame&&trace.length<20000)trace.push([next.frame.sequence,begin,performance.now()]);
           if(next.frame){
-            const maps=document.querySelectorAll<HTMLImageElement>('[data-drone-maps] img');
-            if(maps.length)await Promise.allSettled(Array.from(maps,img=>img.decode()));
+            const maps=mapsRef.current?.getElementsByTagName('img');
+            if(maps?.length)await Promise.allSettled(Array.from(maps,img=>img.decode()));
             if(!document.hidden&&!ctl.signal.aborted){
               await new Promise<void>(resolve=>{
                 const fallback=window.setTimeout(resolve,60);
@@ -214,7 +217,7 @@ export default function DroneLab({user,onLogout}:{user:User;onLogout:()=>Promise
       {!!f.missing.length&&<p role="status">Thiếu {f.missing.join(', ')}</p>}
       <label>Mốc dự báo <select value={step} onChange={e=>select(Number(e.target.value))}>
         {['Hiện tại','+0,5 s','+1,0 s','+1,5 s'].map((s,i)=><option key={s} value={i}>{s}</option>)}</select></label>
-      <section className={styles.maps} data-drone-maps>{[
+      <section className={styles.maps} ref={mapsRef} data-drone-maps>{[
         ['Tier 0 · Hình học',f.seed],['Tier 1 · Ngữ nghĩa',step?f.forecast?.[step-1]:f.semantic],
         ['Hợp nhất xe và drone',f.fused],['Vùng được quan sát thêm',f.coverage_pct==null?undefined:f.gain]
       ].map(([name,src],i)=>{
