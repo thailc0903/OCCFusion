@@ -272,7 +272,7 @@ def geometric_support(labels,retained,points):
     return extra
 
 
-def evaluate(frozen, audit_alerts=False, *, alternate=None,depth=DEPTH_SUPPORT,guard=GUARD_NEIGHBORS,
+def evaluate(frozen, audit_alerts=False, *, alternate=None,review=None,depth=DEPTH_SUPPORT,guard=GUARD_NEIGHBORS,
              edge=EDGE_GUARD,foliage=FOLIAGE_FILTER):
     """Read the offline manifest only after all replay outputs have been frozen."""
     import json
@@ -291,6 +291,7 @@ def evaluate(frozen, audit_alerts=False, *, alternate=None,depth=DEPTH_SUPPORT,g
         from .stream_features import sensors
         tables = sensors._load_nuscenes_sensor_tables(DATA)
         events = {'original':[], 'shifted':[]}
+        candidates = {}
     tokens = []
     for window in windows:
         if window['status'] != 'ready':
@@ -317,6 +318,13 @@ def evaluate(frozen, audit_alerts=False, *, alternate=None,depth=DEPTH_SUPPORT,g
                 # review, without changing primary motion or raw occupancy.
                 fallback = np.isin(other,[1,*DYNAMIC_CLASS_IDS,8,15,16]) & keep[...,None]
                 extra = fallback if extra is None else (extra|fallback)
+            proposed = review(token,labels,points) if review else {}
+            if candidates and candidates.keys()!=proposed.keys():
+                raise ValueError('Inconsistent review policies')
+            for name,mask in proposed.items():
+                if mask.shape!=labels.shape or mask.dtype!=bool:
+                    raise ValueError('Invalid review mask')
+                candidates.setdefault(name,{'original':[], 'shifted':[]})
             ego = sensors._estimate_ego_velocity_xy(window,loader.flow_index)
         targets,gt,tracks = load_offline_window_targets(window,loader)
         metrics.update(dense_flow(flows),gt,tracks,pred_occ_horizons=labels)
@@ -329,8 +337,16 @@ def evaluate(frozen, audit_alerts=False, *, alternate=None,depth=DEPTH_SUPPORT,g
                                           evidence=None if extra is None else extra[h])
                     events['shifted' if offset else 'original'].append(
                         dict(row,token=token,horizon=h+1,offset=offset))
+                    for name,mask in proposed.items():
+                        alternative = corridor_counts(labels[h],truth,ego,.5*(h+1),
+                            np.zeros_like(retained[h]),offset,evidence=mask[h])
+                        candidates[name]['shifted' if offset else 'original'].append(
+                            dict(alternative,token=token,horizon=h+1,offset=offset))
     result = dict(tokens=tokens, flow=metrics.summarize(), occupancy=[occ.summarize(r) for r in totals])
     if audit_alerts:
+        if candidates:
+            result['review'] = {name:{key:dict(priority=counts_for(rows,'priority_event'),events=rows)
+                                      for key,rows in groups.items()} for name,groups in candidates.items()}
         result['alerts'] = {key:dict(raw=counts_for(rows,'event'),priority=counts_for(rows,'priority_event'),
                                     events=rows) for key,rows in events.items()}
     return result

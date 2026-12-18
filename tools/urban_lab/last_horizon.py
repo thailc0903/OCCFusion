@@ -47,6 +47,15 @@ def compile_forecast(*,all_steps=False):
         return out
     if all_steps:
         channels = ptr(np.float32,(200,200,4))
+        vector = ptr(np.float32,(200,200,2))
+        lib.apply_relative.argtypes = [vector,vector,ctypes.c_float,vector]
+        lib.apply_relative.restype = ctypes.c_int
+        def relative(speed,correction,gain):
+            out = np.empty((200,200,2),'f')
+            if not 0<=gain<=1 or not lib.apply_relative(speed,correction,gain,out):
+                raise ValueError('Invalid recurrent residual')
+            return out
+        forecast.relative = relative
         lib.radar_consensus.argtypes = [channels,channels,channels,ptr(np.float32,(200,200,2))]
         lib.radar_consensus.restype = None
         def velocity(raster):

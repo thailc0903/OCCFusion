@@ -3,6 +3,17 @@
 #include <cstdint>
 #include <algorithm>
 
+// Same operation order as relative_velocity with -ffp-contract=off.
+extern "C" int apply_relative(const float* speed,const float* correction,float gain,float* output) {
+    for (int i=0;i<80000;i+=2) {
+        const float x=speed[i], y=speed[i+1], a=correction[i], b=correction[i+1];
+        if (!std::isfinite(a) || !std::isfinite(b)) return 0;
+        output[i] = x + gain*(.1f*x*a - .05f*y*b);
+        output[i+1] = y + gain*(.1f*y*a + .05f*x*b);
+    }
+    return 1;
+}
+
 // Pointwise part of robust weighted radar consensus. Box and Gaussian
 // filtering stay in OpenCV to retain identical borders and rounding.
 extern "C" void radar_consensus(const float* sums,const float* wide,const float* near,

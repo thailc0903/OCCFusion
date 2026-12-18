@@ -23,8 +23,15 @@ def temporal_guard(previous,current,free,visible,margin=4,min_cells=8):
         raise ValueError('Expected aligned footprints')
     kernel = np.ones((2*margin+1,)*2,np.uint8)
     clear = cv2.erode(np.asarray(visible,np.uint8),kernel,borderType=cv2.BORDER_CONSTANT,borderValue=0)>0
+    if not clear.any():
+        return 0
     def isolated(x,y,observed_free):
-        change = x & clear & observed_free & (cv2.dilate(y.astype('uint8'),kernel)==0)
+        candidate = x & clear & observed_free
+        if not candidate.any():
+            return 0
+        change = candidate & (cv2.dilate(y.astype('uint8'),kernel)==0)
+        if not change.any():
+            return 0
         areas = cv2.connectedComponentsWithStats(change.astype('uint8'))[2][1:,4]
         return int(areas[areas>=min_cells].sum())
     return isolated(b,a,free[0])+isolated(a,b,free[1])
