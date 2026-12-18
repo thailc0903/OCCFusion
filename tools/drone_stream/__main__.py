@@ -147,7 +147,8 @@ def send(source,args):
             from .fec_v4 import encode,BurstChannel
             burst = BurstChannel(args.seed)
             previous = None
-        packets = preloaded(source,args,compact=profile=='compact',micro=micro) if args.preload else replay(source,args)
+        packed_ws = args.protocol=='ws' and not profile and args.preload and os.getenv('DRONE_V41_PACK_WS')=='1'
+        packets = preloaded(source,args,compact=profile=='compact' or packed_ws,micro=micro) if args.preload else replay(source,args)
         start = time.monotonic()
         for i,(t,lines,_) in enumerate(packets):
             time.sleep(max(0,start+i/args.hz-time.monotonic()))
@@ -159,14 +160,20 @@ def send(source,args):
                 packets4,previous = encode((''.join(lines)+tick).encode(),i,previous)
                 for packet in burst.transmit(packets4):
                     sock.sendto(packet,('127.0.0.1',args.port))
-                sock.sendto(b'END4'+i.to_bytes(8,'big')+t.to_bytes(8,'big'),('127.0.0.1',args.port))
+                marker = b'END4'+i.to_bytes(8,'big')+t.to_bytes(8,'big')
+                sock.sendto(marker,('127.0.0.1',args.port))
+                if os.getenv('DRONE_V41_LANES')=='32':
+                    # The watermark is outside the protected payload. A second
+                    # copy never publishes another frame (receive checks seq).
+                    time.sleep(.001)
+                    sock.sendto(marker,('127.0.0.1',args.port))
             elif args.protocol=='ws':
                 write(''.join(lines)+tick)
             else:
                 for line in lines:
                     write(line)
                 write(tick)
-        print(json.dumps(dict(send_monotonic_ms=start*1000,ticks=args.frames,protocol=args.protocol,
+        print(json.dumps(dict(send_monotonic_ms=start*1000,ticks=args.frames,protocol=args.protocol,packed_ws=packed_ws,
                               channel=channel.stats() if channel else None,burst=burst.count if micro else None)))
 
 
@@ -175,7 +182,8 @@ def keep_warm(stop):
     import torch
     stream = torch.cuda.Stream()
     with torch.cuda.stream(stream):
-        while not stop.wait(.003):
+        interval = .002 if os.getenv('DRONE_V42_PRIORITY')=='1' else .003
+        while not stop.wait(interval):
             if stream.query():
                 torch.cuda._sleep(2000000)
 
@@ -238,6 +246,21 @@ def main():
         # Prime CUDA, rendering and flow on synthetic blank input, without
         # updating the causal buffer, teacher, map, tracker or safety state.
         blank = np.zeros((180,320,3),'uint8'),np.eye(3),np.eye(4)
+        if os.getenv('DRONE_V42_PNG')=='1':
+            # Initialise codecs before advertising readiness to the sender.
+            # No measurement is consumed or published here.
+            import io
+            from .engine import png,SEMANTIC
+            jpeg = io.BytesIO()
+            Image.fromarray(blank[0]).save(jpeg,format='JPEG')
+            jpeg.seek(0)
+            with Image.open(jpeg) as im:
+                im.load()
+            png(np.zeros((200,200),np.uint8),SEMANTIC)
+            if os.getenv('DRONE_V4_GUARD')=='1':
+                from tools.urban_lab.risk_v4 import temporal_guard
+                empty = np.zeros((200,200),bool)
+                temporal_guard(empty,empty,(empty,empty),empty)
         for _ in range(3):
             engine.inference.submit(student.predict,np.empty((0,4)),np.empty((0,6)),blank).result()
     import gc
@@ -320,6 +343,15 @@ def main():
                                            at_least_100_ms=late) if response else None,
                    input_ticks=i+1,elapsed_s=time.monotonic()-started,counters=dict(buffer.counters),
                    p95_ms=dict(zip(['seed','inference','processing'],np.percentile(samples,95,axis=0).tolist())))
+    if student and student.gru_sha:
+        summary['convgru'] = dict(sha256=student.gru_sha,relative_gain=student.relative_gain)
+        summary['student'] = student.sha
+        fast = student.lift.fast_stream
+        summary['graph_priority'] = fast.priority if fast is not None else 0
+        summary['fast_png_requested'] = os.getenv('DRONE_V42_PNG')=='1'
+    if os.getenv('DRONE_V4_FEC')=='1':
+        from .fec_v4 import LANES
+        summary['fec_lanes'] = LANES
     save(args.root,'summary.json',summary)
     if args.frames>0:
         save(args.root,'timeline.json',list(timeline))

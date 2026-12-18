@@ -77,6 +77,27 @@ extern "C" void geometry_map(const float* grid, uint8_t* out) {
     }
 }
 
+// Collapse height and test classes 1..10 in the same read. A larger
+// semantic id higher up must not hide a lower obstacle from the guard.
+extern "C" void guard_map(const uint8_t* grid, uint8_t* out, uint8_t* obstacles) {
+    for (int xy=0;xy<40000;xy++,grid+=16) {
+#ifdef __SSE2__
+        auto v=_mm_loadu_si128(reinterpret_cast<const __m128i*>(grid));
+        auto codes=_mm_sub_epi8(v,_mm_set1_epi8(1));
+        auto clipped=_mm_subs_epu8(codes,_mm_set1_epi8(9));
+        obstacles[xy]=_mm_movemask_epi8(_mm_cmpeq_epi8(clipped,_mm_setzero_si128()))!=0;
+        v=_mm_max_epu8(v,_mm_srli_si128(v,8));
+        v=_mm_max_epu8(v,_mm_srli_si128(v,4));
+        v=_mm_max_epu8(v,_mm_srli_si128(v,2));
+        v=_mm_max_epu8(v,_mm_srli_si128(v,1));
+        out[xy]=uint8_t(_mm_cvtsi128_si32(v));
+#else
+        out[xy]=*std::max_element(grid,grid+16);
+        obstacles[xy]=std::any_of(grid,grid+16,[](uint8_t x){return x>=1 && x<=10;});
+#endif
+    }
+}
+
 extern "C" void label_map(const uint8_t* grid, uint8_t* out) {
     for (int xy=0;xy<40000;xy++,grid+=16) {
 #ifdef __SSE2__

@@ -22,6 +22,7 @@ from tools.urban_lab.stream_features import X,Y
 from tools.urban_lab.stream_flow import rollout,radar_velocity
 
 DEFAULT = Path('work/lab-next15/v12d/model.pt')
+FAST_PNG = os.getenv('DRONE_V42_PNG')=='1'
 
 
 def chunk(kind, payload=b''):
@@ -51,7 +52,12 @@ def png(indices,header):
     rows = np.empty((200,201),'uint8')
     rows[:,0] = 0
     rows[:,1:] = indices.T[::-1]
-    return base64.b64encode(header+chunk(b'IDAT',zlib.compress(rows,1))+chunk(b'IEND')).decode()
+    if FAST_PNG:
+        from .png_v42 import encode
+        payload = encode(rows)
+    else:
+        payload = zlib.compress(rows,1)
+    return base64.b64encode(header+chunk(b'IDAT',payload)+chunk(b'IEND')).decode()
 
 
 def columns(grid,op=cv2.REDUCE_MAX):
@@ -123,6 +129,8 @@ class StreamNet3D:
             if stream_flow.WEIGHTED_RADAR and not any((stream_flow.RADAR_SHRINK,stream_flow.LOCAL_RADAR,
                                                         stream_flow.ADAPTIVE_RADAR,stream_flow.MOTION_GUARD)):
                 self.velocity = self.forecast.velocity
+        self.relative_gain = None
+        self.gru_sha = None
         if device=='cuda' and os.environ.get('DRONE_CAPTURE','1')=='1':
             from .capture import LiftGraph
             residual = None
@@ -131,9 +139,19 @@ class StreamNet3D:
                 from tools.urban_lab.residual_v4 import MicroGRU
                 residual = MicroGRU()
                 if checkpoint!='zero':
-                    residual.load_state_dict(torch.load(checkpoint,map_location='cpu',weights_only=True))
+                    payload = torch.load(checkpoint,map_location='cpu',weights_only=True)
+                    if payload.get('format')=='relative_v41':
+                        self.relative_gain = float(os.getenv('DRONE_V41_GAIN','1'))
+                        if not 0<=self.relative_gain<=1:
+                            raise ValueError('Expected gain in [0,1]')
+                        payload = payload['state']
+                    residual.load_state_dict(payload)
+                    self.gru_sha = hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
                 residual = residual.eval().half().cuda()
-            self.lift = LiftGraph(np.hypot(X,Y)/70,self.net,self.chromatic,getattr(self,'gamma',None),residual)
+            self.lift = LiftGraph(np.hypot(X,Y)/70,self.net,self.chromatic,getattr(self,'gamma',None),residual,
+                                  priority=os.getenv('DRONE_V42_PRIORITY')=='1')
+        elif os.getenv('DRONE_V4_GRU'):
+            raise ValueError('Drone ConvGRU requires CUDA capture')
         self.sha = hashlib.sha256(path.read_bytes()).hexdigest()
 
     @torch.inference_mode()
@@ -161,8 +179,17 @@ class StreamNet3D:
                 time.sleep(.00025)
             if self.lift.residual is not None:
                 self.residual = self.lift.flow_host.numpy()
-                speed = speed+self.residual
+                if self.relative_gain is not None:
+                    from tools.urban_lab.residual_v4 import apply_residual
+                    correct = getattr(self.forecast,'relative',apply_residual)
+                    updated = correct(speed,self.residual,self.relative_gain)
+                    self.residual = updated-speed
+                    speed = updated
+                else:
+                    speed = speed+self.residual
         else:
+            if self.relative_gain is not None:
+                raise ValueError('Frame outside ConvGRU capture budget')
             x = torch.zeros((24,200,200),device=self.device)
             voxels = scatter_vfe(lidar,self.device)
             # Ground height bin 3 maps to bin 7 of the vehicle checkpoint.
@@ -379,11 +406,12 @@ class Engine:
             if self.pack:
                 planes.append(packed_map(self.pack,indices,header))
             return png(indices,header)
+        air_sign = self.project(air) if self.pack else None
         record = dict(schema='drone_v3',analysis_only_no_vehicle_control=True,downstream_allowed=False,
                       simulated=self.simulation,sequence=frame['sequence'],us=t,angles=pose,xyz=origin.tolist(),
                       ground_m=ground,ages=frame['ages'],seed_ms=seed_ms,tier=0,
                       lidar=len(lidar),radar=len(radar),
-                      seed=image_map(self.project(air),GEOMETRY) if self.pack else self.picture(air),
+                      seed=image_map(air_sign,GEOMETRY) if self.pack else self.picture(air),
                       missing=sorted({'camera','lidar','radar'}-frame['ages'].keys()))
         save(self.root,'seed.json',record)
         scores = health(images,lidar,radar,projections,rgb=True,point_health=getattr(self.carve,'point_health',None))
@@ -424,9 +452,13 @@ class Engine:
             (raw,labels,future,flows),duration = prediction.result()
             if os.getenv('DRONE_V4_GUARD')=='1':
                 from tools.urban_lab.risk_v4 import temporal_guard,jsd_binary
-                flags = cv2.inRange(labels.reshape(-1,16),1,10)
-                obs = self.project(flags.reshape(SHAPE))>0
-                sign = self.project(air) if self.pack else np.where(columns(air)>0,2,columns(air,cv2.REDUCE_MIN)<0)
+                if hasattr(self.carve,'guard_map'):
+                    semantic_plane,obs = self.carve.guard_map(labels)
+                else:
+                    semantic_plane = self.project(labels)
+                    flags = cv2.inRange(labels.reshape(-1,16),1,10)
+                    obs = self.project(flags.reshape(SHAPE))>0
+                sign = air_sign if self.pack else np.where(columns(air)>0,2,columns(air,cv2.REDUCE_MIN)<0)
                 free = sign==1
                 visible = sign!=0
                 center = record.get('grid_center_m',[0,0])
@@ -435,10 +467,10 @@ class Engine:
                     old,clear,seen,xy,stamp = self.last_guard
                     delta = tuple(np.rint((np.asarray(xy)-center)*2).astype(int))
                     if 0<t-stamp<=200000 and max(map(abs,delta))<4:
-                        shift = lambda a:np.roll(a,delta,axis=(0,1))
+                        shift = lambda a:np.roll(a,delta,axis=(0,1)) if any(delta) else a
                         record['flicker'] = temporal_guard(shift(old),obs,(shift(clear),free),visible&shift(seen))
                 self.last_guard = obs,free,visible,center,t
-                occupied = (self.project(labels)>0).astype('uint8')
+                occupied = (semantic_plane>0).astype('uint8')
                 if isinstance(prior,tuple):
                     record['tier_jsd'] = float(jsd_binary(np.array([.5,.39,.78])[sign],occupied,
                         1/(1+np.exp(-prior[0].max(-1)*prior[1]))).mean())
@@ -446,6 +478,8 @@ class Engine:
                     if self.jsd_lookup is None:
                         self.jsd_lookup = jsd_binary(np.repeat([.5,.39,.78],2),np.tile([0.,1.],3))
                     record['tier_jsd'] = float(self.jsd_lookup[2*sign+occupied].mean())
+            else:
+                semantic_plane = self.project(labels)
             if self.matcher:
                 world = np.eye(4)
                 world[:2,3] = record.get('grid_center_m',[0,0])
@@ -463,7 +497,7 @@ class Engine:
             record.update(tier=2 if prior is not None else 1,student=self.student.sha,mirror=self.student.mirror,
                           inference_ms=duration,raw_sha256=hashlib.sha256(np.ascontiguousarray(raw)).hexdigest(),
                           classes=cv2.calcHist([labels.reshape(-1,1)],[0],None,[17],[0,17]).astype(int).ravel().tolist(),
-                          semantic=image_map(self.project(labels),SEMANTIC))
+                          semantic=image_map(semantic_plane,SEMANTIC))
             if self.pack:
                 record['planes'] = [planes[0],planes[3],planes[1],planes[2]]
             record['forecast'] = [png(self.project(a),SEMANTIC) for a in future]

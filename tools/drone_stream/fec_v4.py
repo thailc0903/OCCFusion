@@ -1,13 +1,17 @@
 """Bounded interleaved row/diagonal XOR codec for UDP lab telemetry."""
+import os
 import struct
 import zlib
 import random
+from functools import lru_cache
 from collections import Counter
 import numpy as np
 
 HEADER = struct.Struct('!2sQHHIII')
 SIZE = 1200-HEADER.size
-LANES = 12
+LANES = int(os.getenv('DRONE_V41_LANES','12'))
+if LANES not in (12,32):
+    raise ValueError('Expected 12 or 32 FEC lanes on both endpoints')
 
 
 def pack_sensor(line):
@@ -41,7 +45,9 @@ def encode(raw,seq,previous=None):
     packets = []
     for i,block in enumerate([*data,*rows,*diagonal]):
         prefix = HEADER.pack(b'F4',seq,n,i,len(raw),crc,0)
-        packets.append(prefix[:-4]+struct.pack('!I',zlib.crc32(prefix[:-4]+block.tobytes()))+block.tobytes())
+        data_bytes = block.tobytes()
+        check = zlib.crc32(data_bytes,zlib.crc32(prefix[:-4]))
+        packets.append(prefix[:-4]+struct.pack('!I',check)+data_bytes)
     return packets,rows
 
 
@@ -53,6 +59,15 @@ def unpack(packet):
             or zlib.crc32(packet[:HEADER.size-4]+packet[HEADER.size:])!=check):
         return None
     return seq,n,i,length,crc,np.frombuffer(packet,np.uint8,offset=HEADER.size)
+
+
+@lru_cache(maxsize=64)
+def _groups(n,lanes):
+    groups = [[] for _ in range(2*lanes)]
+    for i in range(n):
+        groups[i%lanes].append(i)
+        groups[lanes+(i//lanes+i%lanes)%lanes].append(i)
+    return tuple(map(tuple,groups))
 
 
 def decode(packets,previous=None,*,validated=False):
@@ -76,7 +91,7 @@ def decode(packets,previous=None,*,validated=False):
         for lane in range(2*LANES):
             if n+lane not in parts or (lane>=LANES and seq and previous is None):
                 continue
-            ids = [i for i in range(n) if (i%LANES if lane<LANES else LANES+(i//LANES+i%LANES)%LANES)==lane]
+            ids = _groups(n,LANES)[lane]
             absent = [i for i in ids if i not in parts]
             if len(absent)!=1:
                 continue

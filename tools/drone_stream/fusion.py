@@ -63,6 +63,14 @@ def compile_carve():
         return out
     module.label_map.argtypes = [np.ctypeslib.ndpointer(dtype=np.uint8,shape=SHAPE,flags='C_CONTIGUOUS'),plane]
     module.geometry_map.restype = module.label_map.restype = None
+    module.guard_map.argtypes = [*module.label_map.argtypes,plane]
+    module.guard_map.restype = None
+
+    def guard_map(labels):
+        out = np.empty(SHAPE[:2],np.uint8)
+        obstacles = np.empty_like(out)
+        module.guard_map(np.ascontiguousarray(labels),out,obstacles)
+        return out,obstacles.view(bool)
 
     def project(src):
         out = np.empty(SHAPE[:2],np.uint8)
@@ -94,6 +102,7 @@ def compile_carve():
         return out
     native.integrate = integrate
     native.project = project
+    native.guard_map = guard_map
     native.pack = pack
     native.prior_map = prior_map
     native.point_health = point_health

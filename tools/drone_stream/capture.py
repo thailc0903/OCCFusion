@@ -17,7 +17,8 @@ def chroma(color,rgb,weights,center,x,y,gamma):
 
 class LiftGraph:
     @torch.inference_mode()
-    def __init__(self, ranges, session=None,chromatic=False,gamma=None,residual=None):
+    def __init__(self, ranges, session=None,chromatic=False,gamma=None,residual=None,*,priority=False):
+        self.fast_stream = torch.cuda.Stream(priority=-1) if priority else None
         self.residual = residual
         if residual is not None:
             if not session or session.mirror:
@@ -119,8 +120,16 @@ class LiftGraph:
             image,K,T = camera
             image_buf[:] = image
             projection[:] = K@np.linalg.inv(T)[:3]
-        self.graph.replay()
-        self.ready.record()
+        if self.fast_stream is None:
+            self.graph.replay()
+            self.ready.record()
+        else:
+            # Respect resets on the default stream. Only the graph and host
+            # transfers run at high priority. Callers wait on ready as usual.
+            self.fast_stream.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(self.fast_stream):
+                self.graph.replay()
+                self.ready.record()
         if wait:
             self.ready.synchronize()
         return self.x

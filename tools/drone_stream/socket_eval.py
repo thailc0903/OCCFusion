@@ -53,6 +53,31 @@ while time.monotonic()-start<float(sys.argv[1]):
             load.terminate()
 
 
+def monitored_send(command,receiver,timeout):
+    """Stop an orphaned UDP producer if the reader exits with an error."""
+    deadline = time.monotonic()+timeout
+    with subprocess.Popen(command,stdout=subprocess.PIPE,text=True) as sender:
+        try:
+            while True:
+                code = receiver.poll()
+                if code not in (None,0):
+                    raise RuntimeError(f'Receiver stopped during replay ({code})')
+                remaining = deadline-time.monotonic()
+                if remaining<=0:
+                    raise subprocess.TimeoutExpired(command,timeout)
+                try:
+                    output,_ = sender.communicate(timeout=min(2.,remaining))
+                except subprocess.TimeoutExpired:
+                    continue
+                if sender.returncode:
+                    raise subprocess.CalledProcessError(sender.returncode,command)
+                return output
+        finally:
+            if sender.poll() is None:
+                sender.kill()
+                sender.wait()
+
+
 def run():
     p = argparse.ArgumentParser()
     p.add_argument('--root',type=Path,required=True)
@@ -76,8 +101,8 @@ def run():
                 if not selector.select(timeout=45) or not proc.stdout.readline().startswith('Ready listen'):
                     raise RuntimeError('Receiver failed to start')
             with cpu_load() as load:
-                sent = subprocess.check_output(base+['send','--preload','--loss',str(a.loss)]+common,
-                                               text=True,timeout=30+a.frames*.11)
+                sent = monitored_send(base+['send','--preload','--loss',str(a.loss)]+common,
+                                      proc,30+a.frames*.11)
                 log,_ = proc.communicate(timeout=10)
             info = json.loads(sent.strip().splitlines()[-1])
             info['load'] = load

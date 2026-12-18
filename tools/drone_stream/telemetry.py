@@ -130,18 +130,23 @@ class CausalTelemetryRingBuffer:
             return None
         poses = dict((u,d) for u,_,d in packets['pose'])
         times = np.array(list(poses))
-        xyz = np.stack([r[0] for r in poses.values()])
-        rotations = Rotation.from_quat([r[1].as_quat() for r in poses.values()])
-        interp = None
+        xyz = rotations = interp = None
+        exact = {}
 
         def pose(stamps):
-            nonlocal interp
+            nonlocal interp,xyz,rotations
             stamps = np.atleast_1d(stamps)
             if stamps.min()<times[0]:
                 raise ValueError('Pose history unavailable')
             if len(stamps)==1 and stamps[0] in poses:
-                pos,rot,_ = poses[stamps[0]]
-                return pos[None],Rotation.from_quat(rot.as_quat()[None])
+                stamp = stamps[0]
+                if stamp not in exact:
+                    pos,rot,_ = poses[stamp]
+                    exact[stamp] = pos[None],Rotation.from_quat(rot.as_quat()[None])
+                return exact[stamp]
+            if xyz is None:
+                xyz = np.stack([r[0] for r in poses.values()])
+                rotations = Rotation.from_quat([r[1].as_quat() for r in poses.values()])
             if len(times)>1 and interp is None:
                 interp = Slerp(times,rotations)
             pos = np.stack([np.interp(stamps,times,a) for a in xyz.T],1)
@@ -169,12 +174,15 @@ class CausalTelemetryRingBuffer:
                 world[:3,:3],world[:3,3] = r[0].as_matrix(),p[0]
                 out[k] = data[0],data[1],world@data[2]
             else:
-                stamps = u+data[:,-1]
-                valid = stamps>=times[0]
-                if not valid.any():
-                    continue
-                data = data[valid]
-                selected = stamps[valid]
+                if u>=times[0] and not data[:,-1].any():
+                    selected = np.array([u])
+                else:
+                    stamps = u+data[:,-1]
+                    valid = stamps>=times[0]
+                    if not valid.any():
+                        continue
+                    data = data[valid]
+                    selected = stamps[valid]
                 # Synchronous frames share a single rotation for the whole scan.
                 # Keep per-return SLERP for spinning LiDAR and staggered radar.
                 p,r = pose(selected[:1] if np.all(selected==selected[0]) else selected)
